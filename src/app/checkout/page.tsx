@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -14,12 +14,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { ArrowLeft, Lock } from "lucide-react";
+import { ArrowLeft, Lock, ShoppingBag, CreditCard, Truck } from "lucide-react";
+import AiyuLogo from "@/components/aiyu-logo";
 
 export default function CheckoutPage() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const [selectedSize, setSelectedSize] = useState("");
-  const [formData, setFormData] = useState({
+  const [orderData, setOrderData] = useState({
     email: "",
     firstName: "",
     lastName: "",
@@ -27,29 +29,28 @@ export default function CheckoutPage() {
     city: "",
     state: "",
     zipCode: "",
-    country: "US",
+    country: "United States",
   });
 
   useEffect(() => {
-    const size = searchParams.get("size");
+    const size = searchParams?.get("size");
     if (size) {
       setSelectedSize(size);
     }
   }, [searchParams]);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
+  const handleInputChange = (field: keyof typeof orderData, value: string) => {
+    setOrderData((prev) => ({
       ...prev,
-      [name]: value,
+      [field]: value,
     }));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Basic validation
-    const requiredFields = [
+    // Validate required fields
+    const requiredFields: (keyof typeof orderData)[] = [
       "email",
       "firstName",
       "lastName",
@@ -58,252 +59,288 @@ export default function CheckoutPage() {
       "state",
       "zipCode",
     ];
-    const missingFields = requiredFields.filter(
-      (field) => !formData[field as keyof typeof formData]
-    );
+    const missingFields = requiredFields.filter((field) => !orderData[field]);
 
     if (missingFields.length > 0) {
-      alert(`Please fill in all required fields: ${missingFields.join(", ")}`);
+      alert("Please fill in all required fields");
       return;
     }
 
     if (!selectedSize) {
-      alert("Please select a size.");
+      alert("Please select a size");
       return;
     }
 
-    // Here you would integrate with Stripe
-    // For now, we'll redirect to a success page
-    const orderData = {
-      ...formData,
+    // Store order data for success page
+    const completeOrder = {
+      ...orderData,
       size: selectedSize,
       product: "The Aiyu Classic",
       price: 100,
-      orderId: `AY-${Date.now()}`,
+      orderNumber: `AIYU-${Date.now().toString().slice(-6)}`,
+      orderDate: new Date().toLocaleDateString(),
     };
 
-    // Store order data in sessionStorage for the success page
-    sessionStorage.setItem("orderData", JSON.stringify(orderData));
+    sessionStorage.setItem("orderData", JSON.stringify(completeOrder));
 
-    // Simulate Stripe redirect
-    window.location.href = "/success";
+    // Redirect to success page
+    router.push("/success");
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      {/* Header */}
-      <div className="bg-white border-b">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <Link
-            href="/product"
-            className="flex items-center text-slate-600 hover:text-slate-900 transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Product
-          </Link>
+    <div className="min-h-screen bg-gradient-to-br from-pink-50 to-pink-100 py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="text-center mb-12">
+          <h1 className="text-4xl md:text-5xl font-serif text-red-600 mb-4">
+            Complete Your Order
+          </h1>
+          <p className="text-xl text-red-700/80">
+            You're one step away from becoming an angel
+          </p>
         </div>
-      </div>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Checkout Form */}
-          <div>
-            <h1 className="text-3xl font-bold text-slate-900 mb-8">Checkout</h1>
-
-            <form onSubmit={handleSubmit} className="space-y-8">
-              {/* Contact Information */}
-              <div>
-                <h2 className="text-xl font-semibold text-slate-900 mb-4">
-                  Contact Information
-                </h2>
-                <div>
-                  <Label htmlFor="email">Email address *</Label>
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    className="mt-1"
-                    required
-                  />
-                </div>
-              </div>
-
-              {/* Shipping Address */}
-              <div>
-                <h2 className="text-xl font-semibold text-slate-900 mb-4">
-                  Shipping Address
-                </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* Customer Information */}
+          <Card className="bg-white/80 backdrop-blur-sm border-red-100">
+            <CardHeader>
+              <CardTitle className="flex items-center text-red-600">
+                <CreditCard className="w-5 h-5 mr-2" />
+                Customer Information
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <form onSubmit={handleSubmit} className="space-y-6">
+                {/* Contact Information */}
+                <div className="space-y-4">
+                  <h3 className="text-lg font-medium text-red-600">Contact</h3>
                   <div>
-                    <Label htmlFor="firstName">First name *</Label>
+                    <Label htmlFor="email">Email Address *</Label>
                     <Input
-                      id="firstName"
-                      name="firstName"
-                      value={formData.firstName}
-                      onChange={handleInputChange}
-                      className="mt-1"
+                      id="email"
+                      type="email"
                       required
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="lastName">Last name *</Label>
-                    <Input
-                      id="lastName"
-                      name="lastName"
-                      value={formData.lastName}
-                      onChange={handleInputChange}
-                      className="mt-1"
-                      required
+                      value={orderData.email}
+                      onChange={(e) =>
+                        handleInputChange("email", e.target.value)
+                      }
+                      className="border-red-200 focus:border-red-400"
                     />
                   </div>
                 </div>
 
-                <div className="mt-4">
-                  <Label htmlFor="address">Address *</Label>
-                  <Input
-                    id="address"
-                    name="address"
-                    value={formData.address}
-                    onChange={handleInputChange}
-                    className="mt-1"
-                    required
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
-                  <div>
-                    <Label htmlFor="city">City *</Label>
-                    <Input
-                      id="city"
-                      name="city"
-                      value={formData.city}
-                      onChange={handleInputChange}
-                      className="mt-1"
-                      required
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="state">State *</Label>
-                    <Input
-                      id="state"
-                      name="state"
-                      value={formData.state}
-                      onChange={handleInputChange}
-                      className="mt-1"
-                      placeholder="CA"
-                      required
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="zipCode">ZIP Code *</Label>
-                    <Input
-                      id="zipCode"
-                      name="zipCode"
-                      value={formData.zipCode}
-                      onChange={handleInputChange}
-                      className="mt-1"
-                      required
-                    />
+                {/* Name */}
+                <div className="space-y-4">
+                  <h3 className="text-lg font-medium text-red-600">Name</h3>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="firstName">First Name *</Label>
+                      <Input
+                        id="firstName"
+                        required
+                        value={orderData.firstName}
+                        onChange={(e) =>
+                          handleInputChange("firstName", e.target.value)
+                        }
+                        className="border-red-200 focus:border-red-400"
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="lastName">Last Name *</Label>
+                      <Input
+                        id="lastName"
+                        required
+                        value={orderData.lastName}
+                        onChange={(e) =>
+                          handleInputChange("lastName", e.target.value)
+                        }
+                        className="border-red-200 focus:border-red-400"
+                      />
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Size Selection */}
-              <div>
-                <h2 className="text-xl font-semibold text-slate-900 mb-4">
-                  Size
-                </h2>
-                <Select value={selectedSize} onValueChange={setSelectedSize}>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select size" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="XS">XS</SelectItem>
-                    <SelectItem value="S">S</SelectItem>
-                    <SelectItem value="M">M</SelectItem>
-                    <SelectItem value="L">L</SelectItem>
-                  </SelectContent>
-                </Select>
-                <p className="text-sm text-slate-600 mt-2">
-                  Need help with sizing?{" "}
-                  <Link
-                    href="/sizing-guide"
-                    className="text-blue-600 hover:text-blue-800 underline"
-                  >
-                    View size guide
-                  </Link>
-                </p>
-              </div>
+                {/* Shipping Address */}
+                <div className="space-y-4">
+                  <h3 className="text-lg font-medium text-red-600 flex items-center">
+                    <Truck className="w-4 h-4 mr-2" />
+                    Shipping Address
+                  </h3>
+                  <div>
+                    <Label htmlFor="address">Street Address *</Label>
+                    <Input
+                      id="address"
+                      required
+                      value={orderData.address}
+                      onChange={(e) =>
+                        handleInputChange("address", e.target.value)
+                      }
+                      className="border-red-200 focus:border-red-400"
+                    />
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="city">City *</Label>
+                      <Input
+                        id="city"
+                        required
+                        value={orderData.city}
+                        onChange={(e) =>
+                          handleInputChange("city", e.target.value)
+                        }
+                        className="border-red-200 focus:border-red-400"
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="state">State *</Label>
+                      <Input
+                        id="state"
+                        required
+                        value={orderData.state}
+                        onChange={(e) =>
+                          handleInputChange("state", e.target.value)
+                        }
+                        className="border-red-200 focus:border-red-400"
+                      />
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="zipCode">ZIP Code *</Label>
+                      <Input
+                        id="zipCode"
+                        required
+                        value={orderData.zipCode}
+                        onChange={(e) =>
+                          handleInputChange("zipCode", e.target.value)
+                        }
+                        className="border-red-200 focus:border-red-400"
+                      />
+                    </div>
+                    <div>
+                      <Label htmlFor="country">Country</Label>
+                      <Select
+                        value={orderData.country}
+                        onValueChange={(value) =>
+                          handleInputChange("country", value)
+                        }
+                      >
+                        <SelectTrigger className="border-red-200 focus:border-red-400">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="United States">
+                            United States
+                          </SelectItem>
+                          <SelectItem value="Canada">Canada</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                </div>
 
-              {/* Submit Button */}
-              <Button
-                type="submit"
-                size="lg"
-                className="w-full bg-slate-900 hover:bg-slate-800 py-4 text-lg"
-              >
-                <Lock className="w-5 h-5 mr-2" />
-                Complete Order
-              </Button>
-            </form>
-          </div>
+                {/* Size Selection */}
+                <div className="space-y-4">
+                  <h3 className="text-lg font-medium text-red-600">
+                    Size Selection
+                  </h3>
+                  <Select value={selectedSize} onValueChange={setSelectedSize}>
+                    <SelectTrigger className="border-red-200 focus:border-red-400">
+                      <SelectValue placeholder="Select your size" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="XS">XS</SelectItem>
+                      <SelectItem value="S">S</SelectItem>
+                      <SelectItem value="M">M</SelectItem>
+                      <SelectItem value="L">L</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <p className="text-sm text-gray-600">
+                    Need help with sizing?{" "}
+                    <a
+                      href="/sizing-guide"
+                      className="text-red-600 hover:text-red-700 underline"
+                    >
+                      View our size guide
+                    </a>
+                  </p>
+                </div>
+
+                {/* Submit Button */}
+                <Button
+                  type="submit"
+                  size="lg"
+                  className="w-full bg-red-600 hover:bg-red-700 text-white rounded-full py-4 text-lg tracking-wider"
+                >
+                  Complete Order - $100
+                </Button>
+              </form>
+            </CardContent>
+          </Card>
 
           {/* Order Summary */}
-          <div>
-            <Card className="sticky top-8">
-              <CardHeader>
-                <CardTitle>Order Summary</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex items-center space-x-4">
-                  <div className="w-20 h-20 bg-gradient-to-br from-blue-100 to-slate-200 rounded-lg flex items-center justify-center">
-                    <div className="w-8 h-8 bg-white/50 rounded-full"></div>
+          <Card className="bg-white/80 backdrop-blur-sm border-red-100 h-fit">
+            <CardHeader>
+              <CardTitle className="flex items-center text-red-600">
+                <ShoppingBag className="w-5 h-5 mr-2" />
+                Order Summary
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              {/* Product */}
+              <div className="flex items-center space-x-4 p-4 bg-red-50 rounded-lg">
+                <div className="w-20 h-20 bg-gradient-to-br from-red-100 to-red-200 rounded-lg flex items-center justify-center">
+                  <div className="text-red-600">
+                    <ShoppingBag className="w-8 h-8" />
                   </div>
-                  <div className="flex-1">
-                    <h3 className="font-semibold text-slate-900">
-                      The Aiyu Classic
-                    </h3>
-                    <p className="text-slate-600">
-                      Size: {selectedSize || "Not selected"}
+                </div>
+                <div>
+                  <h3 className="font-medium text-red-600">The Aiyu Classic</h3>
+                  <p className="text-sm text-gray-600">Premium Swimsuit</p>
+                  {selectedSize && (
+                    <p className="text-sm text-red-600 font-medium">
+                      Size: {selectedSize}
                     </p>
-                  </div>
-                  <div className="text-lg font-semibold">$100</div>
+                  )}
                 </div>
+                <div className="ml-auto">
+                  <p className="font-semibold text-red-600">$100</p>
+                </div>
+              </div>
 
-                <div className="border-t pt-4 space-y-2">
-                  <div className="flex justify-between">
-                    <span>Subtotal</span>
-                    <span>$100.00</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Shipping</span>
-                    <span className="text-green-600">Free</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span>Tax</span>
-                    <span>$8.25</span>
-                  </div>
-                  <div className="border-t pt-2 flex justify-between text-lg font-semibold">
-                    <span>Total</span>
-                    <span>$108.25</span>
-                  </div>
+              {/* Pricing Breakdown */}
+              <div className="space-y-3 pt-4 border-t border-red-100">
+                <div className="flex justify-between">
+                  <span className="text-gray-600">Subtotal</span>
+                  <span className="text-gray-900">$100.00</span>
                 </div>
+                <div className="flex justify-between">
+                  <span className="text-gray-600">Shipping</span>
+                  <span className="text-gray-900">Free</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-gray-600">Tax</span>
+                  <span className="text-gray-900">$0.00</span>
+                </div>
+                <div className="flex justify-between text-lg font-semibold pt-3 border-t border-red-100">
+                  <span className="text-red-600">Total</span>
+                  <span className="text-red-600">$100.00</span>
+                </div>
+              </div>
 
-                <div className="bg-slate-50 p-4 rounded-lg mt-6">
-                  <h4 className="font-semibold text-slate-900 mb-2">
-                    What's included:
-                  </h4>
-                  <ul className="text-sm text-slate-600 space-y-1">
-                    <li>• Free shipping and returns</li>
-                    <li>• 30-day satisfaction guarantee</li>
-                    <li>• Eco-friendly packaging</li>
-                    <li>• Care instructions</li>
-                  </ul>
+              {/* Benefits */}
+              <div className="space-y-3 pt-4 border-t border-red-100">
+                <div className="flex items-center text-sm text-gray-600">
+                  <Truck className="w-4 h-4 mr-2 text-red-600" />
+                  Free shipping on all orders
                 </div>
-              </CardContent>
-            </Card>
-          </div>
+                <div className="flex items-center text-sm text-gray-600">
+                  <ShoppingBag className="w-4 h-4 mr-2 text-red-600" />
+                  30-day return policy
+                </div>
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </div>

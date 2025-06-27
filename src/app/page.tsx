@@ -2,39 +2,30 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Star, Shield, Truck, Heart } from "lucide-react";
+import AiyuLogo from "@/components/aiyu-logo";
 
 export default function HomePage() {
   return (
     <div className="min-h-screen">
-      {/* Hero Section with Ocean Background */}
-      <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-200 via-blue-300 to-blue-400 overflow-hidden">
-        {/* Background Ocean Texture */}
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-200/80 via-blue-300/60 to-blue-400/80"></div>
+      {/* Hero Section with Wave Background */}
+      <section
+        className="relative min-h-screen flex items-center justify-center"
+        style={{
+          backgroundImage: "url(/wave.jpg)",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
+      >
+        {/* Overlay for better text contrast */}
+        <div className="absolute inset-0 bg-black/20"></div>
 
-        {/* Social Icons */}
-        <div className="absolute left-6 top-1/2 transform -translate-y-1/2 z-20 space-y-4">
-          <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
-            <Heart className="w-4 h-4 text-white" />
-          </div>
-          <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
-            <Heart className="w-4 h-4 text-white" />
-          </div>
-        </div>
-
-        {/* Main Logo */}
+        {/* Main Logo - Even Bigger */}
         <div className="relative z-10 text-center">
           <div className="mb-8">
-            <div className="w-16 h-16 bg-red-600 rounded-full mx-auto mb-8"></div>
-            <h1 className="text-8xl md:text-9xl font-serif text-red-600 tracking-wider">
-              aiyu
-            </h1>
-          </div>
-        </div>
-
-        {/* Logo Mark in Bottom Right */}
-        <div className="absolute bottom-8 right-8 z-20">
-          <div className="text-4xl font-serif text-white/80 tracking-wider">
-            a;
+            <div className="transform scale-[2.5] md:scale-[3.5] lg:scale-[4]">
+              <AiyuLogo variant="red" size="3xl" />
+            </div>
           </div>
         </div>
       </section>
@@ -161,11 +152,21 @@ export default function HomePage() {
           <h2 className="text-4xl md:text-6xl font-serif text-white mb-8 leading-tight">
             you perfect human.
           </h2>
-          <p className="text-xl md:text-2xl text-white/90 mb-12 leading-relaxed max-w-3xl mx-auto">
-            We are Aiyu Swim. We do this & want to remind you of this & this. We
-            want you to feel this way & know that you are a perfect human to us.
-            &lt;3 Shop our first launch & be the angel you are.
-          </p>
+          <div className="text-xl md:text-2xl text-white/90 mb-12 leading-relaxed max-w-3xl mx-auto">
+            <p>
+              We are{" "}
+              <span className="inline-block align-middle">
+                <AiyuLogo
+                  variant="red"
+                  size="sm"
+                  className="filter brightness-0 invert"
+                />
+              </span>{" "}
+              Swim. We do this & want to remind you of this & this. We want you
+              to feel this way & know that you are a perfect human to us. &lt;3
+              Shop our first launch & be the angel you are.
+            </p>
+          </div>
           <Link href="/about">
             <Button
               variant="outline"
@@ -209,10 +210,7 @@ export default function HomePage() {
       <section className="py-24 bg-black">
         <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
           <div className="mb-12">
-            <div className="w-16 h-16 bg-red-600 rounded-full mx-auto mb-8"></div>
-            <h2 className="text-6xl md:text-8xl font-serif text-red-600 tracking-wider">
-              aiyu
-            </h2>
+            <AiyuLogo variant="red" size="3xl" />
           </div>
         </div>
       </section>
@@ -221,10 +219,7 @@ export default function HomePage() {
       <section className="py-24 bg-black">
         <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
           <div className="mb-12">
-            <div className="w-16 h-16 bg-pink-300 rounded-full mx-auto mb-8"></div>
-            <h2 className="text-6xl md:text-8xl font-serif text-pink-300 tracking-wider">
-              aiyu
-            </h2>
+            <AiyuLogo variant="pink" size="3xl" />
           </div>
         </div>
       </section>

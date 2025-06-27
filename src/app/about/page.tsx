@@ -1,52 +1,66 @@
-import { Heart } from "lucide-react";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Heart, Leaf, Award, Users } from "lucide-react";
+import AiyuLogo from "@/components/aiyu-logo";
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-gradient-to-br from-pink-50 to-pink-100">
       {/* Hero Section */}
-      <section className="py-24 bg-gradient-to-br from-pink-100 to-pink-200">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-5xl md:text-7xl font-serif text-red-600 mb-8 tracking-wider">
-            you perfect human.
+      <section className="py-24 bg-gradient-to-br from-red-600 to-red-700">
+        <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+          <h1 className="text-4xl md:text-6xl font-serif text-white mb-8 leading-tight">
+            We are{" "}
+            <AiyuLogo
+              variant="red"
+              size="xl"
+              className="filter brightness-0 invert inline-block align-middle mx-2"
+            />{" "}
+            Swim. We believe in reminding you that you are perfect just as you
+            are.
           </h1>
-          <p className="text-xl md:text-2xl text-red-700/80 leading-relaxed">
-            We are Aiyu Swim. We believe in reminding you that you are perfect
-            just as you are.
+          <p className="text-xl text-white/90 leading-relaxed max-w-3xl mx-auto">
+            Our swimwear is designed to celebrate every body and make you feel
+            confident, beautiful, and empowered.
           </p>
         </div>
       </section>
 
       {/* Story Section */}
-      <section className="py-24 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-24">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
+            <div className="space-y-6">
               <h2 className="text-3xl md:text-4xl font-serif text-red-600 mb-6">
                 Our Story
               </h2>
-              <div className="space-y-6 text-lg text-gray-700 leading-relaxed">
-                <p>
-                  Aiyu was born from a simple belief: every woman deserves to
-                  feel confident, beautiful, and comfortable in her own skin.
-                  We're not just a swimwear brand – we're a movement celebrating
-                  the perfect human you already are.
-                </p>
-                <p>
-                  Our name, "Aiyu," represents love, care, and self-acceptance.
-                  We design each piece with intention, creating swimwear that
-                  moves with you, flatters your unique body, and makes you feel
-                  like the angel you are.
-                </p>
-                <p>
-                  From sustainable materials to timeless designs, everything we
-                  do is guided by our commitment to both you and our planet.
-                </p>
-              </div>
+              <p className="text-lg text-gray-700 leading-relaxed">
+                <AiyuLogo
+                  variant="red"
+                  size="sm"
+                  className="inline-block align-middle mr-1"
+                />{" "}
+                was born from a simple belief: every woman deserves to feel
+                amazing in her own skin. We started this journey to create
+                swimwear that celebrates authenticity and self-love.
+              </p>
+              <p className="text-lg text-gray-700 leading-relaxed">
+                Our name, "
+                <AiyuLogo
+                  variant="red"
+                  size="sm"
+                  className="inline-block align-middle mx-1"
+                />
+                ," represents love, care, and self-acceptance. It's a reminder
+                that you are perfect, just as you are.
+              </p>
             </div>
-            <div className="bg-gradient-to-br from-blue-200 to-blue-400 rounded-2xl h-96 flex items-center justify-center">
-              <div className="text-white text-center">
-                <Heart className="w-16 h-16 mx-auto mb-4" />
-                <p className="text-lg">Founder Story Image</p>
+
+            <div className="aspect-square bg-gradient-to-br from-pink-200 to-pink-300 rounded-2xl flex items-center justify-center">
+              <div className="text-pink-600 text-center">
+                <Heart className="w-24 h-24 mx-auto mb-4" />
+                <p className="text-xl font-medium">Founder Photo</p>
               </div>
             </div>
           </div>
@@ -108,26 +122,23 @@ export default function AboutPage() {
       {/* CTA Section */}
       <section className="py-24 bg-red-600">
         <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl font-serif text-white mb-6">
-            Ready to be the angel you are?
+          <h2 className="text-4xl md:text-5xl font-serif text-white mb-8">
+            Join the{" "}
+            <AiyuLogo
+              variant="red"
+              size="lg"
+              className="filter brightness-0 invert inline-block align-middle mx-2"
+            />{" "}
+            community and embrace your perfect self.
           </h2>
-          <p className="text-xl text-white/90 mb-8">
-            Join the Aiyu community and embrace your perfect self.
-          </p>
-          <div className="space-y-4 sm:space-y-0 sm:space-x-4 sm:flex sm:justify-center">
-            <a
-              href="/product"
-              className="inline-block bg-white text-red-600 px-8 py-3 rounded-full font-medium hover:bg-red-50 transition-colors"
+          <Link href="/product">
+            <Button
+              size="lg"
+              className="bg-white text-red-600 hover:bg-pink-50 rounded-full px-12 py-4 text-lg tracking-wider"
             >
-              Shop The Angel Collection
-            </a>
-            <a
-              href="/contact"
-              className="inline-block border border-white text-white px-8 py-3 rounded-full font-medium hover:bg-white hover:text-red-600 transition-colors"
-            >
-              Get In Touch
-            </a>
-          </div>
+              SHOP THE COLLECTION
+            </Button>
+          </Link>
         </div>
       </section>
     </div>

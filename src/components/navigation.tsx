@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X, ShoppingBag, User } from "lucide-react";
-import Image from "next/image";
+import AiyuLogo from "./aiyu-logo";
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -15,13 +15,7 @@ export default function Navigation() {
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
           <Link href="/" className="flex items-center">
-            <Image
-              src="/aiyu-logo.svg"
-              alt="Aiyu"
-              width={80}
-              height={30}
-              className="h-8 w-auto"
-            />
+            <AiyuLogo variant="red" size="lg" />
           </Link>
 
           {/* Desktop Navigation */}

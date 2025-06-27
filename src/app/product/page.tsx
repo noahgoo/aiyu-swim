@@ -7,7 +7,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
-import { Heart, Star, Truck, Shield, ArrowLeft } from "lucide-react";
+import { Heart, Star, Truck, Shield, ArrowLeft, Info } from "lucide-react";
+import AiyuLogo from "@/components/aiyu-logo";
 
 const sizes = ["XS", "S", "M", "L"];
 
@@ -23,17 +24,18 @@ export default function ProductPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* Breadcrumb */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <Link
-          href="/"
-          className="flex items-center text-slate-600 hover:text-slate-900 transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4 mr-2" />
-          Back to Home
-        </Link>
-      </div>
+    <div className="min-h-screen bg-gradient-to-br from-pink-50 to-pink-100">
+      {/* Product Header */}
+      <section className="py-12 bg-red-600">
+        <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+          <h1 className="text-4xl md:text-5xl font-serif text-white mb-4">
+            The Aiyu Classic
+          </h1>
+          <p className="text-xl text-white/90">
+            Premium swimwear designed for the perfect human - you.
+          </p>
+        </div>
+      </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">

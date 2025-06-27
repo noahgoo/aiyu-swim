@@ -1,0 +1,228 @@
+"use client";
+
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Heart, Mail, MapPin, Clock } from "lucide-react";
+
+export default function ContactPage() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
+
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Handle form submission here
+    alert("Thank you for your message! We'll get back to you soon.");
+    setFormData({ name: "", email: "", subject: "", message: "" });
+  };
+
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Hero Section */}
+      <section className="py-24 bg-gradient-to-br from-pink-100 to-pink-200">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-5xl md:text-6xl font-serif text-red-600 mb-8 tracking-wider">
+            Get In Touch
+          </h1>
+          <p className="text-xl text-red-700/80 leading-relaxed">
+            We'd love to hear from you. Send us a message and we'll respond as
+            soon as possible.
+          </p>
+        </div>
+      </section>
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+          {/* Contact Information */}
+          <div>
+            <h2 className="text-3xl font-serif text-red-600 mb-8">
+              Contact Information
+            </h2>
+
+            <div className="space-y-6">
+              <div className="flex items-start space-x-4">
+                <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
+                  <Mail className="w-6 h-6 text-red-600" />
+                </div>
+                <div>
+                  <h3 className="font-medium text-gray-900 mb-1">Email</h3>
+                  <p className="text-gray-700">hello@aiyu.com</p>
+                  <p className="text-gray-700">support@aiyu.com</p>
+                </div>
+              </div>
+
+              <div className="flex items-start space-x-4">
+                <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
+                  <Clock className="w-6 h-6 text-red-600" />
+                </div>
+                <div>
+                  <h3 className="font-medium text-gray-900 mb-1">
+                    Response Time
+                  </h3>
+                  <p className="text-gray-700">
+                    We typically respond within 24 hours
+                  </p>
+                  <p className="text-gray-700">
+                    Monday - Friday, 9AM - 6PM PST
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start space-x-4">
+                <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
+                  <MapPin className="w-6 h-6 text-red-600" />
+                </div>
+                <div>
+                  <h3 className="font-medium text-gray-900 mb-1">Based In</h3>
+                  <p className="text-gray-700">California, USA</p>
+                  <p className="text-gray-700">Shipping worldwide</p>
+                </div>
+              </div>
+            </div>
+
+            {/* FAQ Section */}
+            <div className="mt-12">
+              <h3 className="text-2xl font-serif text-red-600 mb-6">
+                Frequently Asked
+              </h3>
+              <div className="space-y-4">
+                <div className="bg-red-50 rounded-lg p-4">
+                  <h4 className="font-medium text-gray-900 mb-2">
+                    What's your return policy?
+                  </h4>
+                  <p className="text-gray-700 text-sm">
+                    We offer 30-day returns on all unworn items with tags
+                    attached.
+                  </p>
+                </div>
+                <div className="bg-red-50 rounded-lg p-4">
+                  <h4 className="font-medium text-gray-900 mb-2">
+                    How long does shipping take?
+                  </h4>
+                  <p className="text-gray-700 text-sm">
+                    Standard shipping is 3-7 business days. Free shipping on
+                    orders over $75.
+                  </p>
+                </div>
+                <div className="bg-red-50 rounded-lg p-4">
+                  <h4 className="font-medium text-gray-900 mb-2">
+                    Do you ship internationally?
+                  </h4>
+                  <p className="text-gray-700 text-sm">
+                    Yes! We ship to most countries worldwide. Shipping rates
+                    calculated at checkout.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Contact Form */}
+          <div>
+            <h2 className="text-3xl font-serif text-red-600 mb-8">
+              Send us a message
+            </h2>
+
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div>
+                <Label htmlFor="name">Name *</Label>
+                <Input
+                  id="name"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleInputChange}
+                  className="mt-1"
+                  required
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="email">Email *</Label>
+                <Input
+                  id="email"
+                  name="email"
+                  type="email"
+                  value={formData.email}
+                  onChange={handleInputChange}
+                  className="mt-1"
+                  required
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="subject">Subject *</Label>
+                <Input
+                  id="subject"
+                  name="subject"
+                  value={formData.subject}
+                  onChange={handleInputChange}
+                  className="mt-1"
+                  required
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="message">Message *</Label>
+                <textarea
+                  id="message"
+                  name="message"
+                  value={formData.message}
+                  onChange={handleInputChange}
+                  rows={6}
+                  className="mt-1 w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-red-500 focus:border-red-500"
+                  required
+                />
+              </div>
+
+              <Button
+                type="submit"
+                className="w-full bg-red-600 hover:bg-red-700 text-white py-3"
+              >
+                Send Message
+              </Button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom CTA */}
+      <section className="py-16 bg-red-600">
+        <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+          <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6">
+            <Heart className="w-8 h-8 text-white" />
+          </div>
+          <h2 className="text-3xl font-serif text-white mb-4">
+            Stay Connected
+          </h2>
+          <p className="text-white/90 mb-6">
+            Follow us on social media for the latest updates and
+            behind-the-scenes content.
+          </p>
+          <div className="flex justify-center space-x-4">
+            <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+              <Heart className="w-5 h-5 text-white" />
+            </div>
+            <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+              <Heart className="w-5 h-5 text-white" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

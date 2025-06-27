@@ -1,0 +1,38 @@
+[project]
+name = "Swimsuit Ecommerce Store"
+description = "Minimal ecommerce site selling a single swimsuit product with Stripe and admin dashboard"
+
+[frontend]
+framework = "nextjs"
+router = "app"
+css = "tailwind"
+components = ["shadcn", "radix"]
+
+[auth]
+type = "supabase" # or change to "jwt" if doing custom login
+admin_protection = true
+admin_routes = ["/admin", "/admin/dashboard", "/admin/login"]
+
+[database]
+type = "postgres"
+orm = "prisma"
+
+[payments]
+provider = "stripe"
+checkout = "hosted"
+webhooks = true
+
+[pages]
+static = ["/about", "/contact", "/sizing-guide"]
+dynamic = ["/", "/product", "/checkout", "/success"]
+admin = ["/admin/login", "/admin/dashboard"]
+
+[shipping]
+export = "csv"
+
+[deployment]
+platform = "vercel"
+
+[images]
+optimize = true
+responsive = true

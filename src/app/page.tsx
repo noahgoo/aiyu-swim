@@ -48,79 +48,58 @@ export default function HomePage() {
               AIYU'S FIRST LAUNCH:
             </p>
             <h2 className="text-5xl md:text-6xl font-serif text-red-600 mb-12">
-              The Angel Collection
+              The Angel Set
             </h2>
           </div>
 
           {/* Product Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-            {/* Product 1 */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 max-w-5xl mx-auto">
+            {/* Product 1 - Bottom */}
             <div className="text-center">
-              <div className="aspect-square bg-gradient-to-br from-slate-200 to-slate-300 rounded-3xl mb-6 overflow-hidden">
-                <div className="w-full h-full flex items-center justify-center bg-black/5">
-                  <div className="text-slate-600">
-                    <div className="w-24 h-24 bg-white/50 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <Heart className="w-12 h-12 text-slate-600" />
-                    </div>
-                    <p className="text-lg">Black Bikini Top</p>
-                  </div>
-                </div>
-              </div>
-              <h3 className="text-xl font-medium text-red-600 mb-2 tracking-wider">
-                COLOR 1
-              </h3>
-              <Button
-                variant="outline"
-                className="border-red-600 text-red-600 hover:bg-red-600 hover:text-white rounded-full px-8 py-2"
+              <div
+                className="w-full aspect-[4/5] overflow-hidden"
+                style={{
+                  borderRadius: "50% 50% 0 0",
+                }}
               >
-                ADD TO BAG - $25
-              </Button>
+                <img
+                  src="/product-bottom.JPG"
+                  alt="Aiyu Swimsuit Bottom"
+                  className="w-full h-full object-cover"
+                />
+              </div>
             </div>
 
-            {/* Product 2 */}
+            {/* Product 2 - Photo */}
             <div className="text-center">
-              <div className="aspect-square bg-gradient-to-br from-blue-200 to-blue-300 rounded-3xl mb-6 overflow-hidden">
-                <div className="w-full h-full flex items-center justify-center">
-                  <div className="text-white">
-                    <div className="w-24 h-24 bg-white/30 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <Heart className="w-12 h-12 text-white" />
-                    </div>
-                    <p className="text-lg">Ocean Scene</p>
-                  </div>
-                </div>
-              </div>
-              <h3 className="text-xl font-medium text-red-600 mb-2 tracking-wider">
-                COLOR 2
-              </h3>
-              <Button
-                variant="outline"
-                className="border-red-600 text-red-600 hover:bg-red-600 hover:text-white rounded-full px-8 py-2"
+              <div
+                className="w-full aspect-[4/5] overflow-hidden"
+                style={{
+                  borderRadius: "50% 50% 0 0",
+                }}
               >
-                ADD TO BAG - $55
-              </Button>
+                <img
+                  src="/product-photo.JPG"
+                  alt="Aiyu Swimsuit"
+                  className="w-full h-full object-cover"
+                />
+              </div>
             </div>
 
-            {/* Product 3 */}
+            {/* Product 3 - Top */}
             <div className="text-center">
-              <div className="aspect-square bg-gradient-to-br from-slate-200 to-slate-300 rounded-3xl mb-6 overflow-hidden">
-                <div className="w-full h-full flex items-center justify-center bg-black/5">
-                  <div className="text-slate-600">
-                    <div className="w-24 h-24 bg-white/50 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <Heart className="w-12 h-12 text-slate-600" />
-                    </div>
-                    <p className="text-lg">Black Bikini Set</p>
-                  </div>
-                </div>
-              </div>
-              <h3 className="text-xl font-medium text-red-600 mb-2 tracking-wider">
-                COLOR 3
-              </h3>
-              <Button
-                variant="outline"
-                className="border-red-600 text-red-600 hover:bg-red-600 hover:text-white rounded-full px-8 py-2"
+              <div
+                className="w-full aspect-[4/5] overflow-hidden"
+                style={{
+                  borderRadius: "50% 50% 0 0",
+                }}
               >
-                ADD TO BAG - $32
-              </Button>
+                <img
+                  src="/product-top.JPG"
+                  alt="Aiyu Swimsuit Top"
+                  className="w-full h-full object-cover"
+                />
+              </div>
             </div>
           </div>
 

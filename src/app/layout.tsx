@@ -19,6 +19,13 @@ export const metadata: Metadata = {
   description:
     "Premium swimwear designed for the modern woman. Made with sustainable materials and timeless style.",
   keywords: "swimwear, swimsuit, bikini, premium, sustainable, women's fashion",
+  icons: [
+    {
+      url: "/aiyulogo-12.png",
+      sizes: "any",
+      type: "image/png",
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -28,6 +35,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link rel="icon" href="/aiyulogo-12.png" type="image/png" />
+        <link rel="shortcut icon" href="/aiyulogo-12.png" type="image/png" />
+        <link rel="apple-touch-icon" href="/aiyulogo-12.png" />
+      </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
       >

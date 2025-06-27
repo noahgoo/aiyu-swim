@@ -1,13 +1,22 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Star, Shield, Truck, Heart } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import {
+  Star,
+  Shield,
+  Truck,
+  Heart,
+  Instagram,
+  Play,
+  Youtube,
+} from "lucide-react";
 import AiyuLogo from "@/components/aiyu-logo";
 
 export default function HomePage() {
   return (
     <div className="min-h-screen">
-      {/* Hero Section with Wave Background */}
+      {/* Hero Section with Fixed Wave Background */}
       <section
         className="relative min-h-screen flex items-center justify-center"
         style={{
@@ -15,6 +24,7 @@ export default function HomePage() {
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
+          backgroundAttachment: "fixed",
         }}
       >
         {/* Overlay for better text contrast */}
@@ -31,7 +41,7 @@ export default function HomePage() {
       </section>
 
       {/* The Angel Collection Section */}
-      <section className="py-24 bg-gradient-to-br from-pink-100 to-pink-200">
+      <section className="py-24 bg-gradient-to-br from-pink-100 to-pink-200 relative z-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <p className="text-red-600 text-lg font-medium tracking-wider uppercase mb-4">
@@ -127,108 +137,35 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Brand Message Section */}
-      <section className="py-24 bg-red-600 relative overflow-hidden">
-        {/* Background Images */}
-        <div className="absolute left-8 top-1/2 transform -translate-y-1/2 w-64 h-80 bg-gradient-to-br from-slate-200 to-slate-300 rounded-2xl opacity-90">
-          <div className="w-full h-full flex items-center justify-center">
-            <div className="text-slate-600 text-center">
-              <Heart className="w-16 h-16 mx-auto mb-4" />
-              <p>Beach Photo</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="absolute right-8 top-1/2 transform -translate-y-1/2 w-64 h-80 bg-gradient-to-br from-blue-200 to-blue-400 rounded-2xl">
-          <div className="w-full h-full flex items-center justify-center">
-            <div className="text-white text-center">
-              <Heart className="w-16 h-16 mx-auto mb-4" />
-              <p>Ocean View</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8 relative z-10">
-          <h2 className="text-4xl md:text-6xl font-serif text-white mb-8 leading-tight">
-            you perfect human.
-          </h2>
-          <div className="text-xl md:text-2xl text-white/90 mb-12 leading-relaxed max-w-3xl mx-auto">
-            <p>
-              We are{" "}
-              <span className="inline-block align-middle">
-                <AiyuLogo
-                  variant="red"
-                  size="sm"
-                  className="filter brightness-0 invert"
-                />
-              </span>{" "}
-              Swim. We do this & want to remind you of this & this. We want you
-              to feel this way & know that you are a perfect human to us. &lt;3
-              Shop our first launch & be the angel you are.
-            </p>
-          </div>
-          <Link href="/about">
-            <Button
-              variant="outline"
-              size="lg"
-              className="border-white text-white hover:bg-white hover:text-red-600 rounded-full px-12 py-4 text-lg tracking-wider"
-            >
-              LEARN MORE
-            </Button>
-          </Link>
-        </div>
-      </section>
-
-      {/* Pre Order Section */}
-      <section className="py-24 bg-gradient-to-br from-pink-100 to-pink-200">
+      {/* Instagram Section */}
+      <section className="py-16 bg-red-600 relative z-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-serif text-red-600 mb-8">
-              Pre Order Now
-            </h2>
+          {/* Instagram Header */}
+          <div className="text-center mb-12">
+            <div className="flex items-center justify-center space-x-3 mb-6">
+              <Instagram className="w-8 h-8 text-white" />
+              <h2 className="text-2xl md:text-3xl font-medium text-white">
+                @aiyuswim
+              </h2>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Repeat product grid with different styling */}
-            {[1, 2, 3].map((item) => (
-              <div key={item} className="text-center">
-                <div className="aspect-square bg-gradient-to-br from-slate-200 to-slate-300 rounded-2xl mb-6 overflow-hidden">
-                  <div className="w-full h-full flex items-center justify-center">
-                    <div className="text-slate-600">
-                      <Heart className="w-16 h-16 mx-auto mb-4" />
-                      <p className="text-lg">Bikini {item}</p>
-                    </div>
+          {/* Instagram Grid */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+            {/* Placeholder Instagram Images */}
+            {[1, 2, 3, 4].map((item) => (
+              <div
+                key={item}
+                className="aspect-square bg-gradient-to-br from-pink-200 to-pink-300 rounded-lg overflow-hidden"
+              >
+                <div className="w-full h-full flex items-center justify-center">
+                  <div className="text-pink-600 text-center">
+                    <Heart className="w-12 h-12 mx-auto mb-2" />
+                    <p className="text-sm">Post {item}</p>
                   </div>
                 </div>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Final Brand Section */}
-      <section className="py-24 bg-black">
-        <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-          <div className="mb-12">
-            <AiyuLogo variant="red" size="3xl" />
-          </div>
-        </div>
-      </section>
-
-      {/* Pink Variant Logo */}
-      <section className="py-24 bg-black">
-        <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-          <div className="mb-12">
-            <AiyuLogo variant="pink" size="3xl" />
-          </div>
-        </div>
-      </section>
-
-      {/* Final Logo Mark */}
-      <section className="py-24 bg-white">
-        <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-          <div className="text-8xl md:text-9xl font-serif text-red-600 tracking-wider">
-            a;
           </div>
         </div>
       </section>

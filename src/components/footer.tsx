@@ -1,110 +1,87 @@
 import Link from "next/link";
-import { Heart } from "lucide-react";
+import { Heart, Instagram, Play, Youtube } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import AiyuLogo from "./aiyu-logo";
 
 export default function Footer() {
   return (
-    <footer className="bg-black text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* Brand */}
-          <div className="space-y-4">
-            <div className="flex items-center">
-              <AiyuLogo variant="red" size="lg" />
+    <footer className="bg-gradient-to-br from-pink-200 to-pink-300">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="flex flex-col lg:flex-row items-center justify-between space-y-8 lg:space-y-0 lg:space-x-12 mb-12">
+          {/* Left side - Angel graphic and text */}
+          <div className="flex items-center space-x-6">
+            <div className="w-16 h-16 text-red-600">
+              <Heart className="w-full h-full" />
             </div>
-            <p className="text-gray-400 text-sm leading-relaxed">
-              Premium swimwear designed for the perfect human - you. Celebrating
-              self-love, confidence, and authentic beauty.
-            </p>
+            <div>
+              <h3 className="text-2xl md:text-3xl font-serif text-red-600 mb-2">
+                Our emails are cute, too.
+              </h3>
+            </div>
           </div>
 
-          {/* Shop */}
-          <div>
-            <h3 className="text-white font-medium mb-4 tracking-wider uppercase text-sm">
-              Shop
-            </h3>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link
-                  href="/product"
-                  className="text-gray-400 hover:text-red-400 transition-colors"
-                >
-                  The Angel Collection
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/sizing-guide"
-                  className="text-gray-400 hover:text-red-400 transition-colors"
-                >
-                  Size Guide
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* About */}
-          <div>
-            <h3 className="text-white font-medium mb-4 tracking-wider uppercase text-sm">
-              About
-            </h3>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link
-                  href="/about"
-                  className="text-gray-400 hover:text-red-400 transition-colors"
-                >
-                  Our Story
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contact"
-                  className="text-gray-400 hover:text-red-400 transition-colors"
-                >
-                  Contact
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Support */}
-          <div>
-            <h3 className="text-white font-medium mb-4 tracking-wider uppercase text-sm">
-              Support
-            </h3>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <a
-                  href="mailto:hello@aiyu.com"
-                  className="text-gray-400 hover:text-red-400 transition-colors"
-                >
-                  hello@aiyu.com
-                </a>
-              </li>
-              <li>
-                <span className="text-gray-400">Response within 24 hours</span>
-              </li>
-            </ul>
+          {/* Right side - Email signup */}
+          <div className="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-4">
+            <Input
+              type="email"
+              placeholder="Enter your e-mail"
+              className="w-full sm:w-80 bg-white/90 border-red-200 focus:border-red-400 text-gray-800 placeholder:text-gray-500"
+            />
+            <Button className="bg-red-600 hover:bg-red-700 text-white px-8 py-2 rounded-md whitespace-nowrap">
+              Subscribe Now
+            </Button>
           </div>
         </div>
 
-        {/* Bottom */}
-        <div className="border-t border-gray-800 mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center">
-          <p className="text-gray-400 text-sm">
-            © 2024{" "}
-            <AiyuLogo
-              variant="red"
-              size="sm"
-              className="inline-block align-middle mx-1"
-            />
-            . All rights reserved.
-          </p>
-          <div className="flex items-center mt-4 sm:mt-0">
-            <Heart className="w-4 h-4 text-red-600 mr-2" />
-            <span className="text-gray-400 text-sm">
-              Made with love for perfect humans
-            </span>
+        {/* Navigation Links */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+          <div className="space-y-2">
+            <Link
+              href="/product"
+              className="block text-red-600 hover:text-red-700 font-medium"
+            >
+              Shop All
+            </Link>
+            <Link
+              href="/about"
+              className="block text-red-600 hover:text-red-700"
+            >
+              About
+            </Link>
+            <Link
+              href="/contact"
+              className="block text-red-600 hover:text-red-700"
+            >
+              Email Us
+            </Link>
+          </div>
+          <div className="space-y-2">
+            <Link
+              href="/sizing-guide"
+              className="block text-red-600 hover:text-red-700 font-medium"
+            >
+              FAQ & Shipping
+            </Link>
+            <p className="text-red-600">Terms of Use</p>
+            <p className="text-red-600">My Account</p>
+          </div>
+          <div className="space-y-2">
+            <h4 className="font-medium text-red-600">Follow Us</h4>
+            <div className="flex justify-center space-x-4">
+              <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center">
+                <Instagram className="w-4 h-4 text-red-600" />
+              </div>
+              <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center">
+                <Play className="w-4 h-4 text-red-600" />
+              </div>
+              <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center">
+                <Youtube className="w-4 h-4 text-red-600" />
+              </div>
+            </div>
+          </div>
+          <div className="flex justify-center">
+            <AiyuLogo variant="red" size="2xl" />
           </div>
         </div>
       </div>

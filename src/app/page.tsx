@@ -12,17 +12,18 @@ import {
   Youtube,
 } from "lucide-react";
 import AiyuLogo from "@/components/aiyu-logo";
+import InstagramFeed from "@/components/instagram-feed";
 
 export default function HomePage() {
   return (
     <div className="min-h-screen">
       {/* Hero Section with Fixed Wave Background */}
       <section
-        className="relative min-h-screen flex items-center justify-center"
+        className="relative h-[65vh] flex items-center justify-center"
         style={{
           backgroundImage: "url(/wave.jpg)",
           backgroundSize: "cover",
-          backgroundPosition: "center",
+          backgroundPosition: "center bottom",
           backgroundRepeat: "no-repeat",
           backgroundAttachment: "fixed",
         }}
@@ -41,7 +42,7 @@ export default function HomePage() {
       </section>
 
       {/* The Angel Collection Section */}
-      <section className="py-24 bg-gradient-to-br from-pink-100 to-pink-200 relative z-20">
+      <section className="py-12 bg-gradient-to-br from-pink-100 to-pink-200 relative z-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <p className="text-red-600 text-lg font-medium tracking-wider uppercase mb-4">
@@ -130,24 +131,20 @@ export default function HomePage() {
           </div>
 
           {/* Instagram Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-            {/* Placeholder Instagram Images */}
-            {[1, 2, 3, 4].map((item) => (
-              <div
-                key={item}
-                className="aspect-square bg-gradient-to-br from-pink-200 to-pink-300 rounded-lg overflow-hidden"
-              >
-                <div className="w-full h-full flex items-center justify-center">
-                  <div className="text-pink-600 text-center">
-                    <Heart className="w-12 h-12 mx-auto mb-2" />
-                    <p className="text-sm">Post {item}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
+          <div className="mb-12">
+            <InstagramFeed />
           </div>
         </div>
       </section>
+
+      {/* Fixed Logo Icon - Bottom Right */}
+      <div className="fixed bottom-6 right-6 z-50">
+        <img
+          src="/aiyulogo-14.png"
+          alt="Aiyu Logo"
+          className="w-16 h-16 object-contain"
+        />
+      </div>
     </div>
   );
 }

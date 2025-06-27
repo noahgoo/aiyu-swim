@@ -1,0 +1,27 @@
+I'm building a minimal, modern ecommerce site for a swimsuit brand launching a single product. Here's what I need the site to do:
+
+✅ Features:
+- Homepage: hero image, brand logo, CTA (Buy Now)
+- Product page: image(s), price ($100), size picker (XS, S, M, L), Buy button
+- Checkout: collect name, email, shipping address, size → redirect to Stripe Checkout
+- Stripe integration: handle payments and store order data
+- Success page: show order confirmation
+- Admin login: email/password auth
+- Admin dashboard: view and export orders (CSV)
+- Static pages: 
+  - `/about`: info about the brand
+  - `/contact`: basic contact info or form
+  - `/sizing-guide`: show size chart
+- Responsive design, fast loading
+- Authentication and protected admin dashboard
+
+💡 Notes:
+- Use **Next.js App Router**
+- Style with **Tailwind CSS**
+- Use **shadcn/ui** or **Radix UI** for components
+- Use **Supabase** or **Prisma + SQLite** to store orders
+- Secure admin routes with basic auth or Supabase Auth
+- Only one product for now — no cart, just buy flow
+- Collect customer info and export as CSV
+
+Please scaffold this project and generate pages, components, and backend logic accordingly.

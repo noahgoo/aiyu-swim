@@ -14,6 +14,7 @@ import { Heart, ChevronDown } from "lucide-react";
 
 export default function ProductPage() {
   const [selectedSize, setSelectedSize] = useState("");
+  const [quantity, setQuantity] = useState(1);
   const [showProductInfo, setShowProductInfo] = useState(true);
   const [showReturnPolicy, setShowReturnPolicy] = useState(true);
   const [selectedImage, setSelectedImage] = useState(0);
@@ -94,6 +95,33 @@ export default function ProductPage() {
               </Select>
             </div>
 
+            {/* Quantity Selection */}
+            <div className="space-y-3">
+              <label className="block text-sm font-medium text-gray-700">
+                Quantity
+              </label>
+              <Select
+                value={quantity.toString()}
+                onValueChange={(value) => setQuantity(parseInt(value))}
+              >
+                <SelectTrigger className="w-full border-gray-300 rounded-none h-12">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="1">1</SelectItem>
+                  <SelectItem value="2">2</SelectItem>
+                  <SelectItem value="3">3</SelectItem>
+                  <SelectItem value="4">4</SelectItem>
+                  <SelectItem value="5">5</SelectItem>
+                  <SelectItem value="6">6</SelectItem>
+                  <SelectItem value="7">7</SelectItem>
+                  <SelectItem value="8">8</SelectItem>
+                  <SelectItem value="9">9</SelectItem>
+                  <SelectItem value="10">10</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
             {/* Shipping Info */}
             <p className="text-sm text-gray-600">
               Expected to ship early September
@@ -168,6 +196,15 @@ export default function ProductPage() {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Fixed Logo Icon - Bottom Right */}
+      <div className="fixed bottom-6 right-6 z-50">
+        <img
+          src="/aiyulogo-13.png"
+          alt="Aiyu Logo"
+          className="w-16 h-16 object-contain"
+        />
       </div>
     </div>
   );

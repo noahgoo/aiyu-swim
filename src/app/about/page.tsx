@@ -115,13 +115,7 @@ export default function AboutPage() {
       <section className="py-24" style={{ backgroundColor: "#CA2128" }}>
         <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
           <h2 className="text-4xl md:text-5xl font-serif text-white mb-8">
-            Join the{" "}
-            <AiyuLogo
-              variant="red"
-              size="lg"
-              className="filter brightness-0 invert inline-block align-middle mx-2"
-            />{" "}
-            community and embrace your perfect self.
+            Join the Aiyu community and embrace your perfect self.
           </h2>
           <Link href="/product">
             <Button
@@ -133,6 +127,14 @@ export default function AboutPage() {
           </Link>
         </div>
       </section>
+      {/* Fixed Logo Icon - Bottom Right */}
+      <div className="fixed bottom-6 right-6 z-50">
+        <img
+          src="/aiyulogo-13.png"
+          alt="Aiyu Logo"
+          className="w-16 h-16 object-contain"
+        />
+      </div>
     </div>
   );
 }

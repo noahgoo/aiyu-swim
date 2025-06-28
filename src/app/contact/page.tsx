@@ -64,8 +64,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="font-medium text-gray-900 mb-1">Email</h3>
-                  <p className="text-gray-700">hello@aiyu.com</p>
-                  <p className="text-gray-700">support@aiyu.com</p>
+                  <p className="text-gray-700">aiyuswim@gmail.com</p>
                 </div>
               </div>
 
@@ -80,9 +79,6 @@ export default function ContactPage() {
                   <p className="text-gray-700">
                     We typically respond within 24 hours
                   </p>
-                  <p className="text-gray-700">
-                    Monday - Friday, 9AM - 6PM PST
-                  </p>
                 </div>
               </div>
 
@@ -92,8 +88,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="font-medium text-gray-900 mb-1">Based In</h3>
-                  <p className="text-gray-700">California, USA</p>
-                  <p className="text-gray-700">Shipping worldwide</p>
+                  <p className="text-gray-700">Utah, USA</p>
                 </div>
               </div>
             </div>
@@ -226,6 +221,15 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      {/* Fixed Logo Icon - Bottom Right */}
+      <div className="fixed bottom-6 right-6 z-50">
+        <img
+          src="/aiyulogo-13.png"
+          alt="Aiyu Logo"
+          className="w-16 h-16 object-contain"
+        />
+      </div>
     </div>
   );
 }

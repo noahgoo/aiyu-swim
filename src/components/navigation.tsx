@@ -1,13 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, ShoppingBag, User } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Menu, X, ShoppingCart, User } from "lucide-react";
 import AiyuLogo from "./aiyu-logo";
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [cartItemCount, setCartItemCount] = useState(0);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    // This ensures we're on the client side and prevents hydration mismatch
+    setIsClient(true);
+    // TODO: Replace with actual cart state management
+    // For now, set a placeholder value after hydration
+    setCartItemCount(2);
+  }, []);
 
   return (
     <nav className="bg-white shadow-sm border-b sticky top-0 z-50">
@@ -69,14 +80,22 @@ export default function Navigation() {
                 <User className="w-4 h-4" />
               </Button>
             </Link>
-            <Link href="/product">
+            <Link href="/checkout">
               <Button
                 variant="ghost"
                 size="sm"
-                className="hover:opacity-80 transition-opacity"
+                className="hover:opacity-80 transition-opacity relative"
                 style={{ color: "#CA2128" }}
               >
-                <ShoppingBag className="w-4 h-4" />
+                <ShoppingCart className="w-4 h-4" />
+                {isClient && cartItemCount > 0 && (
+                  <Badge
+                    className="absolute -top-2 -right-2 h-5 w-5 rounded-full p-0 flex items-center justify-center text-xs font-bold text-white"
+                    style={{ backgroundColor: "#CA2128" }}
+                  >
+                    {cartItemCount}
+                  </Badge>
+                )}
               </Button>
             </Link>
           </div>
@@ -158,15 +177,23 @@ export default function Navigation() {
                     Log In
                   </Button>
                 </Link>
-                <Link href="/product" onClick={() => setIsMenuOpen(false)}>
+                <Link href="/checkout" onClick={() => setIsMenuOpen(false)}>
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="hover:opacity-80 transition-opacity"
+                    className="hover:opacity-80 transition-opacity relative"
                     style={{ color: "#CA2128" }}
                   >
-                    <ShoppingBag className="w-4 h-4 mr-2" />
-                    Shop
+                    <ShoppingCart className="w-4 h-4 mr-2" />
+                    Cart
+                    {isClient && cartItemCount > 0 && (
+                      <Badge
+                        className="absolute -top-2 -right-2 h-5 w-5 rounded-full p-0 flex items-center justify-center text-xs font-bold text-white"
+                        style={{ backgroundColor: "#CA2128" }}
+                      >
+                        {cartItemCount}
+                      </Badge>
+                    )}
                   </Button>
                 </Link>
               </div>

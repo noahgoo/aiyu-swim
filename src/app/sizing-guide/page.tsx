@@ -328,6 +328,14 @@ export default function SizingGuidePage() {
           </Link>
         </div>
       </div>
+      {/* Fixed Logo Icon - Bottom Right */}
+      <div className="fixed bottom-6 right-6 z-50">
+        <img
+          src="/aiyulogo-13.png"
+          alt="Aiyu Logo"
+          className="w-16 h-16 object-contain"
+        />
+      </div>
     </div>
   );
 }

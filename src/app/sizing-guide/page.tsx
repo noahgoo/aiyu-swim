@@ -20,7 +20,10 @@ export default function SizingGuidePage() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Title */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-serif text-red-600 mb-6">
+          <h1
+            className="text-4xl md:text-5xl font-serif mb-6"
+            style={{ color: "#CA2128" }}
+          >
             Size Guide
           </h1>
           <p className="text-xl text-gray-700">
@@ -162,7 +165,10 @@ export default function SizingGuidePage() {
         </div>
 
         {/* Care Instructions */}
-        <div className="bg-red-600 rounded-lg p-6 text-white">
+        <div
+          className="rounded-lg p-6 text-white"
+          style={{ backgroundColor: "#CA2128" }}
+        >
           <h2 className="text-2xl font-medium mb-4">Care Instructions</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>

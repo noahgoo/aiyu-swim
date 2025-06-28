@@ -35,7 +35,10 @@ export default function SuccessPage() {
 
   if (!orderData) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-pink-50 to-pink-100 flex items-center justify-center">
+      <div
+        className="min-h-screen flex items-center justify-center"
+        style={{ backgroundColor: "#FACCCF" }}
+      >
         <div className="text-center">
           <h1 className="text-2xl font-serif text-red-600 mb-4">
             Order Not Found
@@ -60,7 +63,10 @@ export default function SuccessPage() {
         <div className="text-center mb-12">
           <div className="mb-6">
             <CheckCircle className="w-20 h-20 text-green-600 mx-auto mb-4" />
-            <h1 className="text-4xl md:text-5xl font-serif text-red-600 mb-4">
+            <h1
+              className="text-4xl md:text-5xl font-serif mb-4"
+              style={{ color: "#CA2128" }}
+            >
               Order Confirmed!
             </h1>
             <p className="text-xl text-red-700/80 mb-2">
@@ -138,7 +144,10 @@ export default function SuccessPage() {
         </div>
 
         {/* What's Next Section */}
-        <Card className="bg-red-600 text-white mb-12">
+        <Card
+          className="text-white mb-12"
+          style={{ backgroundColor: "#CA2128" }}
+        >
           <CardContent className="text-center py-12">
             <Heart className="w-16 h-16 mx-auto mb-6 text-white" />
             <h2 className="text-3xl md:text-4xl font-serif mb-6">

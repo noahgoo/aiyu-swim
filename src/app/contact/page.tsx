@@ -34,9 +34,12 @@ export default function ContactPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="py-24 bg-gradient-to-br from-pink-100 to-pink-200">
+      <section className="py-24" style={{ backgroundColor: "#FACCCF" }}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-5xl md:text-6xl font-serif text-red-600 mb-8 tracking-wider">
+          <h1
+            className="text-5xl md:text-6xl font-serif mb-8 tracking-wider"
+            style={{ color: "#CA2128" }}
+          >
             Get In Touch
           </h1>
           <p className="text-xl text-red-700/80 leading-relaxed">
@@ -201,7 +204,7 @@ export default function ContactPage() {
       </div>
 
       {/* Bottom CTA */}
-      <section className="py-16 bg-red-600">
+      <section className="py-16" style={{ backgroundColor: "#CA2128" }}>
         <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
           <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6">
             <Heart className="w-8 h-8 text-white" />

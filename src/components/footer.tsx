@@ -1,88 +1,113 @@
 import Link from "next/link";
-import { Heart, Instagram, Play, Youtube } from "lucide-react";
+import { Instagram, Play, Youtube } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import AiyuLogo from "./aiyu-logo";
 
 export default function Footer() {
   return (
-    <footer className="bg-gradient-to-br from-pink-200 to-pink-300">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="flex flex-col lg:flex-row items-center justify-between space-y-8 lg:space-y-0 lg:space-x-12 mb-12">
-          {/* Left side - Angel graphic and text */}
-          <div className="flex items-center space-x-6">
-            <div className="w-16 h-16 text-red-600">
-              <Heart className="w-full h-full" />
+    <footer style={{ backgroundColor: "#FACCCF" }}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* Top Row - Angel + Text, Navigation Links, Large Logo */}
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-center mb-12">
+          {/* Left - Angel + Text */}
+          <div className="lg:col-span-2 flex items-center space-x-4">
+            <div className="w-24 h-24 flex-shrink-0">
+              <img
+                src="/aiyulogo-09_edited.png"
+                alt="Angel illustration"
+                className="w-full h-full object-contain"
+              />
             </div>
             <div>
-              <h3 className="text-2xl md:text-3xl font-serif text-red-600 mb-2">
+              <h3
+                className="text-2xl md:text-3xl font-serif leading-tight"
+                style={{ color: "#CA2128" }}
+              >
                 Our emails are cute, too.
               </h3>
             </div>
           </div>
 
-          {/* Right side - Email signup */}
-          <div className="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-4">
-            <Input
-              type="email"
-              placeholder="Enter your e-mail"
-              className="w-full sm:w-80 bg-white/90 border-red-200 focus:border-red-400 text-gray-800 placeholder:text-gray-500"
+          {/* Center - Navigation Links */}
+          <div className="lg:col-span-2 grid grid-cols-2 gap-1 text-center">
+            <div className="space-y-2">
+              <Link
+                href="/product"
+                className="block font-medium hover:opacity-80 transition-opacity"
+                style={{ color: "#CA2128" }}
+              >
+                Shop All
+              </Link>
+              <Link
+                href="/about"
+                className="block hover:opacity-80 transition-opacity"
+                style={{ color: "#CA2128" }}
+              >
+                About
+              </Link>
+              <Link
+                href="/contact"
+                className="block hover:opacity-80 transition-opacity"
+                style={{ color: "#CA2128" }}
+              >
+                Email Us
+              </Link>
+            </div>
+            <div className="space-y-2">
+              <Link
+                href="/sizing-guide"
+                className="block font-medium hover:opacity-80 transition-opacity"
+                style={{ color: "#CA2128" }}
+              >
+                FAQ & Shipping
+              </Link>
+              <p
+                className="cursor-pointer hover:opacity-80 transition-opacity"
+                style={{ color: "#CA2128" }}
+              >
+                Terms of Use
+              </p>
+              <p
+                className="cursor-pointer hover:opacity-80 transition-opacity"
+                style={{ color: "#CA2128" }}
+              >
+                My Account
+              </p>
+            </div>
+          </div>
+
+          {/* Right - Large Aiyu Logo */}
+          <div className="lg:col-span-1 flex justify-center items-center">
+            <img
+              src="/aiyulogo-12.png"
+              alt="Aiyu Logo"
+              className="h-50 w-auto object-contain"
             />
-            <Button className="bg-red-600 hover:bg-red-700 text-white px-8 py-2 rounded-md whitespace-nowrap">
-              Subscribe Now
-            </Button>
           </div>
         </div>
 
-        {/* Navigation Links */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-          <div className="space-y-2">
-            <Link
-              href="/product"
-              className="block text-red-600 hover:text-red-700 font-medium"
-            >
-              Shop All
-            </Link>
-            <Link
-              href="/about"
-              className="block text-red-600 hover:text-red-700"
-            >
-              About
-            </Link>
-            <Link
-              href="/contact"
-              className="block text-red-600 hover:text-red-700"
-            >
-              Email Us
-            </Link>
-          </div>
-          <div className="space-y-2">
-            <Link
-              href="/sizing-guide"
-              className="block text-red-600 hover:text-red-700 font-medium"
-            >
-              FAQ & Shipping
-            </Link>
-            <p className="text-red-600">Terms of Use</p>
-            <p className="text-red-600">My Account</p>
-          </div>
-          <div className="space-y-2">
-            <h4 className="font-medium text-red-600">Follow Us</h4>
-            <div className="flex justify-center space-x-4">
-              <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center">
-                <Instagram className="w-4 h-4 text-red-600" />
-              </div>
-              <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center">
-                <Play className="w-4 h-4 text-red-600" />
-              </div>
-              <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center">
-                <Youtube className="w-4 h-4 text-red-600" />
-              </div>
-            </div>
-          </div>
-          <div className="flex justify-center">
-            <AiyuLogo variant="red" size="2xl" />
-          </div>
+        {/* Bottom Row - Email Input and Subscribe Button */}
+        <div className="flex justify-center items-center gap-4">
+          {/* Email Input */}
+          <Input
+            type="email"
+            placeholder="Enter your e-mail"
+            className="w-full max-w-xs bg-transparent border-b-2 border-t-0 border-l-0 border-r-0 rounded-none px-0 py-2 focus:ring-0"
+            style={{
+              borderBottomColor: "#CA2128",
+              color: "#CA2128",
+            }}
+          />
+
+          {/* Subscribe Button */}
+          <Button
+            className="px-8 py-3 rounded-full font-semibold text-white shadow-md hover:shadow-lg transform hover:scale-105 transition-all duration-200 border-0"
+            style={{
+              backgroundColor: "#CA2128",
+            }}
+          >
+            Subscribe Now
+          </Button>
         </div>
       </div>
     </footer>

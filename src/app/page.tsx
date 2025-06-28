@@ -42,14 +42,23 @@ export default function HomePage() {
       </section>
 
       {/* The Angel Collection Section */}
-      <section className="py-12 bg-gradient-to-br from-pink-100 to-pink-200 relative z-20">
+      <section
+        className="py-12 relative z-20"
+        style={{ backgroundColor: "#FACCCF" }}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <p className="text-red-600 text-lg font-medium tracking-wider uppercase mb-4">
+            <p
+              className="text-lg font-medium tracking-wider uppercase mb-4"
+              style={{ color: "#CA2128" }}
+            >
               AIYU'S FIRST LAUNCH:
             </p>
-            <h2 className="text-5xl md:text-6xl font-serif text-red-600 mb-12">
-              The Angel Set
+            <h2
+              className="text-5xl md:text-6xl font-serif mb-12"
+              style={{ color: "#CA2128" }}
+            >
+              Little Black Tankini
             </h2>
           </div>
 
@@ -108,7 +117,8 @@ export default function HomePage() {
             <Link href="/product">
               <Button
                 size="lg"
-                className="bg-red-600 hover:bg-red-700 text-white rounded-full px-12 py-4 text-lg tracking-wider"
+                className="text-white rounded-full px-12 py-4 text-lg tracking-wider hover:opacity-90 transition-opacity"
+                style={{ backgroundColor: "#CA2128" }}
               >
                 SHOP NOW
               </Button>
@@ -118,7 +128,10 @@ export default function HomePage() {
       </section>
 
       {/* Instagram Section */}
-      <section className="py-16 bg-red-600 relative z-20">
+      <section
+        className="py-16 relative z-20"
+        style={{ backgroundColor: "#CA2128" }}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Instagram Header */}
           <div className="text-center mb-12">
@@ -140,7 +153,7 @@ export default function HomePage() {
       {/* Fixed Logo Icon - Bottom Right */}
       <div className="fixed bottom-6 right-6 z-50">
         <img
-          src="/aiyulogo-14.png"
+          src="/aiyulogo-13.png"
           alt="Aiyu Logo"
           className="w-16 h-16 object-contain"
         />

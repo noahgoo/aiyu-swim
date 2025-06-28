@@ -22,31 +22,36 @@ export default function Navigation() {
           <div className="hidden md:flex items-center space-x-12">
             <Link
               href="/"
-              className="text-red-600 hover:text-red-700 transition-colors font-medium tracking-wide uppercase text-sm"
+              className="transition-colors font-medium tracking-wide uppercase text-sm hover:opacity-80"
+              style={{ color: "#CA2128" }}
             >
               Home
             </Link>
             <Link
               href="/product"
-              className="text-red-600 hover:text-red-700 transition-colors font-medium tracking-wide uppercase text-sm"
+              className="transition-colors font-medium tracking-wide uppercase text-sm hover:opacity-80"
+              style={{ color: "#CA2128" }}
             >
               Shop
             </Link>
             <Link
               href="/about"
-              className="text-red-600 hover:text-red-700 transition-colors font-medium tracking-wide uppercase text-sm"
+              className="transition-colors font-medium tracking-wide uppercase text-sm hover:opacity-80"
+              style={{ color: "#CA2128" }}
             >
               About
             </Link>
             <Link
               href="/sizing-guide"
-              className="text-red-600 hover:text-red-700 transition-colors font-medium tracking-wide uppercase text-sm"
+              className="transition-colors font-medium tracking-wide uppercase text-sm hover:opacity-80"
+              style={{ color: "#CA2128" }}
             >
               Size Guide
             </Link>
             <Link
               href="/contact"
-              className="text-red-600 hover:text-red-700 transition-colors font-medium tracking-wide uppercase text-sm"
+              className="transition-colors font-medium tracking-wide uppercase text-sm hover:opacity-80"
+              style={{ color: "#CA2128" }}
             >
               Contact
             </Link>
@@ -58,7 +63,8 @@ export default function Navigation() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-red-600 hover:text-red-700"
+                className="hover:opacity-80 transition-opacity"
+                style={{ color: "#CA2128" }}
               >
                 <User className="w-4 h-4" />
               </Button>
@@ -67,7 +73,8 @@ export default function Navigation() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="text-red-600 hover:text-red-700"
+                className="hover:opacity-80 transition-opacity"
+                style={{ color: "#CA2128" }}
               >
                 <ShoppingBag className="w-4 h-4" />
               </Button>
@@ -80,7 +87,8 @@ export default function Navigation() {
               variant="ghost"
               size="sm"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="text-red-600"
+              className="hover:opacity-80 transition-opacity"
+              style={{ color: "#CA2128" }}
             >
               {isMenuOpen ? (
                 <X className="w-6 h-6" />
@@ -93,39 +101,47 @@ export default function Navigation() {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="md:hidden border-t border-red-100 py-6">
+          <div
+            className="md:hidden py-6"
+            style={{ borderTopColor: "#FACCCF", borderTopWidth: "1px" }}
+          >
             <div className="flex flex-col space-y-6">
               <Link
                 href="/"
-                className="text-red-600 hover:text-red-700 transition-colors font-medium tracking-wide uppercase text-sm"
+                className="transition-colors font-medium tracking-wide uppercase text-sm hover:opacity-80"
+                style={{ color: "#CA2128" }}
                 onClick={() => setIsMenuOpen(false)}
               >
                 Home
               </Link>
               <Link
                 href="/product"
-                className="text-red-600 hover:text-red-700 transition-colors font-medium tracking-wide uppercase text-sm"
+                className="transition-colors font-medium tracking-wide uppercase text-sm hover:opacity-80"
+                style={{ color: "#CA2128" }}
                 onClick={() => setIsMenuOpen(false)}
               >
                 Shop
               </Link>
               <Link
                 href="/about"
-                className="text-red-600 hover:text-red-700 transition-colors font-medium tracking-wide uppercase text-sm"
+                className="transition-colors font-medium tracking-wide uppercase text-sm hover:opacity-80"
+                style={{ color: "#CA2128" }}
                 onClick={() => setIsMenuOpen(false)}
               >
                 About
               </Link>
               <Link
                 href="/sizing-guide"
-                className="text-red-600 hover:text-red-700 transition-colors font-medium tracking-wide uppercase text-sm"
+                className="transition-colors font-medium tracking-wide uppercase text-sm hover:opacity-80"
+                style={{ color: "#CA2128" }}
                 onClick={() => setIsMenuOpen(false)}
               >
                 Size Guide
               </Link>
               <Link
                 href="/contact"
-                className="text-red-600 hover:text-red-700 transition-colors font-medium tracking-wide uppercase text-sm"
+                className="transition-colors font-medium tracking-wide uppercase text-sm hover:opacity-80"
+                style={{ color: "#CA2128" }}
                 onClick={() => setIsMenuOpen(false)}
               >
                 Contact
@@ -135,7 +151,8 @@ export default function Navigation() {
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="text-red-600 hover:text-red-700"
+                    className="hover:opacity-80 transition-opacity"
+                    style={{ color: "#CA2128" }}
                   >
                     <User className="w-4 h-4 mr-2" />
                     Log In
@@ -145,7 +162,8 @@ export default function Navigation() {
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="text-red-600 hover:text-red-700"
+                    className="hover:opacity-80 transition-opacity"
+                    style={{ color: "#CA2128" }}
                   >
                     <ShoppingBag className="w-4 h-4 mr-2" />
                     Shop

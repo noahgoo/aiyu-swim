@@ -6,9 +6,9 @@ import AiyuLogo from "@/components/aiyu-logo";
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-50 to-pink-100">
+    <div className="min-h-screen" style={{ backgroundColor: "#FACCCF" }}>
       {/* Hero Section */}
-      <section className="py-24 bg-gradient-to-br from-red-600 to-red-700">
+      <section className="py-24" style={{ backgroundColor: "#CA2128" }}>
         <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl md:text-6xl font-serif text-white mb-8 leading-tight">
             We are{" "}
@@ -32,7 +32,10 @@ export default function AboutPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
-              <h2 className="text-3xl md:text-4xl font-serif text-red-600 mb-6">
+              <h2
+                className="text-3xl md:text-4xl font-serif mb-6"
+                style={{ color: "#CA2128" }}
+              >
                 Our Story
               </h2>
               <p className="text-lg text-gray-700 leading-relaxed">
@@ -57,8 +60,11 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="aspect-square bg-gradient-to-br from-pink-200 to-pink-300 rounded-2xl flex items-center justify-center">
-              <div className="text-pink-600 text-center">
+            <div
+              className="aspect-square rounded-2xl flex items-center justify-center"
+              style={{ backgroundColor: "#FACCCF" }}
+            >
+              <div className="text-center" style={{ color: "#CA2128" }}>
                 <Heart className="w-24 h-24 mx-auto mb-4" />
                 <p className="text-xl font-medium">Founder Photo</p>
               </div>
@@ -120,7 +126,7 @@ export default function AboutPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 bg-red-600">
+      <section className="py-24" style={{ backgroundColor: "#CA2128" }}>
         <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
           <h2 className="text-4xl md:text-5xl font-serif text-white mb-8">
             Join the{" "}

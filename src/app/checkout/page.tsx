@@ -88,11 +88,14 @@ export default function CheckoutPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-pink-50 to-pink-100 py-12">
+    <div className="min-h-screen py-12" style={{ backgroundColor: "#FACCCF" }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-serif text-red-600 mb-4">
+          <h1
+            className="text-4xl md:text-5xl font-serif mb-4"
+            style={{ color: "#CA2128" }}
+          >
             Complete Your Order
           </h1>
           <p className="text-xl text-red-700/80">

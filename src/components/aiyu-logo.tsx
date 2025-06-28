@@ -30,7 +30,8 @@ export default function AiyuLogo({
 
   const { width, height, class: heightClass } = sizeMap[size];
 
-  const textColorClass = variant === "pink" ? "text-pink-300" : "text-red-600";
+  const textColorStyle =
+    variant === "pink" ? { color: "#FACCCF" } : { color: "#CA2128" };
   const textSizeClass = {
     sm: "text-lg",
     md: "text-xl",
@@ -43,7 +44,8 @@ export default function AiyuLogo({
   if (logoError) {
     return (
       <div
-        className={`font-serif tracking-wider ${textColorClass} ${textSizeClass} ${className}`}
+        className={`font-serif tracking-wider ${textSizeClass} ${className}`}
+        style={textColorStyle}
       >
         aiyu
       </div>

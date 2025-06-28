@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Heart, Mail, MapPin, Clock } from "lucide-react";
+import { Heart, Mail, MapPin, Clock, Instagram } from "lucide-react";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -211,13 +211,16 @@ export default function ContactPage() {
             Follow us on social media for the latest updates and
             behind-the-scenes content.
           </p>
-          <div className="flex justify-center space-x-4">
-            <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
-              <Heart className="w-5 h-5 text-white" />
-            </div>
-            <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
-              <Heart className="w-5 h-5 text-white" />
-            </div>
+          <div className="flex justify-center items-center space-x-3">
+            <a
+              href="https://instagram.com/aiyuswim"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center space-x-2 bg-white/20 rounded-full px-4 py-2 hover:bg-white/30 transition-colors"
+            >
+              <Instagram className="w-5 h-5 text-white" />
+              <span className="text-white font-medium">@aiyuswim</span>
+            </a>
           </div>
         </div>
       </section>

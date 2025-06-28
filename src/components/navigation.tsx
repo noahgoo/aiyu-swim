@@ -6,18 +6,36 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Menu, X, ShoppingCart, User } from "lucide-react";
 import AiyuLogo from "./aiyu-logo";
+import { getCartItemCount } from "@/lib/cart";
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [cartItemCount, setCartItemCount] = useState(0);
   const [isClient, setIsClient] = useState(false);
 
+  const updateCartCount = () => {
+    const count = getCartItemCount();
+    setCartItemCount(count);
+  };
+
   useEffect(() => {
     // This ensures we're on the client side and prevents hydration mismatch
     setIsClient(true);
-    // TODO: Replace with actual cart state management
-    // For now, set a placeholder value after hydration
-    setCartItemCount(2);
+
+    // Load initial cart count
+    updateCartCount();
+
+    // Listen for cart updates
+    const handleCartUpdate = () => {
+      updateCartCount();
+    };
+
+    window.addEventListener("cartUpdated", handleCartUpdate);
+
+    // Cleanup event listener
+    return () => {
+      window.removeEventListener("cartUpdated", handleCartUpdate);
+    };
   }, []);
 
   return (

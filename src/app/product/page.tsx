@@ -10,20 +10,59 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Heart, ChevronDown } from "lucide-react";
+import { Heart, ChevronDown, ExternalLink, Check } from "lucide-react";
+import { addToCart } from "@/lib/cart";
 
 export default function ProductPage() {
-  const [selectedSize, setSelectedSize] = useState("");
+  const [selectedTopSize, setSelectedTopSize] = useState("");
+  const [selectedBottomSize, setSelectedBottomSize] = useState("");
   const [quantity, setQuantity] = useState(1);
   const [showProductInfo, setShowProductInfo] = useState(true);
   const [showReturnPolicy, setShowReturnPolicy] = useState(true);
   const [selectedImage, setSelectedImage] = useState(0);
+  const [isAddingToCart, setIsAddingToCart] = useState(false);
+  const [addedToCart, setAddedToCart] = useState(false);
 
   const productImages = [
     "/product-photo.JPG",
     "/product-top.JPG",
     "/product-bottom.JPG",
   ];
+
+  const isValidForCheckout = selectedTopSize && selectedBottomSize;
+
+  const handleAddToCart = async () => {
+    if (!isValidForCheckout) return;
+
+    setIsAddingToCart(true);
+
+    try {
+      // Add item to cart
+      addToCart({
+        name: "LITTLE BLACK TANKINI",
+        price: 100.0,
+        topSize: selectedTopSize,
+        bottomSize: selectedBottomSize,
+        quantity: quantity,
+        image: "/product-photo.JPG",
+      });
+
+      // Show success feedback
+      setAddedToCart(true);
+
+      // Reset success state after 2 seconds
+      setTimeout(() => {
+        setAddedToCart(false);
+      }, 2000);
+
+      // Trigger a custom event to update navigation cart count
+      window.dispatchEvent(new CustomEvent("cartUpdated"));
+    } catch (error) {
+      console.error("Error adding to cart:", error);
+    } finally {
+      setIsAddingToCart(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-white">
@@ -73,26 +112,69 @@ export default function ProductPage() {
             </h1>
 
             {/* Price */}
-            <p className="text-xl" style={{ color: "#CA2128" }}>
+            <p className="text-xl" style={{ color: "#EBB4CD" }}>
               $100.00
             </p>
 
             {/* Size Selection */}
-            <div className="space-y-3">
-              <label className="block text-sm font-medium text-gray-700">
-                Size *
-              </label>
-              <Select value={selectedSize} onValueChange={setSelectedSize}>
-                <SelectTrigger className="w-full border-gray-300 rounded-none h-12">
-                  <SelectValue placeholder="Select" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="xs">XS</SelectItem>
-                  <SelectItem value="s">S</SelectItem>
-                  <SelectItem value="m">M</SelectItem>
-                  <SelectItem value="l">L</SelectItem>
-                </SelectContent>
-              </Select>
+            <div className="space-y-4">
+              <div className="flex justify-between items-center">
+                <Link
+                  href="/sizing-guide"
+                  className="text-sm text-[#CA2128] hover:text-red-700 flex items-center gap-1 transition-colors"
+                >
+                  Size Guide <ExternalLink className="w-3 h-3" />
+                </Link>
+              </div>
+
+              {/* Top Size */}
+              <div className="space-y-2">
+                <label className="block text-sm font-medium text-gray-600">
+                  Top Size *
+                </label>
+                <Select
+                  value={selectedTopSize}
+                  onValueChange={setSelectedTopSize}
+                >
+                  <SelectTrigger className="w-full border-gray-300 rounded-none h-12">
+                    <SelectValue placeholder="Select top size" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="xs">XS</SelectItem>
+                    <SelectItem value="s">S</SelectItem>
+                    <SelectItem value="m">M</SelectItem>
+                    <SelectItem value="l">L</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Bottom Size */}
+              <div className="space-y-2">
+                <label className="block text-sm font-medium text-gray-600">
+                  Bottom Size *
+                </label>
+                <Select
+                  value={selectedBottomSize}
+                  onValueChange={setSelectedBottomSize}
+                >
+                  <SelectTrigger className="w-full border-gray-300 rounded-none h-12">
+                    <SelectValue placeholder="Select bottom size" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="xs">XS</SelectItem>
+                    <SelectItem value="s">S</SelectItem>
+                    <SelectItem value="m">M</SelectItem>
+                    <SelectItem value="l">L</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Size validation message */}
+              {(!selectedTopSize || !selectedBottomSize) && (
+                <p className="text-sm text-gray-500">
+                  Please select both top and bottom sizes to continue
+                </p>
+              )}
             </div>
 
             {/* Quantity Selection */}
@@ -122,22 +204,47 @@ export default function ProductPage() {
               </Select>
             </div>
 
-            {/* Shipping Info */}
-            <p className="text-sm text-gray-600">
-              Expected to ship early September
-            </p>
-
             {/* Action Buttons */}
             <div className="flex gap-3">
-              <Link href="/checkout" className="flex-1">
-                <Button
-                  className="w-full h-12 rounded-full text-white font-medium tracking-wide"
-                  style={{ backgroundColor: "#CA2128" }}
-                >
-                  BUY NOW
-                </Button>
-              </Link>
+              <Button
+                onClick={handleAddToCart}
+                className={`w-full h-12 rounded-full font-medium tracking-wide transition-all ${
+                  isValidForCheckout
+                    ? "text-white hover:opacity-90"
+                    : "text-gray-400 cursor-not-allowed opacity-50"
+                }`}
+                style={{
+                  backgroundColor: isValidForCheckout ? "#CA2128" : "#E5E7EB",
+                }}
+                disabled={!isValidForCheckout || isAddingToCart}
+              >
+                {isAddingToCart ? (
+                  "ADDING..."
+                ) : addedToCart ? (
+                  <>
+                    <Check className="w-4 h-4 mr-2" />
+                    ADDED TO CART
+                  </>
+                ) : (
+                  "ADD TO CART"
+                )}
+              </Button>
             </div>
+
+            {/* Success Message */}
+            {addedToCart && (
+              <div className="text-center">
+                <p className="text-sm text-green-600 font-medium">
+                  Item added to cart successfully!
+                </p>
+                <Link
+                  href="/checkout"
+                  className="text-sm text-[#CA2128] hover:text-red-700 underline"
+                >
+                  View Cart
+                </Link>
+              </div>
+            )}
 
             {/* Product Info Accordion */}
             <div className="border-t border-gray-200 pt-6 space-y-4">

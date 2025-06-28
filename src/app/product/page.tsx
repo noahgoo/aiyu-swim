@@ -10,7 +10,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Heart, ChevronDown, ExternalLink, Check } from "lucide-react";
+import {
+  Heart,
+  ChevronDown,
+  ExternalLink,
+  Check,
+  Star,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import { addToCart } from "@/lib/cart";
 
 export default function ProductPage() {
@@ -22,11 +30,57 @@ export default function ProductPage() {
   const [selectedImage, setSelectedImage] = useState(0);
   const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [addedToCart, setAddedToCart] = useState(false);
+  const [currentReviewIndex, setCurrentReviewIndex] = useState(0);
 
   const productImages = [
     "/product-photo.JPG",
     "/product-top.JPG",
     "/product-bottom.JPG",
+  ];
+
+  const reviews = [
+    {
+      id: 1,
+      rating: 5,
+      text: "Absolutely love this tankini! The fit is perfect and the quality is amazing. The high-waisted bottom is so flattering and the top provides great support. Can't wait to wear it on vacation!",
+      author: "Sarah M.",
+      initial: "S",
+    },
+    {
+      id: 2,
+      rating: 5,
+      text: "The sizing guide was so helpful! I ordered a Medium top and Large bottom and the fit is exactly what I wanted. The material feels luxurious and the color is gorgeous.",
+      author: "Maria L.",
+      initial: "M",
+    },
+    {
+      id: 3,
+      rating: 4,
+      text: "Beautiful swimsuit! I love the classic design and the quality is excellent. The only reason I didn't give 5 stars is because I wish it came in more colors. But this black is timeless!",
+      author: "Jessica R.",
+      initial: "J",
+    },
+    {
+      id: 4,
+      rating: 5,
+      text: "Fast shipping and excellent customer service! The tankini fits like a dream and I've gotten so many compliments. Definitely ordering in another size for my sister!",
+      author: "Amanda K.",
+      initial: "A",
+    },
+    {
+      id: 5,
+      rating: 5,
+      text: "This is my third Aiyu purchase and I'm never disappointed! The quality is consistently amazing and the designs are so elegant. This tankini is perfect for both swimming and lounging by the pool.",
+      author: "Rachel T.",
+      initial: "R",
+    },
+    {
+      id: 6,
+      rating: 5,
+      text: "Love love love! The adjustable straps and removable padding make this so versatile. I can customize the fit exactly how I want it. Will definitely be a repeat customer!",
+      author: "Lisa H.",
+      initial: "L",
+    },
   ];
 
   const isValidForCheckout = selectedTopSize && selectedBottomSize;
@@ -62,6 +116,24 @@ export default function ProductPage() {
     } finally {
       setIsAddingToCart(false);
     }
+  };
+
+  const nextReviews = () => {
+    setCurrentReviewIndex((prev) => (prev + 3) % reviews.length);
+  };
+
+  const prevReviews = () => {
+    setCurrentReviewIndex(
+      (prev) => (prev - 3 + reviews.length) % reviews.length
+    );
+  };
+
+  const getCurrentReviews = () => {
+    const current = [];
+    for (let i = 0; i < 3; i++) {
+      current.push(reviews[(currentReviewIndex + i) % reviews.length]);
+    }
+    return current;
   };
 
   return (
@@ -300,6 +372,106 @@ export default function ProductPage() {
                   </div>
                 )}
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Customer Reviews Section */}
+      <div className="bg-[#8B0000] py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-serif text-white mb-4">
+              What Our Customers Say
+            </h2>
+            <div className="flex justify-center items-center gap-2 mb-2">
+              {[...Array(5)].map((_, i) => (
+                <Star
+                  key={i}
+                  className="w-6 h-6 fill-[#EBB4CD] text-[#EBB4CD]"
+                />
+              ))}
+              <span className="text-white/90 ml-2 text-lg">4.8 out of 5</span>
+            </div>
+            <p className="text-white/80">Based on 127 reviews</p>
+          </div>
+
+          {/* Reviews Carousel */}
+          <div className="relative">
+            {/* Left Arrow */}
+            <button
+              onClick={prevReviews}
+              className="absolute -left-18 top-1/2 transform -translate-y-1/2 z-10 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-200"
+              aria-label="Previous reviews"
+            >
+              <ChevronLeft className="w-6 h-6 text-white" />
+            </button>
+
+            {/* Right Arrow */}
+            <button
+              onClick={nextReviews}
+              className="absolute -right-18 top-1/2 transform -translate-y-1/2 z-10 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-200"
+              aria-label="Next reviews"
+            >
+              <ChevronRight className="w-6 h-6 text-white" />
+            </button>
+
+            {/* Reviews Container */}
+            <div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {getCurrentReviews().map((review) => (
+                  <div
+                    key={review.id}
+                    className="bg-white/10 backdrop-blur-sm rounded-lg p-6 border border-white/20"
+                  >
+                    <div className="flex items-center gap-1 mb-3">
+                      {[...Array(review.rating)].map((_, i) => (
+                        <Star
+                          key={i}
+                          className="w-4 h-4 fill-[#EBB4CD] text-[#EBB4CD]"
+                        />
+                      ))}
+                      {[...Array(5 - review.rating)].map((_, i) => (
+                        <Star key={i} className="w-4 h-4 text-white/40" />
+                      ))}
+                    </div>
+                    <p className="text-white/90 mb-4 leading-relaxed">
+                      "{review.text}"
+                    </p>
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                        <span className="text-white font-medium">
+                          {review.initial}
+                        </span>
+                      </div>
+                      <div>
+                        <p className="text-white font-medium">
+                          {review.author}
+                        </p>
+                        <p className="text-white/70 text-sm">Verified Buyer</p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Review Indicators */}
+            <div className="flex justify-center mt-8 gap-2">
+              {Array.from({ length: Math.ceil(reviews.length / 3) }).map(
+                (_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setCurrentReviewIndex(i * 3)}
+                    className={`w-2 h-2 rounded-full transition-all ${
+                      Math.floor(currentReviewIndex / 3) === i
+                        ? "bg-[#EBB4CD]"
+                        : "bg-white/30 hover:bg-white/50"
+                    }`}
+                    aria-label={`Go to review set ${i + 1}`}
+                  />
+                )
+              )}
             </div>
           </div>
         </div>

@@ -5,7 +5,7 @@ import Image from "next/image";
 
 interface AiyuLogoProps {
   variant?: "red" | "pink";
-  size?: "sm" | "md" | "lg" | "xl" | "2xl" | "3xl";
+  size?: "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "5xl" | "6xl";
   className?: string;
 }
 
@@ -24,8 +24,11 @@ export default function AiyuLogo({
     md: { width: 80, height: 27, class: "h-7" },
     lg: { width: 120, height: 40, class: "h-10" },
     xl: { width: 160, height: 53, class: "h-14" },
-    "2xl": { width: 200, height: 67, class: "h-16" },
-    "3xl": { width: 240, height: 80, class: "h-20" },
+    "2xl": { width: 320, height: 107, class: "h-28" },
+    "3xl": { width: 480, height: 160, class: "h-40" },
+    "4xl": { width: 640, height: 213, class: "h-56" },
+    "5xl": { width: 800, height: 266, class: "h-64" },
+    "6xl": { width: 960, height: 320, class: "h-72" },
   };
 
   const { width, height, class: heightClass } = sizeMap[size];
@@ -39,6 +42,9 @@ export default function AiyuLogo({
     xl: "text-4xl",
     "2xl": "text-5xl",
     "3xl": "text-6xl",
+    "4xl": "text-7xl",
+    "5xl": "text-8xl",
+    "6xl": "text-9xl",
   }[size];
 
   if (logoError) {
@@ -59,7 +65,11 @@ export default function AiyuLogo({
       width={width}
       height={height}
       className={`w-auto ${heightClass} ${className}`}
+      style={{
+        imageRendering: "crisp-edges",
+      }}
       priority
+      quality={100}
       onError={() => setLogoError(true)}
     />
   );

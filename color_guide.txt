@@ -1,0 +1,5 @@
+Red #C82125
+Pink #FACCCF
+White #FFFFFF
+Deep Red #8B0000
+Sunset #EBB4CD

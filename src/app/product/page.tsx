@@ -14,8 +14,15 @@ import { Heart, ChevronDown } from "lucide-react";
 
 export default function ProductPage() {
   const [selectedSize, setSelectedSize] = useState("");
-  const [showProductInfo, setShowProductInfo] = useState(false);
-  const [showReturnPolicy, setShowReturnPolicy] = useState(false);
+  const [showProductInfo, setShowProductInfo] = useState(true);
+  const [showReturnPolicy, setShowReturnPolicy] = useState(true);
+  const [selectedImage, setSelectedImage] = useState(0);
+
+  const productImages = [
+    "/product-photo.JPG",
+    "/product-top.JPG",
+    "/product-bottom.JPG",
+  ];
 
   return (
     <div className="min-h-screen bg-white">
@@ -23,12 +30,34 @@ export default function ProductPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Product Image */}
           <div className="space-y-4">
+            {/* Main Image */}
             <div className="aspect-[3/4] bg-gray-100 rounded-lg overflow-hidden">
               <img
-                src="/product-photo.JPG"
+                src={productImages[selectedImage]}
                 alt="Aiyu Swimsuit"
                 className="w-full h-full object-cover"
               />
+            </div>
+
+            {/* Thumbnail Gallery */}
+            <div className="flex gap-2 justify-center">
+              {productImages.map((image, index) => (
+                <button
+                  key={index}
+                  onClick={() => setSelectedImage(index)}
+                  className={`w-20 h-24 bg-gray-100 rounded-lg overflow-hidden border-2 transition-all ${
+                    selectedImage === index
+                      ? "border-[#CA2128] ring-2 ring-[#CA2128]/20"
+                      : "border-gray-200 hover:border-gray-300"
+                  }`}
+                >
+                  <img
+                    src={image}
+                    alt={`Aiyu Swimsuit ${index + 1}`}
+                    className="w-full h-full object-cover"
+                  />
+                </button>
+              ))}
             </div>
           </div>
 
@@ -39,12 +68,12 @@ export default function ProductPage() {
               className="text-2xl font-medium tracking-wide"
               style={{ color: "#CA2128" }}
             >
-              PRODUCT NAME
+              LITTLE BLACK TANKINI
             </h1>
 
             {/* Price */}
             <p className="text-xl" style={{ color: "#CA2128" }}>
-              $55.00
+              $100.00
             </p>
 
             {/* Size Selection */}
@@ -61,7 +90,6 @@ export default function ProductPage() {
                   <SelectItem value="s">S</SelectItem>
                   <SelectItem value="m">M</SelectItem>
                   <SelectItem value="l">L</SelectItem>
-                  <SelectItem value="xl">XL</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -78,17 +106,9 @@ export default function ProductPage() {
                   className="w-full h-12 rounded-full text-white font-medium tracking-wide"
                   style={{ backgroundColor: "#CA2128" }}
                 >
-                  PRE-ORDER
+                  BUY NOW
                 </Button>
               </Link>
-              <Button
-                variant="outline"
-                size="icon"
-                className="h-12 w-12 rounded-full border-2"
-                style={{ borderColor: "#CA2128" }}
-              >
-                <Heart className="w-5 h-5" style={{ color: "#CA2128" }} />
-              </Button>
             </div>
 
             {/* Product Info Accordion */}

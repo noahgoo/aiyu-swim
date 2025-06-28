@@ -11,18 +11,15 @@ export default function AboutPage() {
       <section className="py-24" style={{ backgroundColor: "#CA2128" }}>
         <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl md:text-6xl font-serif text-white mb-8 leading-tight">
-            We are{" "}
-            <AiyuLogo
-              variant="red"
-              size="xl"
-              className="filter brightness-0 invert inline-block align-middle mx-2"
-            />{" "}
-            Swim. We believe in reminding you that you are perfect just as you
-            are.
+            Aiyu Swim is a brand build to ensure every female feels confident in
+            their skin. You are an angel.
           </h1>
           <p className="text-xl text-white/90 leading-relaxed max-w-3xl mx-auto">
-            Our swimwear is designed to celebrate every body and make you feel
-            confident, beautiful, and empowered.
+            Aiyu Swim is a brand built for you to make you feel the best you.
+            You are perfect in your own skin and we want you to feel and look
+            your best always. Aiyu Swim is a brand built for you to make you
+            feel the best you. You are perfect in your own skin and we want you
+            to feel and look your best always.
           </p>
         </div>
       </section>
@@ -39,24 +36,13 @@ export default function AboutPage() {
                 Our Story
               </h2>
               <p className="text-lg text-gray-700 leading-relaxed">
-                <AiyuLogo
-                  variant="red"
-                  size="sm"
-                  className="inline-block align-middle mr-1"
-                />{" "}
-                was born from a simple belief: every woman deserves to feel
+                Aiyu was born from a simple belief: every woman deserves to feel
                 amazing in her own skin. We started this journey to create
                 swimwear that celebrates authenticity and self-love.
               </p>
               <p className="text-lg text-gray-700 leading-relaxed">
-                Our name, "
-                <AiyuLogo
-                  variant="red"
-                  size="sm"
-                  className="inline-block align-middle mx-1"
-                />
-                ," represents love, care, and self-acceptance. It's a reminder
-                that you are perfect, just as you are.
+                Our name, "Aiyu," represents love, care, and self-acceptance.
+                It's a reminder that you are perfect, just as you are.
               </p>
             </div>
 

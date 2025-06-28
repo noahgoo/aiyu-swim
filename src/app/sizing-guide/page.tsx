@@ -39,51 +39,174 @@ export default function SizingGuidePage() {
               <thead>
                 <tr className="bg-red-50">
                   <th className="border border-red-200 px-4 py-3 text-left font-medium text-red-600">
-                    Size
+                    CUP SIZE
                   </th>
-                  <th className="border border-red-200 px-4 py-3 text-left font-medium text-red-600">
-                    Bust (inches)
+                  <th className="border border-red-200 px-4 py-3 text-center font-medium text-red-600">
+                    32 / 70
                   </th>
-                  <th className="border border-red-200 px-4 py-3 text-left font-medium text-red-600">
-                    Waist (inches)
+                  <th className="border border-red-200 px-4 py-3 text-center font-medium text-red-600">
+                    34 / 75
                   </th>
-                  <th className="border border-red-200 px-4 py-3 text-left font-medium text-red-600">
-                    Hips (inches)
+                  <th className="border border-red-200 px-4 py-3 text-center font-medium text-red-600">
+                    36 / 80
+                  </th>
+                  <th className="border border-red-200 px-4 py-3 text-center font-medium text-red-600">
+                    38 / 85
+                  </th>
+                  <th className="border border-red-200 px-4 py-3 text-center font-medium text-red-600">
+                    40 / 90
+                  </th>
+                </tr>
+                <tr className="bg-red-50">
+                  <th className="border border-red-200 px-4 py-2 text-left font-medium text-red-600"></th>
+                  <th
+                    className="border border-red-200 px-4 py-2 text-center font-medium text-red-600"
+                    colSpan={5}
+                  >
+                    BAND SIZE (US/EU)
                   </th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td className="border border-red-200 px-4 py-3 font-medium">
-                    XS
+                  <td className="border border-red-200 px-4 py-3 font-medium text-center">
+                    A
                   </td>
-                  <td className="border border-red-200 px-4 py-3">30-32</td>
-                  <td className="border border-red-200 px-4 py-3">24-26</td>
-                  <td className="border border-red-200 px-4 py-3">34-36</td>
-                </tr>
-                <tr className="bg-red-25">
-                  <td className="border border-red-200 px-4 py-3 font-medium">
+                  <td className="border border-red-200 px-4 py-3 text-center">
                     S
                   </td>
-                  <td className="border border-red-200 px-4 py-3">32-34</td>
-                  <td className="border border-red-200 px-4 py-3">26-28</td>
-                  <td className="border border-red-200 px-4 py-3">36-38</td>
-                </tr>
-                <tr>
-                  <td className="border border-red-200 px-4 py-3 font-medium">
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    S
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
                     M
                   </td>
-                  <td className="border border-red-200 px-4 py-3">34-36</td>
-                  <td className="border border-red-200 px-4 py-3">28-30</td>
-                  <td className="border border-red-200 px-4 py-3">38-40</td>
-                </tr>
-                <tr className="bg-red-25">
-                  <td className="border border-red-200 px-4 py-3 font-medium">
+                  <td className="border border-red-200 px-4 py-3 text-center">
                     L
                   </td>
-                  <td className="border border-red-200 px-4 py-3">36-38</td>
-                  <td className="border border-red-200 px-4 py-3">30-32</td>
-                  <td className="border border-red-200 px-4 py-3">40-42</td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    -
+                  </td>
+                </tr>
+                <tr className="bg-red-25">
+                  <td className="border border-red-200 px-4 py-3 font-medium text-center">
+                    B
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    S
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    M
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    M
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    L
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    -
+                  </td>
+                </tr>
+                <tr>
+                  <td className="border border-red-200 px-4 py-3 font-medium text-center">
+                    C
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    S
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    M
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    L
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    XL
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    -
+                  </td>
+                </tr>
+                <tr className="bg-red-25">
+                  <td className="border border-red-200 px-4 py-3 font-medium text-center">
+                    D
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    M
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    L
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    XL
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    XL
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    XXL
+                  </td>
+                </tr>
+                <tr>
+                  <td className="border border-red-200 px-4 py-3 font-medium text-center">
+                    DD / E
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    L
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    L
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    XL
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    XL
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    XXL
+                  </td>
+                </tr>
+                <tr className="bg-red-25">
+                  <td className="border border-red-200 px-4 py-3 font-medium text-center">
+                    DDD / F
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    L
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    XL
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    XL
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    XXL
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    XXL
+                  </td>
+                </tr>
+                <tr>
+                  <td className="border border-red-200 px-4 py-3 font-medium text-center">
+                    F / G
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    -
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    -
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    -
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    XXL
+                  </td>
+                  <td className="border border-red-200 px-4 py-3 text-center">
+                    XXL
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -99,20 +222,20 @@ export default function SizingGuidePage() {
             <div>
               <h3 className="font-medium text-gray-900 mb-3">Bust</h3>
               <p className="text-gray-700 mb-4">
-                Measure around the fullest part of your chest, keeping the tape
-                measure level and snug but not tight.
+                Measure under the arms, around the fullest part of the bust,
+                keeping the tape measure comfortably loose.
               </p>
 
               <h3 className="font-medium text-gray-900 mb-3">Waist</h3>
               <p className="text-gray-700 mb-4">
-                Measure around your natural waistline, which is typically the
-                narrowest part of your torso.
+                Measure around the waist (the narrowest point, at or just above
+                the belly button).
               </p>
 
-              <h3 className="font-medium text-gray-900 mb-3">Hips</h3>
+              <h3 className="font-medium text-gray-900 mb-3">Hip</h3>
               <p className="text-gray-700">
-                Measure around the fullest part of your hips, typically about 8
-                inches below your waist.
+                Stand with heels together & measure around the fullest part of
+                the hips.
               </p>
             </div>
 

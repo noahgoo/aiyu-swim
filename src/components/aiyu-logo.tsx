@@ -5,7 +5,20 @@ import Image from "next/image";
 
 interface AiyuLogoProps {
   variant?: "red" | "pink";
-  size?: "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "5xl" | "6xl";
+  size?:
+    | "sm"
+    | "md"
+    | "lg"
+    | "xl"
+    | "2xl"
+    | "3xl"
+    | "4xl"
+    | "5xl"
+    | "6xl"
+    | "7xl"
+    | "8xl"
+    | "9xl"
+    | "10xl";
   className?: string;
 }
 
@@ -29,6 +42,10 @@ export default function AiyuLogo({
     "4xl": { width: 640, height: 213, class: "h-56" },
     "5xl": { width: 800, height: 266, class: "h-64" },
     "6xl": { width: 960, height: 320, class: "h-72" },
+    "7xl": { width: 1120, height: 373, class: "h-80" },
+    "8xl": { width: 1280, height: 426, class: "h-88" },
+    "9xl": { width: 1440, height: 480, class: "h-96" },
+    "10xl": { width: 1600, height: 533, class: "h-104" },
   };
 
   const { width, height, class: heightClass } = sizeMap[size];
@@ -45,6 +62,10 @@ export default function AiyuLogo({
     "4xl": "text-7xl",
     "5xl": "text-8xl",
     "6xl": "text-9xl",
+    "7xl": "text-10xl",
+    "8xl": "text-11xl",
+    "9xl": "text-12xl",
+    "10xl": "text-13xl",
   }[size];
 
   if (logoError) {

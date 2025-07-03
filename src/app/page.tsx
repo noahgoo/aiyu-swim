@@ -34,7 +34,7 @@ export default function HomePage() {
         {/* Main Logo - Even Bigger */}
         <div className="relative z-10 text-center">
           <div className="mb-8">
-            <AiyuLogo variant="red" size="5xl" />
+            <AiyuLogo variant="red" size="10xl" />
           </div>
         </div>
       </section>

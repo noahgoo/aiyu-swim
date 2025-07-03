@@ -170,26 +170,42 @@ export default function SizingGuidePage() {
           style={{ backgroundColor: "#CA2128" }}
         >
           <h2 className="text-2xl font-medium mb-4">Care Instructions</h2>
+          <p className="text-white/90 mb-6">
+            To keep your Aiyu swimsuit looking its best for seasons to come, we
+            recommend the following care:
+          </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <h3 className="font-medium mb-3">Washing</h3>
-              <ul className="space-y-1 text-white/90">
-                <li>• Hand wash in cold water</li>
-                <li>• Use mild detergent</li>
-                <li>• Do not bleach</li>
-                <li>• Rinse thoroughly</li>
-              </ul>
+              <h3 className="font-medium mb-1">Rinse after each wear</h3>
+              <p className="text-white/90 mb-16">
+                Gently rinse with cold water after swimming to remove salt,
+                chlorine, and sunscreen.
+              </p>
+              <h3 className="font-medium mb-1">Hand wash only</h3>
+              <p className="text-white/90">
+                Wash with mild soap in cold water. Avoid bleach, harsh
+                detergents, or fabric softeners.
+              </p>
             </div>
             <div>
-              <h3 className="font-medium mb-3">Drying & Storage</h3>
-              <ul className="space-y-1 text-white/90">
-                <li>• Lay flat to dry in shade</li>
-                <li>• Do not wring or twist</li>
-                <li>• Store in a cool, dry place</li>
-                <li>• Avoid direct sunlight when storing</li>
-              </ul>
+              <h3 className="font-medium mb-1">Lay flat to dry</h3>
+              <p className="text-white/90 mb-4">
+                Do not wring out your swimsuit. Instead, gently press out excess
+                water and lay flat in the shade to dry. Avoid direct sunlight or
+                tumble drying, which can damage the fabric over time.
+              </p>
+
+              <h3 className="font-medium mb-1">Avoid rough surfaces</h3>
+              <p className="text-white/90">
+                Sitting on rough pool edges or decks can cause snagging—always
+                use a towel to protect your suit.
+              </p>
             </div>
           </div>
+          <p className="text-white/90 mt-6 text-center font-medium">
+            Aiyu suits are made with high-quality, long-lasting materials. With
+            care, they're ensured to stay beautiful season after season.
+          </p>
         </div>
 
         {/* Contact */}

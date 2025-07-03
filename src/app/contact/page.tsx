@@ -92,42 +92,6 @@ export default function ContactPage() {
                 </div>
               </div>
             </div>
-
-            {/* FAQ Section */}
-            <div className="mt-12">
-              <h3 className="text-2xl font-serif text-red-600 mb-6">
-                Frequently Asked
-              </h3>
-              <div className="space-y-4">
-                <div className="bg-red-50 rounded-lg p-4">
-                  <h4 className="font-medium text-gray-900 mb-2">
-                    What's your return policy?
-                  </h4>
-                  <p className="text-gray-700 text-sm">
-                    We offer 30-day returns on all unworn items with tags
-                    attached.
-                  </p>
-                </div>
-                <div className="bg-red-50 rounded-lg p-4">
-                  <h4 className="font-medium text-gray-900 mb-2">
-                    How long does shipping take?
-                  </h4>
-                  <p className="text-gray-700 text-sm">
-                    Standard shipping is 3-7 business days. Free shipping on
-                    orders over $75.
-                  </p>
-                </div>
-                <div className="bg-red-50 rounded-lg p-4">
-                  <h4 className="font-medium text-gray-900 mb-2">
-                    Do you ship internationally?
-                  </h4>
-                  <p className="text-gray-700 text-sm">
-                    Yes! We ship to most countries worldwide. Shipping rates
-                    calculated at checkout.
-                  </p>
-                </div>
-              </div>
-            </div>
           </div>
 
           {/* Contact Form */}

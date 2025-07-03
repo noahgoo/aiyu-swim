@@ -11,8 +11,9 @@ export default function AboutPage() {
       <section className="py-24" style={{ backgroundColor: "#CA2128" }}>
         <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl md:text-6xl font-serif text-white mb-8 leading-tight">
-            Aiyu Swim is a brand build to ensure every female feels confident in
-            their skin. You are an angel.
+            Aiyu is a swimwear brand that offers a range of coverage without
+            compromising on style: timeless, unique pieces that are thoughtfully
+            made and designed to last.
           </h1>
           <p className="text-xl text-white/90 leading-relaxed max-w-3xl mx-auto">
             Aiyu Swim is a brand built for you to make you feel the best you.
@@ -36,13 +37,23 @@ export default function AboutPage() {
                 Our Story
               </h2>
               <p className="text-lg text-gray-700 leading-relaxed">
-                Aiyu was born from a simple belief: every woman deserves to feel
-                amazing in her own skin. We started this journey to create
-                swimwear that celebrates authenticity and self-love.
+                Aiyu was created by Mylee and Miya—two best friends who share a
+                love for fashion and a hope to help all women feel confident in
+                their own skin.
+              </p>
+
+              <p className="text-lg text-gray-700 leading-relaxed">
+                We believe in mindful production and ethical sourcing. In a
+                world where clothing is often overproduced and quickly
+                discarded, we’re committed to doing things differently. Each
+                Aiyu swimsuit is made in small, limited quantities using
+                high-quality materials meant to be worn for years to come. Our
+                hope is to create pieces you’ll keep coming back to, not tossed
+                after one season or trend.
               </p>
               <p className="text-lg text-gray-700 leading-relaxed">
-                Our name, "Aiyu," represents love, care, and self-acceptance.
-                It's a reminder that you are perfect, just as you are.
+                We’re so glad you’re here, and hope you’ll stick around for more
+                to come!
               </p>
             </div>
 

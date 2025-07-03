@@ -46,6 +46,7 @@ export default function AiyuLogo({
     "8xl": { width: 1280, height: 426, class: "h-88" },
     "9xl": { width: 1440, height: 480, class: "h-96" },
     "10xl": { width: 1600, height: 533, class: "h-104" },
+
   };
 
   const { width, height, class: heightClass } = sizeMap[size];

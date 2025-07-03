@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 
 interface InstagramPost {
   url: string;
@@ -35,15 +36,6 @@ export default function InstagramFeed() {
     setPosts(DEMO_POSTS);
   }, []);
 
-  const getEmbedUrl = (postUrl: string) => {
-    // Clean the URL and extract the post ID
-    const cleanUrl = postUrl.split("?")[0]; // Remove URL parameters
-    if (!cleanUrl.endsWith("/")) {
-      return `${cleanUrl}/embed/`;
-    }
-    return `${cleanUrl}embed/`;
-  };
-
   if (posts.length === 0) {
     return (
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -73,9 +65,11 @@ export default function InstagramFeed() {
           onClick={() => window.open(post.url, "_blank")}
         >
           {/* Background Image */}
-          <img
+          <Image
             src={post.thumbnail}
             alt={`Instagram post ${index + 1}`}
+            width={300}
+            height={300}
             className="w-full h-full object-cover"
           />
 

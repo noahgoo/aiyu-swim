@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Instagram, Play, Youtube } from "lucide-react";
+import Image from "next/image";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
@@ -12,9 +12,11 @@ export default function Footer() {
           {/* Left - Angel + Text */}
           <div className="lg:col-span-2 flex items-center space-x-4">
             <div className="w-24 h-24 flex-shrink-0">
-              <img
+              <Image
                 src="/aiyulogo-09_edited.png"
                 alt="Angel illustration"
+                width={96}
+                height={96}
                 className="w-full h-full object-contain"
               />
             </div>
@@ -78,9 +80,11 @@ export default function Footer() {
 
           {/* Right - Large Aiyu Logo */}
           <div className="lg:col-span-1 flex justify-center items-center">
-            <img
+            <Image
               src="/aiyulogo-12.png"
               alt="Aiyu Logo"
+              width={200}
+              height={200}
               className="h-50 w-auto object-contain"
             />
           </div>

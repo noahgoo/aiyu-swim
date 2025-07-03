@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -13,6 +14,9 @@ export default function ContactPage() {
     subject: "",
     message: "",
   });
+  const [isSending, setIsSending] = useState(false);
+  const [submissionStatus, setSubmissionStatus] = useState<'success' | 'error' | null>(null);
+
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -24,11 +28,33 @@ export default function ContactPage() {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission here
-    alert("Thank you for your message! We'll get back to you soon.");
-    setFormData({ name: "", email: "", subject: "", message: "" });
+    setIsSending(true);
+    setSubmissionStatus(null);
+
+    try {
+      const response = await fetch("/api/send", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (response.ok && !data.error) {
+        setSubmissionStatus('success');
+        setFormData({ name: "", email: "", subject: "", message: "" });
+      } else {
+        setSubmissionStatus('error');
+      }
+    } catch (error) {
+      setSubmissionStatus('error');
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -43,7 +69,7 @@ export default function ContactPage() {
             Get In Touch
           </h1>
           <p className="text-xl text-red-700/80 leading-relaxed">
-            We'd love to hear from you. Send us a message and we'll respond as
+            We&apos;d love to hear from you. Send us a message and we&apos;ll respond as
             soon as possible.
           </p>
         </div>
@@ -89,6 +115,42 @@ export default function ContactPage() {
                 <div>
                   <h3 className="font-medium text-gray-900 mb-1">Based In</h3>
                   <p className="text-gray-700">Utah, USA</p>
+                </div>
+              </div>
+            </div>
+
+            {/* FAQ Section */}
+            <div className="mt-12">
+              <h3 className="text-2xl font-serif text-red-600 mb-6">
+                Frequently Asked
+              </h3>
+              <div className="space-y-4">
+                <div className="bg-red-50 rounded-lg p-4">
+                  <h4 className="font-medium text-gray-900 mb-2">
+                    What&apos;s your return policy?
+                  </h4>
+                  <p className="text-gray-700 text-sm">
+                    We offer 30-day returns on all unworn items with tags
+                    attached.
+                  </p>
+                </div>
+                <div className="bg-red-50 rounded-lg p-4">
+                  <h4 className="font-medium text-gray-900 mb-2">
+                    How long does shipping take?
+                  </h4>
+                  <p className="text-gray-700 text-sm">
+                    Standard shipping is 3-7 business days. Free shipping on
+                    orders over $75.
+                  </p>
+                </div>
+                <div className="bg-red-50 rounded-lg p-4">
+                  <h4 className="font-medium text-gray-900 mb-2">
+                    Do you ship internationally?
+                  </h4>
+                  <p className="text-gray-700 text-sm">
+                    Yes! We ship to most countries worldwide. Shipping rates
+                    calculated at checkout.
+                  </p>
                 </div>
               </div>
             </div>
@@ -154,10 +216,28 @@ export default function ContactPage() {
               <Button
                 type="submit"
                 className="w-full bg-red-600 hover:bg-red-700 text-white py-3"
+                disabled={isSending}
               >
-                Send Message
+                {isSending ? 'Sending...' : 'Send Message'}
               </Button>
             </form>
+            
+            {submissionStatus === 'success' && (
+              <div className="mt-6 bg-red-50 rounded-lg p-4">
+                <h4 className="font-medium text-gray-900 mb-2">Message Sent!</h4>
+                <p className="text-gray-700 text-sm">
+                  Thank you for your message! We&apos;ll get back to you soon.
+                </p>
+              </div>
+            )}
+            {submissionStatus === 'error' && (
+              <div className="mt-6 bg-red-100 rounded-lg p-4">
+                <h4 className="font-medium text-red-900 mb-2">Something went wrong</h4>
+                <p className="text-red-800 text-sm">
+                  There was an error sending your message. Please try again later.
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -191,9 +271,11 @@ export default function ContactPage() {
 
       {/* Fixed Logo Icon - Bottom Right */}
       <div className="fixed bottom-6 right-6 z-50">
-        <img
+        <Image
           src="/aiyulogo-13.png"
           alt="Aiyu Logo"
+          width={64}
+          height={64}
           className="w-16 h-16 object-contain"
         />
       </div>

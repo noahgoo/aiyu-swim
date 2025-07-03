@@ -1,16 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import {
-  Star,
-  Shield,
-  Truck,
-  Heart,
-  Instagram,
-  Play,
-  Youtube,
-} from "lucide-react";
+import { Instagram } from "lucide-react";
 import AiyuLogo from "@/components/aiyu-logo";
 import InstagramFeed from "@/components/instagram-feed";
 
@@ -50,7 +41,7 @@ export default function HomePage() {
               className="text-lg font-medium tracking-wider uppercase mb-4"
               style={{ color: "#CA2128" }}
             >
-              AIYU'S FIRST LAUNCH:
+              AIYU&apos;S FIRST LAUNCH:
             </p>
             <h2
               className="text-5xl md:text-6xl font-serif mb-12"
@@ -70,9 +61,11 @@ export default function HomePage() {
                   borderRadius: "50% 50% 0 0",
                 }}
               >
-                <img
+                <Image
                   src="/product-bottom.JPG"
                   alt="Aiyu Swimsuit Bottom"
+                  width={500}
+                  height={625}
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -86,9 +79,11 @@ export default function HomePage() {
                   borderRadius: "50% 50% 0 0",
                 }}
               >
-                <img
+                <Image
                   src="/product-photo.JPG"
                   alt="Aiyu Swimsuit"
+                  width={500}
+                  height={625}
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -102,9 +97,11 @@ export default function HomePage() {
                   borderRadius: "50% 50% 0 0",
                 }}
               >
-                <img
+                <Image
                   src="/product-top.JPG"
                   alt="Aiyu Swimsuit Top"
+                  width={500}
+                  height={625}
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -150,9 +147,11 @@ export default function HomePage() {
 
       {/* Fixed Logo Icon - Bottom Right */}
       <div className="fixed bottom-6 right-6 z-50">
-        <img
+        <Image
           src="/aiyulogo-13.png"
           alt="Aiyu Logo"
+          width={64}
+          height={64}
           className="w-16 h-16 object-contain"
         />
       </div>

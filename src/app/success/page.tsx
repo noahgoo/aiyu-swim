@@ -44,7 +44,7 @@ export default function SuccessPage() {
             Order Not Found
           </h1>
           <p className="text-gray-600 mb-6">
-            We couldn't find your order information.
+            We couldn&apos;t find your order information.
           </p>
           <Link href="/">
             <Button className="bg-red-600 hover:bg-red-700 text-white rounded-full px-8 py-3">
@@ -155,7 +155,7 @@ export default function SuccessPage() {
             </h2>
             <div className="max-w-2xl mx-auto space-y-4 text-lg">
               <p>
-                📧 You'll receive a confirmation email shortly with your order
+                📧 You&apos;ll receive a confirmation email shortly with your order
                 details
               </p>
               <p>
@@ -183,7 +183,7 @@ export default function SuccessPage() {
               family!
             </h2>
             <p className="text-lg text-red-700/80 mb-8 max-w-2xl mx-auto">
-              You're now part of a community that celebrates self-love,
+              You&apos;re now part of a community that celebrates self-love,
               confidence, and authentic beauty. Follow us on social media for
               styling tips, body-positive content, and exclusive offers.
             </p>

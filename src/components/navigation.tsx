@@ -95,7 +95,7 @@ export default function Navigation() {
 
           {/* Desktop Actions */}
           <div className="hidden md:flex items-center space-x-4">
-            <Link href="/admin/login">
+            {/* <Link href="/admin/login">
               <Button
                 variant="ghost"
                 size="sm"
@@ -104,7 +104,7 @@ export default function Navigation() {
               >
                 <User className="w-4 h-4" />
               </Button>
-            </Link>
+            </Link> */}
             <Link href="/checkout">
               <Button
                 variant="ghost"
@@ -200,7 +200,7 @@ export default function Navigation() {
               </Link>
 
               <div className="flex items-center space-x-4 pt-4">
-                <Link href="/admin/login" onClick={() => setIsMenuOpen(false)}>
+                {/* <Link href="/admin/login" onClick={() => setIsMenuOpen(false)}>
                   <Button
                     variant="ghost"
                     size="sm"
@@ -210,7 +210,7 @@ export default function Navigation() {
                     <User className="w-4 h-4 mr-2" />
                     Log In
                   </Button>
-                </Link>
+                </Link> */}
                 <Link href="/checkout" onClick={() => setIsMenuOpen(false)}>
                   <Button
                     variant="ghost"

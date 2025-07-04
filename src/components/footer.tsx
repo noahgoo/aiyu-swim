@@ -1,9 +1,65 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
 export default function Footer() {
+  const [email, setEmail] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [message, setMessage] = useState("");
+  const [isError, setIsError] = useState(false);
+
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!email) {
+      setMessage("Please enter your email address");
+      setIsError(true);
+      return;
+    }
+
+    setIsSubmitting(true);
+    setMessage("");
+    setIsError(false);
+
+    try {
+      const response = await fetch("/api/subscribe", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setMessage("Thanks for subscribing! 💕");
+        setIsError(false);
+        setEmail(""); // Clear the input
+      } else if (response.status === 409) {
+        setMessage("You're already subscribed! 💕");
+        setIsError(false);
+        setEmail(""); // Clear the input
+      } else {
+        setMessage(data.error || "Something went wrong. Please try again.");
+        setIsError(true);
+      }
+    } catch (error) {
+      setMessage("Something went wrong. Please try again.");
+      setIsError(true);
+    } finally {
+      setIsSubmitting(false);
+
+      // Clear message after 5 seconds
+      setTimeout(() => {
+        setMessage("");
+      }, 5000);
+    }
+  };
   return (
     <footer style={{ backgroundColor: "#FACCCF" }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -47,6 +103,8 @@ export default function Footer() {
               >
                 About
               </Link>
+            </div>
+            <div className="space-y-2">
               <Link
                 href="/contact"
                 className="block hover:opacity-80 transition-opacity"
@@ -54,27 +112,25 @@ export default function Footer() {
               >
                 Email Us
               </Link>
-            </div>
-            <div className="space-y-2">
               <Link
-                href="/sizing-guide"
+                href="/faq"
                 className="block font-medium hover:opacity-80 transition-opacity"
                 style={{ color: "#CA2128" }}
               >
                 FAQ & Shipping
               </Link>
-              <p
+              {/* <p
                 className="cursor-pointer hover:opacity-80 transition-opacity"
                 style={{ color: "#CA2128" }}
               >
                 Terms of Use
-              </p>
-              <p
+              </p> */}
+              {/* <p
                 className="cursor-pointer hover:opacity-80 transition-opacity"
                 style={{ color: "#CA2128" }}
               >
                 My Account
-              </p>
+              </p> */}
             </div>
           </div>
 
@@ -91,28 +147,49 @@ export default function Footer() {
         </div>
 
         {/* Bottom Row - Email Input and Subscribe Button */}
-        <div className="flex justify-center items-center gap-4">
-          {/* Email Input */}
-          <Input
-            type="email"
-            placeholder="Enter your e-mail"
-            className="w-full max-w-xs bg-transparent border-b-2 border-t-0 border-l-0 border-r-0 rounded-none px-0 py-2 focus:ring-0"
-            style={{
-              borderBottomColor: "#CA2128",
-              color: "#CA2128",
-            }}
-          />
+        <form
+          onSubmit={handleSubscribe}
+          className="flex flex-col items-center gap-4"
+        >
+          <div className="flex justify-center items-center gap-4">
+            {/* Email Input */}
+            <Input
+              type="email"
+              placeholder="Enter your e-mail"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              disabled={isSubmitting}
+              className="w-full max-w-xs bg-transparent border-b-2 border-t-0 border-l-0 border-r-0 rounded-none px-0 py-2 focus:ring-0"
+              style={{
+                borderBottomColor: "#CA2128",
+                color: "#CA2128",
+              }}
+            />
 
-          {/* Subscribe Button */}
-          <Button
-            className="px-8 py-3 rounded-full font-semibold text-white shadow-md hover:shadow-lg transform hover:scale-105 transition-all duration-200 border-0"
-            style={{
-              backgroundColor: "#CA2128",
-            }}
-          >
-            Subscribe Now
-          </Button>
-        </div>
+            {/* Subscribe Button */}
+            <Button
+              type="submit"
+              disabled={isSubmitting}
+              className="px-8 py-3 rounded-full font-semibold text-white shadow-md hover:shadow-lg transform hover:scale-105 transition-all duration-200 border-0 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+              style={{
+                backgroundColor: "#CA2128",
+              }}
+            >
+              {isSubmitting ? "Subscribing..." : "Subscribe Now"}
+            </Button>
+          </div>
+
+          {/* Success/Error Message */}
+          {message && (
+            <p
+              className={`text-sm text-center ${
+                isError ? "text-red-600" : "text-green-600"
+              }`}
+            >
+              {message}
+            </p>
+          )}
+        </form>
       </div>
     </footer>
   );

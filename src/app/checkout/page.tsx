@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -14,10 +14,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { ArrowLeft, Lock, ShoppingBag, CreditCard, Truck } from "lucide-react";
-import AiyuLogo from "@/components/aiyu-logo";
+import { ShoppingBag, CreditCard, Truck } from "lucide-react";
 
-export default function CheckoutPage() {
+function CheckoutContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [selectedSize, setSelectedSize] = useState("");
@@ -99,7 +98,7 @@ export default function CheckoutPage() {
             Complete Your Order
           </h1>
           <p className="text-xl text-red-700/80">
-            You're one step away from becoming an angel
+            You&apos;re one step away from becoming an angel
           </p>
         </div>
 
@@ -349,12 +348,22 @@ export default function CheckoutPage() {
 
       {/* Fixed Logo Icon - Bottom Right */}
       <div className="fixed bottom-6 right-6 z-50">
-        <img
+        <Image
           src="/aiyulogo-13.png"
           alt="Aiyu Logo"
+          width={64}
+          height={64}
           className="w-16 h-16 object-contain"
         />
       </div>
     </div>
+  );
+}
+
+export default function CheckoutPage() {
+  return (
+    <Suspense fallback={<div>Loading checkout...</div>}>
+      <CheckoutContent />
+    </Suspense>
   );
 }

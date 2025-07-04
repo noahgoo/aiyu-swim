@@ -84,13 +84,6 @@ export default function Navigation() {
             >
               Contact
             </Link>
-            <Link
-              href="/faq"
-              className="transition-colors font-medium tracking-wide uppercase text-sm hover:opacity-80"
-              style={{ color: "#CA2128" }}
-            >
-              FAQ
-            </Link>
           </div>
 
           {/* Desktop Actions */}

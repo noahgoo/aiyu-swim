@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -11,7 +12,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {
-  Heart,
   ChevronDown,
   ExternalLink,
   Check,
@@ -144,9 +144,11 @@ export default function ProductPage() {
           <div className="space-y-4">
             {/* Main Image */}
             <div className="aspect-[3/4] bg-gray-100 rounded-lg overflow-hidden">
-              <img
+              <Image
                 src={productImages[selectedImage]}
                 alt="Aiyu Swimsuit"
+                width={600}
+                height={800}
                 className="w-full h-full object-cover"
               />
             </div>
@@ -163,9 +165,11 @@ export default function ProductPage() {
                       : "border-gray-200 hover:border-gray-300"
                   }`}
                 >
-                  <img
+                  <Image
                     src={image}
                     alt={`Aiyu Swimsuit ${index + 1}`}
+                    width={80}
+                    height={96}
                     className="w-full h-full object-cover"
                   />
                 </button>
@@ -336,12 +340,12 @@ export default function ProductPage() {
                 </button>
                 {showProductInfo && (
                   <div className="pb-4 text-sm text-gray-600 leading-relaxed">
-                    I'm a product detail. I'm a great place to add more
+                    I&apos;m a product detail. I&apos;m a great place to add more
                     information about your product such as sizing, material,
                     care and cleaning instructions. This is also a great space
                     to write what makes this product special and how your
                     customers can benefit from this item. Buyers like to know
-                    what they're getting before they purchase, so give them as
+                    what they&apos;re getting before they purchase, so give them as
                     much information as possible so they can buy with confidence
                     and certainty.
                   </div>
@@ -364,7 +368,7 @@ export default function ProductPage() {
                 </button>
                 {showReturnPolicy && (
                   <div className="pb-4 text-sm text-gray-600 leading-relaxed">
-                    I'm a Return and Refund policy. I'm a great place to let
+                    I&apos;m a Return and Refund policy. I&apos;m a great place to let
                     your customers know what to do in case they are dissatisfied
                     with their purchase. Having a straightforward refund or
                     exchange policy is a great way to build trust and reassure
@@ -436,7 +440,7 @@ export default function ProductPage() {
                       ))}
                     </div>
                     <p className="text-white/90 mb-4 leading-relaxed">
-                      "{review.text}"
+                      &quot;{review.text}&quot;
                     </p>
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
@@ -479,9 +483,11 @@ export default function ProductPage() {
 
       {/* Fixed Logo Icon - Bottom Right */}
       <div className="fixed bottom-6 right-6 z-50">
-        <img
+        <Image
           src="/aiyulogo-13.png"
           alt="Aiyu Logo"
+          width={64}
+          height={64}
           className="w-16 h-16 object-contain"
         />
       </div>

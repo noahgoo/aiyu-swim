@@ -33,9 +33,10 @@ export default function ProductPage() {
   const [currentReviewIndex, setCurrentReviewIndex] = useState(0);
 
   const productImages = [
-    "/product-photo.JPG",
-    "/product-top.JPG",
-    "/product-bottom.JPG",
+    "/product_photos/product-photo-main.png",
+    "/product_photos/product-photo-side.png",
+    "/product_photos/product-photo-back.png",
+    "/product_photos/product-photo-multi.png",
   ];
 
   const reviews = [
@@ -340,14 +341,57 @@ export default function ProductPage() {
                 </button>
                 {showProductInfo && (
                   <div className="pb-4 text-sm text-gray-600 leading-relaxed">
-                    I&apos;m a product detail. I&apos;m a great place to add more
-                    information about your product such as sizing, material,
-                    care and cleaning instructions. This is also a great space
-                    to write what makes this product special and how your
-                    customers can benefit from this item. Buyers like to know
-                    what they&apos;re getting before they purchase, so give them as
-                    much information as possible so they can buy with confidence
-                    and certainty.
+                    <p className="mb-4">
+                      Your new go-to swim essential—our Little Black Tankini is
+                      a modern take on the classic black bikini, designed to
+                      give you a sleek silhouette with more coverage and
+                      confidence.
+                    </p>
+
+                    {/* Features Table */}
+                    <div className="bg-gray-50 rounded-lg p-4">
+                      <h4 className="font-medium text-gray-800 mb-3">
+                        Key Features
+                      </h4>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+                        <div className="flex items-center">
+                          <span className="w-2 h-2 bg-red-400 rounded-full mr-2"></span>
+                          Seamless & double lined
+                        </div>
+                        <div className="flex items-center">
+                          <span className="w-2 h-2 bg-red-400 rounded-full mr-2"></span>
+                          Adjustable straps
+                        </div>
+                        <div className="flex items-center">
+                          <span className="w-2 h-2 bg-red-400 rounded-full mr-2"></span>
+                          Fast drying
+                        </div>
+                        <div className="flex items-center">
+                          <span className="w-2 h-2 bg-red-400 rounded-full mr-2"></span>
+                          Recycled fabric
+                        </div>
+                        <div className="flex items-center">
+                          <span className="w-2 h-2 bg-red-400 rounded-full mr-2"></span>
+                          Buttery soft & stretchy
+                        </div>
+                        <div className="flex items-center">
+                          <span className="w-2 h-2 bg-red-400 rounded-full mr-2"></span>
+                          Longline for comfortable coverage
+                        </div>
+                        <div className="flex items-center">
+                          <span className="w-2 h-2 bg-red-400 rounded-full mr-2"></span>
+                          Durable and breathable fabric
+                        </div>
+                        <div className="flex items-center">
+                          <span className="w-2 h-2 bg-red-400 rounded-full mr-2"></span>
+                          Built-in underwire for natural lift
+                        </div>
+                        <div className="flex items-center md:col-span-2">
+                          <span className="w-2 h-2 bg-red-400 rounded-full mr-2"></span>
+                          Cupless design
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 )}
               </div>
@@ -368,11 +412,11 @@ export default function ProductPage() {
                 </button>
                 {showReturnPolicy && (
                   <div className="pb-4 text-sm text-gray-600 leading-relaxed">
-                    I&apos;m a Return and Refund policy. I&apos;m a great place to let
-                    your customers know what to do in case they are dissatisfied
-                    with their purchase. Having a straightforward refund or
-                    exchange policy is a great way to build trust and reassure
-                    your customers that they can buy with confidence.
+                    We want you to love your Aiyu suit and feel confident and
+                    comfortable in it! If something&apos;s not quite right,
+                    we&apos;re here to help. Please visit our FAQ page for more
+                    information on returns.
+                    <br />
                   </div>
                 )}
               </div>

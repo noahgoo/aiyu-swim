@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle, Heart, Package, Mail } from "lucide-react";
 import AiyuLogo from "@/components/aiyu-logo";
+import { clearCart } from "@/lib/cart";
 
 interface OrderData {
   email: string;
@@ -23,15 +25,41 @@ interface OrderData {
   orderDate: string;
 }
 
-export default function SuccessPage() {
+function SuccessContent() {
   const [orderData, setOrderData] = useState<OrderData | null>(null);
+  const [emailSent, setEmailSent] = useState(false);
+  const searchParams = useSearchParams();
 
   useEffect(() => {
     const storedData = sessionStorage.getItem("orderData");
     if (storedData) {
-      setOrderData(JSON.parse(storedData));
+      const parsedData = JSON.parse(storedData);
+      setOrderData(parsedData);
     }
   }, []);
+
+  useEffect(() => {
+    const sessionId = searchParams.get("session_id");
+    if (orderData && sessionId && !emailSent) {
+      const sendEmailAndClearCart = async () => {
+        try {
+          await fetch("/api/send-email", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ orderData }),
+          });
+          setEmailSent(true);
+          clearCart(); // Clear the cart after successful order
+          window.dispatchEvent(new CustomEvent("cartUpdated")); // Update cart UI
+        } catch (error) {
+          console.error("Failed to send confirmation email or clear cart:", error);
+        }
+      };
+      sendEmailAndClearCart();
+    }
+  }, [orderData, searchParams, emailSent]);
 
   if (!orderData) {
     return (
@@ -41,16 +69,11 @@ export default function SuccessPage() {
       >
         <div className="text-center">
           <h1 className="text-2xl font-serif text-red-600 mb-4">
-            Order Not Found
+            Loading Order Details...
           </h1>
           <p className="text-gray-600 mb-6">
-            We couldn&apos;t find your order information.
+            Please wait while we confirm your payment.
           </p>
-          <Link href="/">
-            <Button className="bg-red-600 hover:bg-red-700 text-white rounded-full px-8 py-3">
-              Return to Home
-            </Button>
-          </Link>
         </div>
       </div>
     );
@@ -155,7 +178,7 @@ export default function SuccessPage() {
             </h2>
             <div className="max-w-2xl mx-auto space-y-4 text-lg">
               <p>
-                📧 You&apos;ll receive a confirmation email shortly with your order
+                📧 You'll receive a confirmation email shortly with your order
                 details
               </p>
               <p>
@@ -183,7 +206,7 @@ export default function SuccessPage() {
               family!
             </h2>
             <p className="text-lg text-red-700/80 mb-8 max-w-2xl mx-auto">
-              You&apos;re now part of a community that celebrates self-love,
+              You're now part of a community that celebrates self-love,
               confidence, and authentic beauty. Follow us on social media for
               styling tips, body-positive content, and exclusive offers.
             </p>
@@ -221,5 +244,13 @@ export default function SuccessPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function SuccessPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <SuccessContent />
+    </Suspense>
   );
 }

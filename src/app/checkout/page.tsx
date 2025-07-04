@@ -1,25 +1,31 @@
 "use client";
 
 import { useState, useEffect, Suspense } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { ShoppingBag, CreditCard, Truck } from "lucide-react";
+import { ShoppingBag, CreditCard, Truck, X } from "lucide-react";
+import { loadStripe } from "@stripe/stripe-js";
+import { Elements } from "@stripe/react-stripe-js";
+import { getCart, removeFromCart, CartItem } from "@/lib/cart";
+
+const stripePromise = loadStripe(
+  process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!
+);
 
 function CheckoutContent() {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const [selectedSize, setSelectedSize] = useState("");
+  const [cart, setCart] = useState({ items: [], total: 0 }); // Initialize with empty cart
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+    setCart(getCart()); // Load cart from localStorage after hydration
+  }, []);
+
   const [orderData, setOrderData] = useState({
     email: "",
     firstName: "",
@@ -31,12 +37,11 @@ function CheckoutContent() {
     country: "United States",
   });
 
-  useEffect(() => {
-    const size = searchParams?.get("size");
-    if (size) {
-      setSelectedSize(size);
-    }
-  }, [searchParams]);
+  const handleRemoveFromCart = (itemId: string) => {
+    removeFromCart(itemId);
+    setCart(getCart());
+    window.dispatchEvent(new CustomEvent("cartUpdated"));
+  };
 
   const handleInputChange = (field: keyof typeof orderData, value: string) => {
     setOrderData((prev) => ({
@@ -45,10 +50,9 @@ function CheckoutContent() {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Validate required fields
     const requiredFields: (keyof typeof orderData)[] = [
       "email",
       "firstName",
@@ -65,25 +69,41 @@ function CheckoutContent() {
       return;
     }
 
-    if (!selectedSize) {
-      alert("Please select a size");
+    if (cart.items.length === 0) {
+      alert("Your cart is empty");
       return;
     }
 
-    // Store order data for success page
     const completeOrder = {
       ...orderData,
-      size: selectedSize,
-      product: "The Aiyu Classic",
-      price: 100,
+      items: cart.items,
+      total: cart.total,
       orderNumber: `AIYU-${Date.now().toString().slice(-6)}`,
       orderDate: new Date().toLocaleDateString(),
     };
 
     sessionStorage.setItem("orderData", JSON.stringify(completeOrder));
 
-    // Redirect to success page
-    router.push("/success");
+    try {
+      const response = await fetch("/api/checkout", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ orderData: completeOrder }),
+      });
+
+      const { sessionId } = await response.json();
+      console.log('Received sessionId:', sessionId);
+      const stripe = await stripePromise;
+      console.log('Stripe object after loading:', stripe);
+      if (stripe) {
+        await stripe.redirectToCheckout({ sessionId });
+      }
+    } catch (error) {
+      console.error("Error creating Stripe session:", error);
+      alert("There was an error processing your payment. Please try again.");
+    }
   };
 
   return (
@@ -102,186 +122,153 @@ function CheckoutContent() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div className={`grid grid-cols-1 ${cart.items.length > 0 ? 'lg:grid-cols-2' : 'lg:grid-cols-1 justify-items-center'} gap-12`}>
           {/* Customer Information */}
-          <Card className="bg-white/80 backdrop-blur-sm border-red-100">
-            <CardHeader>
-              <CardTitle className="flex items-center text-red-600">
-                <CreditCard className="w-5 h-5 mr-2" />
-                Customer Information
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-6">
-                {/* Contact Information */}
-                <div className="space-y-4">
-                  <h3 className="text-lg font-medium text-red-600">Contact</h3>
-                  <div>
-                    <Label htmlFor="email">Email Address *</Label>
-                    <Input
-                      id="email"
-                      type="email"
-                      required
-                      value={orderData.email}
-                      onChange={(e) =>
-                        handleInputChange("email", e.target.value)
-                      }
-                      className="border-red-200 focus:border-red-400"
-                    />
+          {cart.items.length > 0 ? (
+            <Card className="bg-white/80 backdrop-blur-sm border-red-100">
+              <CardHeader>
+                <CardTitle className="flex items-center text-red-600">
+                  <CreditCard className="w-5 h-5 mr-2" />
+                  Customer Information
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  {/* Contact Information */}
+                  <div className="space-y-4">
+                    <h3 className="text-lg font-medium text-red-600">Contact</h3>
+                    <div>
+                      <Label htmlFor="email">Email Address *</Label>
+                      <Input
+                        id="email"
+                        type="email"
+                        required
+                        value={orderData.email}
+                        onChange={(e) =>
+                          handleInputChange("email", e.target.value)
+                        }
+                        className="border-red-200 focus:border-red-400"
+                      />
+                    </div>
                   </div>
-                </div>
 
-                {/* Name */}
-                <div className="space-y-4">
-                  <h3 className="text-lg font-medium text-red-600">Name</h3>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <Label htmlFor="firstName">First Name *</Label>
-                      <Input
-                        id="firstName"
-                        required
-                        value={orderData.firstName}
-                        onChange={(e) =>
-                          handleInputChange("firstName", e.target.value)
-                        }
-                        className="border-red-200 focus:border-red-400"
-                      />
-                    </div>
-                    <div>
-                      <Label htmlFor="lastName">Last Name *</Label>
-                      <Input
-                        id="lastName"
-                        required
-                        value={orderData.lastName}
-                        onChange={(e) =>
-                          handleInputChange("lastName", e.target.value)
-                        }
-                        className="border-red-200 focus:border-red-400"
-                      />
+                  {/* Name */}
+                  <div className="space-y-4">
+                    <h3 className="text-lg font-medium text-red-600">Name</h3>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <Label htmlFor="firstName">First Name *</Label>
+                        <Input
+                          id="firstName"
+                          required
+                          value={orderData.firstName}
+                          onChange={(e) =>
+                            handleInputChange("firstName", e.target.value)
+                          }
+                          className="border-red-200 focus:border-red-400"
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="lastName">Last Name *</Label>
+                        <Input
+                          id="lastName"
+                          required
+                          value={orderData.lastName}
+                          onChange={(e) =>
+                            handleInputChange("lastName", e.target.value)
+                          }
+                          className="border-red-200 focus:border-red-400"
+                        />
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                {/* Shipping Address */}
-                <div className="space-y-4">
-                  <h3 className="text-lg font-medium text-red-600 flex items-center">
-                    <Truck className="w-4 h-4 mr-2" />
-                    Shipping Address
-                  </h3>
-                  <div>
-                    <Label htmlFor="address">Street Address *</Label>
-                    <Input
-                      id="address"
-                      required
-                      value={orderData.address}
-                      onChange={(e) =>
-                        handleInputChange("address", e.target.value)
-                      }
-                      className="border-red-200 focus:border-red-400"
-                    />
-                  </div>
-                  <div className="grid grid-cols-2 gap-4">
+                  {/* Shipping Address */}
+                  <div className="space-y-4">
+                    <h3 className="text-lg font-medium text-red-600 flex items-center">
+                      <Truck className="w-4 h-4 mr-2" />
+                      Shipping Address
+                    </h3>
                     <div>
-                      <Label htmlFor="city">City *</Label>
+                      <Label htmlFor="address">Street Address *</Label>
                       <Input
-                        id="city"
+                        id="address"
                         required
-                        value={orderData.city}
+                        value={orderData.address}
                         onChange={(e) =>
-                          handleInputChange("city", e.target.value)
+                          handleInputChange("address", e.target.value)
                         }
                         className="border-red-200 focus:border-red-400"
                       />
                     </div>
-                    <div>
-                      <Label htmlFor="state">State *</Label>
-                      <Input
-                        id="state"
-                        required
-                        value={orderData.state}
-                        onChange={(e) =>
-                          handleInputChange("state", e.target.value)
-                        }
-                        className="border-red-200 focus:border-red-400"
-                      />
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <Label htmlFor="city">City *</Label>
+                        <Input
+                          id="city"
+                          required
+                          value={orderData.city}
+                          onChange={(e) =>
+                            handleInputChange("city", e.target.value)
+                          }
+                          className="border-red-200 focus:border-red-400"
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="state">State *</Label>
+                        <Input
+                          id="state"
+                          required
+                          value={orderData.state}
+                          onChange={(e) =>
+                            handleInputChange("state", e.target.value)
+                          }
+                          className="border-red-200 focus:border-red-400"
+                        />
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <Label htmlFor="zipCode">ZIP Code *</Label>
+                        <Input
+                          id="zipCode"
+                          required
+                          value={orderData.zipCode}
+                          onChange={(e) =>
+                            handleInputChange("zipCode", e.target.value)
+                          }
+                          className="border-red-200 focus:border-red-400"
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="country">Country</Label>
+                        <Input
+                          id="country"
+                          value={orderData.country}
+                          onChange={(e) =>
+                            handleInputChange("country", e.target.value)
+                          }
+                          className="border-red-200 focus:border-red-400"
+                        />
+                      </div>
                     </div>
                   </div>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <Label htmlFor="zipCode">ZIP Code *</Label>
-                      <Input
-                        id="zipCode"
-                        required
-                        value={orderData.zipCode}
-                        onChange={(e) =>
-                          handleInputChange("zipCode", e.target.value)
-                        }
-                        className="border-red-200 focus:border-red-400"
-                      />
-                    </div>
-                    <div>
-                      <Label htmlFor="country">Country</Label>
-                      <Select
-                        value={orderData.country}
-                        onValueChange={(value) =>
-                          handleInputChange("country", value)
-                        }
-                      >
-                        <SelectTrigger className="border-red-200 focus:border-red-400">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="United States">
-                            United States
-                          </SelectItem>
-                          <SelectItem value="Canada">Canada</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  </div>
-                </div>
 
-                {/* Size Selection */}
-                <div className="space-y-4">
-                  <h3 className="text-lg font-medium text-red-600">
-                    Size Selection
-                  </h3>
-                  <Select value={selectedSize} onValueChange={setSelectedSize}>
-                    <SelectTrigger className="border-red-200 focus:border-red-400">
-                      <SelectValue placeholder="Select your size" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="XS">XS</SelectItem>
-                      <SelectItem value="S">S</SelectItem>
-                      <SelectItem value="M">M</SelectItem>
-                      <SelectItem value="L">L</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <p className="text-sm text-gray-600">
-                    Need help with sizing?{" "}
-                    <a
-                      href="/sizing-guide"
-                      className="text-red-600 hover:text-red-700 underline"
-                    >
-                      View our size guide
-                    </a>
-                  </p>
-                </div>
-
-                {/* Submit Button */}
-                <Button
-                  type="submit"
-                  size="lg"
-                  className="w-full bg-red-600 hover:bg-red-700 text-white rounded-full py-4 text-lg tracking-wider"
-                >
-                  Complete Order - $100
-                </Button>
-              </form>
-            </CardContent>
-          </Card>
+                  {/* Submit Button */}
+                  <Button
+                    type="submit"
+                    size="lg"
+                    className="w-full bg-red-600 hover:bg-red-700 text-white rounded-full py-4 text-lg tracking-wider"
+                  >
+                    Proceed to Payment
+                  </Button>
+                </form>
+              </CardContent>
+            </Card>
+          ) : null}
 
           {/* Order Summary */}
-          <Card className="bg-white/80 backdrop-blur-sm border-red-100 h-fit">
+          <Card className={`bg-white/80 backdrop-blur-sm border-red-100 h-fit ${cart.items.length === 0 ? 'w-full mx-auto' : ''}`}>
             <CardHeader>
               <CardTitle className="flex items-center text-red-600">
                 <ShoppingBag className="w-5 h-5 mr-2" />
@@ -289,58 +276,91 @@ function CheckoutContent() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
-              {/* Product */}
-              <div className="flex items-center space-x-4 p-4 bg-red-50 rounded-lg">
-                <div className="w-20 h-20 bg-gradient-to-br from-red-100 to-red-200 rounded-lg flex items-center justify-center">
-                  <div className="text-red-600">
-                    <ShoppingBag className="w-8 h-8" />
+              {/* Product List */}
+              {cart.items.length > 0 ? (
+                cart.items.map((item) => (
+                  <div
+                    key={item.id}
+                    className="flex items-center space-x-4 p-4 bg-red-50 rounded-lg"
+                  >
+                    <div className="w-20 h-20 bg-gradient-to-br from-red-100 to-red-200 rounded-lg flex items-center justify-center">
+                      <Image
+                        src={item.image}
+                        alt={item.name}
+                        width={64}
+                        height={64}
+                        className="w-16 h-16 object-cover rounded-md"
+                      />
+                    </div>
+                    <div>
+                      <h3 className="font-medium text-red-600">{item.name}</h3>
+                      <p className="text-sm text-gray-600">
+                        Top: {item.topSize.toUpperCase()}, Bottom:{" "}
+                        {item.bottomSize.toUpperCase()}
+                      </p>
+                      <p className="text-sm text-gray-600">
+                        Quantity: {item.quantity}
+                      </p>
+                    </div>
+                    <div className="ml-auto text-right">
+                      <p className="font-semibold text-red-600">
+                        ${(item.price * item.quantity).toFixed(2)}
+                      </p>
+                      <button
+                        onClick={() => handleRemoveFromCart(item.id)}
+                        className="text-xs text-gray-500 hover:text-red-600 mt-1"
+                      >
+                        <X className="w-4 h-4 inline-block mr-1" />
+                        Remove
+                      </button>
+                    </div>
                   </div>
-                </div>
-                <div>
-                  <h3 className="font-medium text-red-600">The Aiyu Classic</h3>
-                  <p className="text-sm text-gray-600">Premium Swimsuit</p>
-                  {selectedSize && (
-                    <p className="text-sm text-red-600 font-medium">
-                      Size: {selectedSize}
-                    </p>
-                  )}
-                </div>
-                <div className="ml-auto">
-                  <p className="font-semibold text-red-600">$100</p>
-                </div>
-              </div>
+                ))
+              ) : (
+                <p className="text-center text-gray-500 py-8">
+                  Your cart is empty.
+                </p>
+              )}
 
-              {/* Pricing Breakdown */}
-              <div className="space-y-3 pt-4 border-t border-red-100">
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Subtotal</span>
-                  <span className="text-gray-900">$100.00</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Shipping</span>
-                  <span className="text-gray-900">Free</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Tax</span>
-                  <span className="text-gray-900">$0.00</span>
-                </div>
-                <div className="flex justify-between text-lg font-semibold pt-3 border-t border-red-100">
-                  <span className="text-red-600">Total</span>
-                  <span className="text-red-600">$100.00</span>
-                </div>
-              </div>
+              {cart.items.length > 0 && (
+                <>
+                  {/* Pricing Breakdown */}
+                  <div className="space-y-3 pt-4 border-t border-red-100">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Subtotal</span>
+                      <span className="text-gray-900">
+                        ${cart.total.toFixed(2)}
+                      </span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Shipping</span>
+                      <span className="text-gray-900">Free</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Tax</span>
+                      <span className="text-gray-900">$0.00</span>
+                    </div>
+                    <div className="flex justify-between text-lg font-semibold pt-3 border-t border-red-100">
+                      <span className="text-red-600">Total</span>
+                      <span className="text-red-600">
+                        ${cart.total.toFixed(2)}
+                      </span>
+                    </div>
+                  </div>
 
-              {/* Benefits */}
-              <div className="space-y-3 pt-4 border-t border-red-100">
-                <div className="flex items-center text-sm text-gray-600">
-                  <Truck className="w-4 h-4 mr-2 text-red-600" />
-                  Free shipping on all orders
-                </div>
-                <div className="flex items-center text-sm text-gray-600">
-                  <ShoppingBag className="w-4 h-4 mr-2 text-red-600" />
-                  30-day return policy
-                </div>
-              </div>
+                  {/* Benefits */}
+                  <div className="space-y-3 pt-4 border-t border-red-100">
+                    <div className="flex items-center text-sm text-gray-600">
+                      <Truck className="w-4 h-4 mr-2 text-red-600" />
+                      Free shipping on all orders
+                    </div>
+                    <div className="flex items-center text-sm text-gray-600">
+                      <ShoppingBag className="w-4 h-4 mr-2 text-red-600" />
+                      30-day return policy
+                    </div>
+                  </div>
+                </>
+              )}
             </CardContent>
           </Card>
         </div>
@@ -363,7 +383,9 @@ function CheckoutContent() {
 export default function CheckoutPage() {
   return (
     <Suspense fallback={<div>Loading checkout...</div>}>
-      <CheckoutContent />
+      <Elements stripe={stripePromise}>
+        <CheckoutContent />
+      </Elements>
     </Suspense>
   );
 }

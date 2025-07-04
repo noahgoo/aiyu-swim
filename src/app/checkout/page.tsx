@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { ShoppingBag, CreditCard, Truck, X } from "lucide-react";
 import { loadStripe } from "@stripe/stripe-js";
 import { Elements } from "@stripe/react-stripe-js";
-import { getCart, removeFromCart, CartItem } from "@/lib/cart";
+import { getCart, removeFromCart, CartItem, Cart } from "@/lib/cart";
 
 const stripePromise = loadStripe(
   process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!
@@ -18,7 +18,7 @@ const stripePromise = loadStripe(
 
 function CheckoutContent() {
   const router = useRouter();
-  const [cart, setCart] = useState({ items: [], total: 0 }); // Initialize with empty cart
+  const [cart, setCart] = useState<Cart>({ items: [], total: 0 }); // Initialize with empty cart
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
@@ -94,9 +94,9 @@ function CheckoutContent() {
       });
 
       const { sessionId } = await response.json();
-      console.log('Received sessionId:', sessionId);
+      console.log("Received sessionId:", sessionId);
       const stripe = await stripePromise;
-      console.log('Stripe object after loading:', stripe);
+      console.log("Stripe object after loading:", stripe);
       if (stripe) {
         await stripe.redirectToCheckout({ sessionId });
       }
@@ -122,7 +122,9 @@ function CheckoutContent() {
           </p>
         </div>
 
-        <div className={`grid grid-cols-1 ${cart.items.length > 0 ? 'lg:grid-cols-2' : 'lg:grid-cols-1 justify-items-center'} gap-12`}>
+        <div
+          className={`grid grid-cols-1 ${cart.items.length > 0 ? "lg:grid-cols-2" : "lg:grid-cols-1 justify-items-center"} gap-12`}
+        >
           {/* Customer Information */}
           {cart.items.length > 0 ? (
             <Card className="bg-white/80 backdrop-blur-sm border-red-100">
@@ -136,7 +138,9 @@ function CheckoutContent() {
                 <form onSubmit={handleSubmit} className="space-y-6">
                   {/* Contact Information */}
                   <div className="space-y-4">
-                    <h3 className="text-lg font-medium text-red-600">Contact</h3>
+                    <h3 className="text-lg font-medium text-red-600">
+                      Contact
+                    </h3>
                     <div>
                       <Label htmlFor="email">Email Address *</Label>
                       <Input
@@ -268,7 +272,9 @@ function CheckoutContent() {
           ) : null}
 
           {/* Order Summary */}
-          <Card className={`bg-white/80 backdrop-blur-sm border-red-100 h-fit ${cart.items.length === 0 ? 'w-full mx-auto' : ''}`}>
+          <Card
+            className={`bg-white/80 backdrop-blur-sm border-red-100 h-fit ${cart.items.length === 0 ? "w-full mx-auto" : ""}`}
+          >
             <CardHeader>
               <CardTitle className="flex items-center text-red-600">
                 <ShoppingBag className="w-5 h-5 mr-2" />

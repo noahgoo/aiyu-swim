@@ -47,6 +47,8 @@ export default function Footer() {
               >
                 About
               </Link>
+            </div>
+            <div className="space-y-2">
               <Link
                 href="/contact"
                 className="block hover:opacity-80 transition-opacity"
@@ -54,27 +56,25 @@ export default function Footer() {
               >
                 Email Us
               </Link>
-            </div>
-            <div className="space-y-2">
               <Link
-                href="/sizing-guide"
+                href="/faq"
                 className="block font-medium hover:opacity-80 transition-opacity"
                 style={{ color: "#CA2128" }}
               >
                 FAQ & Shipping
               </Link>
-              <p
+              {/* <p
                 className="cursor-pointer hover:opacity-80 transition-opacity"
                 style={{ color: "#CA2128" }}
               >
                 Terms of Use
-              </p>
-              <p
+              </p> */}
+              {/* <p
                 className="cursor-pointer hover:opacity-80 transition-opacity"
                 style={{ color: "#CA2128" }}
               >
                 My Account
-              </p>
+              </p> */}
             </div>
           </div>
 

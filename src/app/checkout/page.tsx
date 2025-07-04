@@ -117,9 +117,6 @@ function CheckoutContent() {
           >
             Complete Your Order
           </h1>
-          <p className="text-xl text-red-700/80">
-            You&apos;re one step away from becoming an angel
-          </p>
         </div>
 
         <div
@@ -362,7 +359,7 @@ function CheckoutContent() {
                     </div>
                     <div className="flex items-center text-sm text-gray-600">
                       <ShoppingBag className="w-4 h-4 mr-2 text-red-600" />
-                      30-day return policy
+                      14-day return policy
                     </div>
                   </div>
                 </>

@@ -99,7 +99,7 @@ export default function ProductPage() {
         topSize: selectedTopSize,
         bottomSize: selectedBottomSize,
         quantity: quantity,
-        image: "/product-photo.JPG",
+        image: "/product_photos/product-photo-main.png",
       });
 
       // Show success feedback

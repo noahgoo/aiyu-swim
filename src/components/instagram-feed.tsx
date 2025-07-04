@@ -11,20 +11,20 @@ interface InstagramPost {
 // Instagram post data - Using representative images until we can implement proper API
 const DEMO_POSTS = [
   {
-    url: "https://www.instagram.com/p/DJ2FA5uvMwW/",
-    thumbnail: "/product-photo.JPG", // Representative of actual Instagram content
-  },
-  {
-    url: "https://www.instagram.com/p/DJfMP9TyazK/",
-    thumbnail: "/product-top.JPG",
-  },
-  {
     url: "https://www.instagram.com/p/DJFE-fFvAdx/",
-    thumbnail: "/product-bottom.JPG",
+    thumbnail: "/first-insta-aiyu.png", // Representative of actual Instagram content
   },
   {
     url: "https://www.instagram.com/p/DI_wXAkvEal/",
-    thumbnail: "/wave.jpg",
+    thumbnail: "/second-insta-aiyu.png",
+  },
+  {
+    url: "https://www.instagram.com/p/DEgqniTu1Rk/",
+    thumbnail: "/third-insta-aiyu.png",
+  },
+  {
+    url: "https://www.instagram.com/p/DA_fqtzylNt/",
+    thumbnail: "/fourth-insta-aiyu.png",
   },
 ];
 

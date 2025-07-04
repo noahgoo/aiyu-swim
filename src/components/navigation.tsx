@@ -84,6 +84,13 @@ export default function Navigation() {
             >
               Contact
             </Link>
+            <Link
+              href="/faq"
+              className="transition-colors font-medium tracking-wide uppercase text-sm hover:opacity-80"
+              style={{ color: "#CA2128" }}
+            >
+              FAQ
+            </Link>
           </div>
 
           {/* Desktop Actions */}
@@ -183,6 +190,15 @@ export default function Navigation() {
               >
                 Contact
               </Link>
+              <Link
+                href="/faq"
+                className="transition-colors font-medium tracking-wide uppercase text-sm hover:opacity-80"
+                style={{ color: "#CA2128" }}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                FAQ
+              </Link>
+
               <div className="flex items-center space-x-4 pt-4">
                 <Link href="/admin/login" onClick={() => setIsMenuOpen(false)}>
                   <Button

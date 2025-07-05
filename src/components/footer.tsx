@@ -61,25 +61,25 @@ export default function Footer() {
     }
   };
   return (
-    <footer style={{ backgroundColor: "#FACCCF" }}>
+    <footer style={{ backgroundColor: "#EBB4CD" }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Footer Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr_1fr] gap-8 items-center">
           {/* Left - Angel + Text + Email Form */}
           <div className="flex flex-col items-center lg:items-start space-y-6">
-            <div className="flex items-center space-x-4">
-              <div className="w-24 h-24 flex-shrink-0">
+            <div className="relative flex items-center ml-4">
+              <div className="w-40 h-40 -mr-8 z-10">
                 <Image
                   src="/aiyulogo-09_edited.png"
                   alt="Angel illustration"
-                  width={96}
-                  height={96}
-                  className="w-full h-full object-contain"
+                  width={160}
+                  height={160}
+                  className="object-contain"
                 />
               </div>
-              <div>
+              <div className="flex-1 min-w-0">
                 <h3
-                  className="text-2xl md:text-3xl font-serif leading-tight"
+                  className="text-3xl md:text-2xl lg:text-3xl font-serif leading-tight whitespace-nowrap"
                   style={{ color: "#CA2128" }}
                 >
                   Our emails are cute, too.
@@ -90,9 +90,9 @@ export default function Footer() {
             {/* Email Input and Subscribe Button */}
             <form
               onSubmit={handleSubscribe}
-              className="flex flex-col items-center lg:items-start gap-4 w-full"
+              className="flex flex-col items-center lg:items-end gap-4 w-full"
             >
-              <div className="flex justify-center lg:justify-start items-center gap-4 w-full">
+              <div className="flex justify-center lg:justify-end items-center gap-4 w-full">
                 {/* Email Input */}
                 <Input
                   type="email"
@@ -139,28 +139,28 @@ export default function Footer() {
               <Link
                 href="/product"
                 className="block hover:opacity-80 transition-opacity text-lg"
-                style={{ color: "#CA2128" }}
+                style={{ color: "#FFFFFF" }}
               >
                 Shop All
               </Link>
               <Link
                 href="/about"
                 className="block hover:opacity-80 transition-opacity text-lg"
-                style={{ color: "#CA2128" }}
+                style={{ color: "#FFFFFF" }}
               >
                 About
               </Link>
               <Link
                 href="/contact"
                 className="block hover:opacity-80 transition-opacity text-lg"
-                style={{ color: "#CA2128" }}
+                style={{ color: "#FFFFFF" }}
               >
                 Email Us
               </Link>
               <Link
                 href="/faq"
                 className="block hover:opacity-80 transition-opacity text-lg"
-                style={{ color: "#CA2128" }}
+                style={{ color: "#FFFFFF" }}
               >
                 FAQ & Shipping
               </Link>

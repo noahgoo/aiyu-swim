@@ -124,8 +124,8 @@ export default function HomePage() {
 
       {/* Instagram Section */}
       <section
-        className="py-16 relative z-20"
-        style={{ backgroundColor: "#CA2128" }}
+        className="py-10 relative z-20"
+        style={{ backgroundColor: "#8B0000" }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Instagram Header */}
@@ -139,7 +139,7 @@ export default function HomePage() {
           </div>
 
           {/* Instagram Grid */}
-          <div className="mb-12">
+          <div className="mb-12 max-w-5xl mx-auto">
             <InstagramFeed />
           </div>
         </div>

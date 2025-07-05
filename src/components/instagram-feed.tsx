@@ -57,11 +57,11 @@ export default function InstagramFeed() {
   }
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
       {posts.slice(0, 4).map((post, index) => (
         <div
           key={index}
-          className="aspect-square rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-all cursor-pointer relative group"
+          className="aspect-square  overflow-hidden shadow-lg hover:shadow-xl transition-all cursor-pointer relative group"
           onClick={() => window.open(post.url, "_blank")}
         >
           {/* Background Image */}

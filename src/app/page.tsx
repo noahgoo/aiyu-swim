@@ -38,13 +38,13 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <p
-              className="text-lg font-medium tracking-wider uppercase mb-4"
+              className="text-lg font-medium tracking-wider uppercase mb-4 font-avenir"
               style={{ color: "#CA2128" }}
             >
               AIYU&apos;S FIRST LAUNCH:
             </p>
             <h2
-              className="text-5xl md:text-6xl font-serif mb-12"
+              className="text-5xl md:text-6xl font-[Georgia,serif] mb-12"
               style={{ color: "#CA2128" }}
             >
               Little Black Tankini
@@ -132,7 +132,7 @@ export default function HomePage() {
           <div className="text-center mb-12">
             <div className="flex items-center justify-center space-x-3 mb-6">
               <Instagram className="w-8 h-8 text-white" />
-              <h2 className="text-2xl md:text-3xl font-medium text-white">
+              <h2 className="text-2xl md:text-3xl font-medium text-white font-avenir">
                 @aiyuswim
               </h2>
             </div>

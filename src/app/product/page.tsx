@@ -95,7 +95,7 @@ export default function ProductPage() {
       // Add item to cart
       addToCart({
         name: "LITTLE BLACK TANKINI",
-        price: 100.0,
+        price: 125.0,
         topSize: selectedTopSize,
         bottomSize: selectedBottomSize,
         quantity: quantity,
@@ -190,7 +190,7 @@ export default function ProductPage() {
 
             {/* Price */}
             <p className="text-xl" style={{ color: "#EBB4CD" }}>
-              $100.00
+              $125.00
             </p>
 
             {/* Size Selection */}
@@ -430,9 +430,9 @@ export default function ProductPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-serif text-white mb-4">
-              What Our Customers Say
+              Feedback from Our First Wearers
             </h2>
-            <div className="flex justify-center items-center gap-2 mb-2">
+            {/* <div className="flex justify-center items-center gap-2 mb-2">
               {[...Array(5)].map((_, i) => (
                 <Star
                   key={i}
@@ -441,7 +441,7 @@ export default function ProductPage() {
               ))}
               <span className="text-white/90 ml-2 text-lg">4.8 out of 5</span>
             </div>
-            <p className="text-white/80">Based on 127 reviews</p>
+            <p className="text-white/80">Based on 127 reviews</p> */}
           </div>
 
           {/* Reviews Carousel */}
@@ -472,7 +472,7 @@ export default function ProductPage() {
                     key={review.id}
                     className="bg-white/10 backdrop-blur-sm rounded-lg p-6 border border-white/20"
                   >
-                    <div className="flex items-center gap-1 mb-3">
+                    {/* <div className="flex items-center gap-1 mb-3">
                       {[...Array(review.rating)].map((_, i) => (
                         <Star
                           key={i}
@@ -482,7 +482,7 @@ export default function ProductPage() {
                       {[...Array(5 - review.rating)].map((_, i) => (
                         <Star key={i} className="w-4 h-4 text-white/40" />
                       ))}
-                    </div>
+                    </div> */}
                     <p className="text-white/90 mb-4 leading-relaxed">
                       &quot;{review.text}&quot;
                     </p>

@@ -64,7 +64,7 @@ export default function ContactPage() {
       <section className="py-24" style={{ backgroundColor: "#FACCCF" }}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1
-            className="text-5xl md:text-6xl font-serif mb-8 tracking-wider"
+            className="text-5xl md:text-6xl font-[Georgia,serif] mb-8 tracking-wider"
             style={{ color: "#CA2128" }}
           >
             Get In Touch

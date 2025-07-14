@@ -79,7 +79,7 @@ export default function Footer() {
               </div>
               <div className="flex-1 min-w-0">
                 <h3
-                  className="text-3xl md:text-2xl lg:text-3xl font-serif leading-tight whitespace-nowrap"
+                  className="text-3xl md:text-2xl lg:text-3xl font-lancelot leading-tight whitespace-nowrap"
                   style={{ color: "#CA2128" }}
                 >
                   Our emails are cute, too.

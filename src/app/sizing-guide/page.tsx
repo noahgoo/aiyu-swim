@@ -22,7 +22,7 @@ export default function SizingGuidePage() {
         {/* Title */}
         <div className="text-center mb-12">
           <h1
-            className="text-4xl md:text-5xl font-serif mb-6"
+            className="text-4xl md:text-5xl font-[Georgia,serif] mb-6"
             style={{ color: "#CA2128" }}
           >
             Size Guide

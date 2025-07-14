@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
 import Navigation from "@/components/navigation";
 import Footer from "@/components/footer";
@@ -12,6 +13,18 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const lancelot = Playfair_Display({
+  variable: "--font-lancelot",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const avenir = Inter({
+  variable: "--font-avenir",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -41,7 +54,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/aiyulogo-12.png" />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
+        className={`${geistSans.variable} ${geistMono.variable} ${lancelot.variable} ${avenir.variable} antialiased min-h-screen flex flex-col`}
       >
         <Navigation />
         <main className="flex-1">{children}</main>

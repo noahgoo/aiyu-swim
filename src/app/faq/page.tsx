@@ -19,27 +19,27 @@ const faqData: FAQSection[] = [
       {
         question: "How long does shipping take?",
         answer:
-          "Standard shipping is 3-7 business days. Free shipping on all orders.",
+          "All orders are carefully packed in-house. Please allow 1-2 business days for processing before your order ships out.\n\n All orders will be delivered within 3-7 business days once shipped!",
       },
       {
         question: "Do you ship internationally?",
         answer:
-          "Yes! We ship to most countries worldwide. Shipping rates calculated at checkout.",
+          "We currently do not offer international shipping, but we hope to expand soon!\n\n Sign up for our email list or follow us on Instagram @aiyuswim to be the first to know when we start shipping worldwide!",
       },
       {
         question: "Can I track my order?",
         answer:
-          "Yes, you'll receive a tracking number via email once your order ships. You can track your package through our shipping partner's website.",
+          "Yes! Once your order ships, you'll receive a confirmation email with a tracking number. Use this to monitor your package every step of the way.",
       },
       {
         question: "What if my package is lost or damaged?",
         answer:
-          "If your package is lost in transit or arrives damaged, please contact us immediately. We'll work with the shipping carrier to resolve the issue and ensure you receive your order.",
+          "If you received an item that is defective or not what you ordered, please reach out to our email aiyuswim@gmail.com within 5 days of receiving your order, and we’ll make it right.",
       },
     ],
   },
   {
-    title: "Sizing?",
+    title: "Sizing",
     questions: [
       {
         question: "How do I find my size?",
@@ -49,12 +49,12 @@ const faqData: FAQSection[] = [
       {
         question: "What if I order the wrong size?",
         answer:
-          "No worries! We offer easy exchanges within 30 days. Just make sure the item is unworn with tags attached.",
+          "No worries! If you ordered the wrong size, we offer free exchanges within 14 days of receiving your order, as long as the swimsuit is unworn, unwashed, and in its original condition with tags and hygiene liner intact.\n\n Just reach out to us at aiyuswim@gmail.com with your order number, and we’ll help you get the right fit. Check our Return & Exchanges FAQ below for more information. s attached.",
       },
       {
         question: "Do your swimsuits run small or large?",
         answer:
-          "Our swimsuits are designed to have a snug, supportive fit. They're true to size, but if you prefer a looser fit, consider sizing up.",
+          "Our Little Black Tankini is designed to fit true to size, but we recommend adjusting based on your bust:\n •	If you have a larger bust or prefer more coverage/support, consider sizing up.\n •	If you have a smaller bust or prefer a snugger fit, you may prefer to size down.\n\n Need help choosing? Check out our Size Guide or email us—we’re always happy to help you find your best fit.",
       },
     ],
   },
@@ -84,7 +84,7 @@ const faqData: FAQSection[] = [
       {
         question: "Can I return items I bought on sale?",
         answer:
-          "All sale items and discounted orders are final sale and cannot be returned or exchanged.",
+          "Sale items are eligible for size exchange or store credit as long as they meet our return policy requirements:\n •	Unworn and unwashed\n •	Tags and hygiene liner still attached\n •	Returned within 14 days of delivery \n\nFinal sale items (if marked as such) are not eligible for return or exchange.\n We’re a small brand doing our best to reduce waste and overproduction—thank you for your support and understanding!\n\n If you have any questions, don’t hesitate to reach out at aiyuswim@gmail.com",
       },
     ],
   },
@@ -94,22 +94,22 @@ const faqData: FAQSection[] = [
       {
         question: "What payment methods do you accept?",
         answer:
-          "We accept all major credit cards (Visa, Mastercard, American Express), PayPal, and other secure payment methods through our checkout.",
+          "We accept all major credit cards (Visa, Mastercard, American Express) through our checkout process on Stripe.",
       },
       {
         question: "Is my payment information secure?",
         answer:
-          "Yes! We use industry-standard SSL encryption to protect your payment information. We never store your credit card details on our servers.",
+          "Yes! We use Stripe to process payments, which uses industry-leading encryption and security protocols to ensure your payment information is fully protected.",
       },
       {
         question: "Can I modify or cancel my order?",
         answer:
-          "Orders can be modified or cancelled within 2 hours of placement. After that, your order is being prepared for shipment. Contact us immediately if you need changes.",
+          "Orders can be modified or cancelled within 2 hours of placement. Contact us immediately at aiyuswim@gmail.com if you need changes.",
       },
       {
         question: "Do you offer discounts or promotions?",
         answer:
-          "Yes! Follow us on social media and sign up for our newsletter to be the first to know about sales, new releases, and exclusive offers.",
+          "Yes! We occasionally offer special promotions and discounts—especially for email subscribers. Currently you can get 10% off your first order when you sign up for our emails!\n\n Be sure to follow us on Instagram @aiyuswim so you don’t miss out on upcoming drops, promos, and exclusive offers.",
       },
     ],
   },
@@ -119,22 +119,17 @@ const faqData: FAQSection[] = [
       {
         question: "How can I share my Aiyu photos?",
         answer:
-          "We love seeing you in Aiyu! Tag us @aiyuswim on Instagram and use #AiyuSwim to be featured on our page.",
-      },
-      {
-        question: "Do you have a loyalty program?",
-        answer:
-          "We're working on launching a loyalty program for our amazing customers. Stay tuned for updates!",
+          "We love seeing you in Aiyu! Tag us @aiyuswim on Instagram or use #aiyuswim to be featured on our page!",
       },
       {
         question: "Can I become an Aiyu ambassador?",
         answer:
-          "We're always looking for passionate swimmers to join our community! Email us at aiyuswim@gmail.com with your social media handles and why you love Aiyu.",
+          "We’re always looking to partner with people who align with our mission—celebrating self-love, sustainability, and timeless style.\n\nIf you’re passionate about what Aiyu stands for and want to help us spread the word, we’d love to hear from you.\n\nReach out to us at aiyuswim@gmail.com with a bit about yourself and why you’d be a great fit.\n\nLet’s create something beautiful together!",
       },
       {
         question: "How can I stay updated on new releases?",
         answer:
-          "Follow us on Instagram @aiyuswim and sign up for our newsletter to be the first to know about new collections and exclusive launches.",
+          "Follow us on Instagram @aiyuswim and sign up for our email list to be the first to know about new collections and exclusive launches.",
       },
     ],
   },
@@ -245,7 +240,7 @@ export default function FAQPage() {
 
                         {/* Answer */}
                         {openQuestions[questionId] && (
-                          <div className="px-6 py-4 bg-white">
+                          <div className="px-6 py-4 bg-white whitespace-pre-line">
                             <p className="text-gray-700">{item.answer}</p>
                           </div>
                         )}

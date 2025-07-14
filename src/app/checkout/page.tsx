@@ -37,6 +37,10 @@ function CheckoutContent() {
     country: "United States",
   });
 
+  const [promoCode, setPromoCode] = useState("");
+  const [discount, setDiscount] = useState(0);
+  const [promoError, setPromoError] = useState("");
+
   const handleRemoveFromCart = (itemId: string) => {
     removeFromCart(itemId);
     setCart(getCart());
@@ -48,6 +52,16 @@ function CheckoutContent() {
       ...prev,
       [field]: value,
     }));
+  };
+
+  const handleApplyPromo = () => {
+    if (promoCode.trim().toUpperCase() === "AIYUGIRL10") {
+      setDiscount(cart.total * 0.1);
+      setPromoError("");
+    } else {
+      setDiscount(0);
+      setPromoError("Invalid promo code");
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -117,9 +131,6 @@ function CheckoutContent() {
           >
             Complete Your Order
           </h1>
-          <p className="text-xl text-red-700/80">
-            You&apos;re one step away from becoming an angel
-          </p>
         </div>
 
         <div
@@ -141,7 +152,7 @@ function CheckoutContent() {
                     <h3 className="text-lg font-medium text-red-600">
                       Contact
                     </h3>
-                    <div>
+                    <div className="flex flex-col space-y-2">
                       <Label htmlFor="email">Email Address *</Label>
                       <Input
                         id="email"
@@ -160,7 +171,7 @@ function CheckoutContent() {
                   <div className="space-y-4">
                     <h3 className="text-lg font-medium text-red-600">Name</h3>
                     <div className="grid grid-cols-2 gap-4">
-                      <div>
+                      <div className="flex flex-col space-y-2">
                         <Label htmlFor="firstName">First Name *</Label>
                         <Input
                           id="firstName"
@@ -172,7 +183,7 @@ function CheckoutContent() {
                           className="border-red-200 focus:border-red-400"
                         />
                       </div>
-                      <div>
+                      <div className="flex flex-col space-y-2">
                         <Label htmlFor="lastName">Last Name *</Label>
                         <Input
                           id="lastName"
@@ -193,7 +204,7 @@ function CheckoutContent() {
                       <Truck className="w-4 h-4 mr-2" />
                       Shipping Address
                     </h3>
-                    <div>
+                    <div className="flex flex-col space-y-2">
                       <Label htmlFor="address">Street Address *</Label>
                       <Input
                         id="address"
@@ -206,7 +217,7 @@ function CheckoutContent() {
                       />
                     </div>
                     <div className="grid grid-cols-2 gap-4">
-                      <div>
+                      <div className="flex flex-col space-y-2">
                         <Label htmlFor="city">City *</Label>
                         <Input
                           id="city"
@@ -218,7 +229,7 @@ function CheckoutContent() {
                           className="border-red-200 focus:border-red-400"
                         />
                       </div>
-                      <div>
+                      <div className="flex flex-col space-y-2">
                         <Label htmlFor="state">State *</Label>
                         <Input
                           id="state"
@@ -232,7 +243,7 @@ function CheckoutContent() {
                       </div>
                     </div>
                     <div className="grid grid-cols-2 gap-4">
-                      <div>
+                      <div className="flex flex-col space-y-2">
                         <Label htmlFor="zipCode">ZIP Code *</Label>
                         <Input
                           id="zipCode"
@@ -244,7 +255,7 @@ function CheckoutContent() {
                           className="border-red-200 focus:border-red-400"
                         />
                       </div>
-                      <div>
+                      <div className="flex flex-col space-y-2">
                         <Label htmlFor="country">Country</Label>
                         <Input
                           id="country"
@@ -289,15 +300,13 @@ function CheckoutContent() {
                     key={item.id}
                     className="flex items-center space-x-4 p-4 bg-red-50 rounded-lg"
                   >
-                    <div className="w-20 h-20 bg-gradient-to-br from-red-100 to-red-200 rounded-lg flex items-center justify-center">
-                      <Image
-                        src={item.image}
-                        alt={item.name}
-                        width={64}
-                        height={64}
-                        className="w-16 h-16 object-cover rounded-md"
-                      />
-                    </div>
+                    <Image
+                      src={item.image}
+                      alt={item.name}
+                      width={80}
+                      height={80}
+                      className="w-20 h-20 object-cover rounded-lg"
+                    />
                     <div>
                       <h3 className="font-medium text-red-600">{item.name}</h3>
                       <p className="text-sm text-gray-600">
@@ -342,14 +351,44 @@ function CheckoutContent() {
                       <span className="text-gray-600">Shipping</span>
                       <span className="text-gray-900">Free</span>
                     </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-600">Tax</span>
-                      <span className="text-gray-900">$0.00</span>
+                    <div className="flex justify-between items-center py-2">
+                      <span className="text-gray-600">Promo Code</span>
+                      <div className="flex gap-2">
+                        <input
+                          type="text"
+                          value={promoCode}
+                          onChange={(e) => setPromoCode(e.target.value)}
+                          className="border border-red-200 rounded px-2 py-1 text-sm focus:outline-none focus:border-red-400"
+                          placeholder="Enter code"
+                        />
+                        <button
+                          type="button"
+                          onClick={handleApplyPromo}
+                          className="bg-red-600 text-white px-3 py-1 rounded text-sm hover:bg-red-700"
+                        >
+                          Apply
+                        </button>
+                      </div>
                     </div>
+                    {promoError && (
+                      <div className="text-xs text-red-600 text-right pb-2">
+                        {promoError}
+                      </div>
+                    )}
+                    {discount > 0 && (
+                      <div className="flex justify-between text-sm text-green-600">
+                        <span>Promo Discount</span>
+                        <span>- ${discount.toFixed(2)}</span>
+                      </div>
+                    )}
+                    {/* <div className="flex justify-between">
+                      <span className="text-gray-600">Tax</span>
+                      <span className="text-gray-900">Handled at checkout</span>
+                    </div> */}
                     <div className="flex justify-between text-lg font-semibold pt-3 border-t border-red-100">
                       <span className="text-red-600">Total</span>
                       <span className="text-red-600">
-                        ${cart.total.toFixed(2)}
+                        ${(cart.total - discount).toFixed(2)}
                       </span>
                     </div>
                   </div>
@@ -358,11 +397,11 @@ function CheckoutContent() {
                   <div className="space-y-3 pt-4 border-t border-red-100">
                     <div className="flex items-center text-sm text-gray-600">
                       <Truck className="w-4 h-4 mr-2 text-red-600" />
-                      Free shipping on all orders
+                      Free shipping on all US orders!
                     </div>
                     <div className="flex items-center text-sm text-gray-600">
                       <ShoppingBag className="w-4 h-4 mr-2 text-red-600" />
-                      30-day return policy
+                      Free 14 day exchanges
                     </div>
                   </div>
                 </>

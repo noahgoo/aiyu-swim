@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -31,26 +31,30 @@ export default function ProductPage() {
   const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [addedToCart, setAddedToCart] = useState(false);
   const [currentReviewIndex, setCurrentReviewIndex] = useState(0);
+  const [slideDirection, setSlideDirection] = useState("");
+  const [isSliding, setIsSliding] = useState(false);
+  const reviewsContainerRef = useRef(null);
 
   const productImages = [
-    "/product-photo.JPG",
-    "/product-top.JPG",
-    "/product-bottom.JPG",
+    "/product_photos/product-photo-main.png",
+    "/product_photos/product-photo-side.png",
+    "/product_photos/product-photo-back.png",
+    "/product_photos/product-photo-multi.png",
   ];
 
   const reviews = [
     {
       id: 1,
       rating: 5,
-      text: "Absolutely love this tankini! The fit is perfect and the quality is amazing. The high-waisted bottom is so flattering and the top provides great support. Can't wait to wear it on vacation!",
-      author: "Sarah M.",
-      initial: "S",
+      text: "so comfy, and I feel so confident. The quality is unmatched, and cuts in all the right places!",
+      author: "@leahhoveyy - model",
+      initial: "L",
     },
     {
       id: 2,
       rating: 5,
-      text: "The sizing guide was so helpful! I ordered a Medium top and Large bottom and the fit is exactly what I wanted. The material feels luxurious and the color is gorgeous.",
-      author: "Maria L.",
+      text: "I have been absolutely obsessed with the Aiyu tankini ever since I first put it on! I am pretty small and petite so finding clothes, especially swimsuits, that fit is such a challenge. The Aiyu tankini fits like a glove and I am actually shocked at how good it looks on me. With a short torso & long legs, low-rise bottoms are a necessity. Wearing Aiyu makes me feel the most confident!",
+      author: "@mayaegreen - model",
       initial: "M",
     },
     {
@@ -94,11 +98,11 @@ export default function ProductPage() {
       // Add item to cart
       addToCart({
         name: "LITTLE BLACK TANKINI",
-        price: 100.0,
+        price: 125.0,
         topSize: selectedTopSize,
         bottomSize: selectedBottomSize,
         quantity: quantity,
-        image: "/product-photo.JPG",
+        image: "/product_photos/product-photo-main.png",
       });
 
       // Show success feedback
@@ -134,6 +138,16 @@ export default function ProductPage() {
       current.push(reviews[(currentReviewIndex + i) % reviews.length]);
     }
     return current;
+  };
+
+  const handleSlide = (direction: "left" | "right") => {
+    setSlideDirection(direction);
+    setIsSliding(true);
+    setTimeout(() => {
+      if (direction === "left") prevReviews();
+      else nextReviews();
+      setIsSliding(false);
+    }, 350); // match transition duration
   };
 
   return (
@@ -189,7 +203,7 @@ export default function ProductPage() {
 
             {/* Price */}
             <p className="text-xl" style={{ color: "#EBB4CD" }}>
-              $100.00
+              $125.00
             </p>
 
             {/* Size Selection */}
@@ -340,14 +354,57 @@ export default function ProductPage() {
                 </button>
                 {showProductInfo && (
                   <div className="pb-4 text-sm text-gray-600 leading-relaxed">
-                    I&apos;m a product detail. I&apos;m a great place to add more
-                    information about your product such as sizing, material,
-                    care and cleaning instructions. This is also a great space
-                    to write what makes this product special and how your
-                    customers can benefit from this item. Buyers like to know
-                    what they&apos;re getting before they purchase, so give them as
-                    much information as possible so they can buy with confidence
-                    and certainty.
+                    <p className="mb-4">
+                      Your new go-to swim essential—our Little Black Tankini is
+                      a modern take on the classic black bikini, designed to
+                      give you a sleek silhouette with more coverage and
+                      confidence.
+                    </p>
+
+                    {/* Features Table */}
+                    <div className="bg-gray-50 rounded-lg p-4">
+                      <h4 className="font-medium text-gray-800 mb-3">
+                        Key Features
+                      </h4>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+                        <div className="flex items-center">
+                          <span className="w-2 h-2 bg-red-400 rounded-full mr-2"></span>
+                          Seamless & double lined
+                        </div>
+                        <div className="flex items-center">
+                          <span className="w-2 h-2 bg-red-400 rounded-full mr-2"></span>
+                          Adjustable straps
+                        </div>
+                        <div className="flex items-center">
+                          <span className="w-2 h-2 bg-red-400 rounded-full mr-2"></span>
+                          Fast drying
+                        </div>
+                        <div className="flex items-center">
+                          <span className="w-2 h-2 bg-red-400 rounded-full mr-2"></span>
+                          Recycled fabric
+                        </div>
+                        <div className="flex items-center">
+                          <span className="w-2 h-2 bg-red-400 rounded-full mr-2"></span>
+                          Buttery soft & stretchy
+                        </div>
+                        <div className="flex items-center">
+                          <span className="w-2 h-2 bg-red-400 rounded-full mr-2"></span>
+                          Longline for comfortable coverage
+                        </div>
+                        <div className="flex items-center">
+                          <span className="w-2 h-2 bg-red-400 rounded-full mr-2"></span>
+                          Durable and breathable fabric
+                        </div>
+                        <div className="flex items-center">
+                          <span className="w-2 h-2 bg-red-400 rounded-full mr-2"></span>
+                          Built-in underwire for natural lift
+                        </div>
+                        <div className="flex items-center md:col-span-2">
+                          <span className="w-2 h-2 bg-red-400 rounded-full mr-2"></span>
+                          Cupless design
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 )}
               </div>
@@ -368,11 +425,11 @@ export default function ProductPage() {
                 </button>
                 {showReturnPolicy && (
                   <div className="pb-4 text-sm text-gray-600 leading-relaxed">
-                    I&apos;m a Return and Refund policy. I&apos;m a great place to let
-                    your customers know what to do in case they are dissatisfied
-                    with their purchase. Having a straightforward refund or
-                    exchange policy is a great way to build trust and reassure
-                    your customers that they can buy with confidence.
+                    We want you to love your Aiyu suit and feel confident and
+                    comfortable in it! If something&apos;s not quite right,
+                    we&apos;re here to help. Please visit our FAQ page for more
+                    information on returns.
+                    <br />
                   </div>
                 )}
               </div>
@@ -386,9 +443,9 @@ export default function ProductPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-serif text-white mb-4">
-              What Our Customers Say
+              Feedback from Our First Wearers
             </h2>
-            <div className="flex justify-center items-center gap-2 mb-2">
+            {/* <div className="flex justify-center items-center gap-2 mb-2">
               {[...Array(5)].map((_, i) => (
                 <Star
                   key={i}
@@ -397,38 +454,49 @@ export default function ProductPage() {
               ))}
               <span className="text-white/90 ml-2 text-lg">4.8 out of 5</span>
             </div>
-            <p className="text-white/80">Based on 127 reviews</p>
+            <p className="text-white/80">Based on 127 reviews</p> */}
           </div>
 
           {/* Reviews Carousel */}
           <div className="relative">
             {/* Left Arrow */}
             <button
-              onClick={prevReviews}
-              className="absolute -left-18 top-1/2 transform -translate-y-1/2 z-10 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-200"
+              onClick={() => !isSliding && handleSlide("left")}
+              className="absolute -left-18 top-1/2 transform -translate-y-1/2 z-10 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-200 disabled:opacity-50"
               aria-label="Previous reviews"
+              disabled={isSliding}
             >
               <ChevronLeft className="w-6 h-6 text-white" />
             </button>
 
             {/* Right Arrow */}
             <button
-              onClick={nextReviews}
-              className="absolute -right-18 top-1/2 transform -translate-y-1/2 z-10 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-200"
+              onClick={() => !isSliding && handleSlide("right")}
+              className="absolute -right-18 top-1/2 transform -translate-y-1/2 z-10 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-200 disabled:opacity-50"
               aria-label="Next reviews"
+              disabled={isSliding}
             >
               <ChevronRight className="w-6 h-6 text-white" />
             </button>
 
             {/* Reviews Container */}
-            <div>
+            <div
+              ref={reviewsContainerRef}
+              className={`transition-transform duration-350 ease-in-out ${
+                isSliding
+                  ? slideDirection === "left"
+                    ? "-translate-x-full opacity-0"
+                    : "translate-x-full opacity-0"
+                  : "translate-x-0 opacity-100"
+              }`}
+            >
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 {getCurrentReviews().map((review) => (
                   <div
                     key={review.id}
                     className="bg-white/10 backdrop-blur-sm rounded-lg p-6 border border-white/20"
                   >
-                    <div className="flex items-center gap-1 mb-3">
+                    {/* <div className="flex items-center gap-1 mb-3">
                       {[...Array(review.rating)].map((_, i) => (
                         <Star
                           key={i}
@@ -438,7 +506,7 @@ export default function ProductPage() {
                       {[...Array(5 - review.rating)].map((_, i) => (
                         <Star key={i} className="w-4 h-4 text-white/40" />
                       ))}
-                    </div>
+                    </div> */}
                     <p className="text-white/90 mb-4 leading-relaxed">
                       &quot;{review.text}&quot;
                     </p>
@@ -452,7 +520,7 @@ export default function ProductPage() {
                         <p className="text-white font-medium">
                           {review.author}
                         </p>
-                        <p className="text-white/70 text-sm">Verified Buyer</p>
+                        {/* <p className="text-white/70 text-sm">Verified Buyer</p> */}
                       </div>
                     </div>
                   </div>

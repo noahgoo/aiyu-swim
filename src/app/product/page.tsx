@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -31,6 +31,9 @@ export default function ProductPage() {
   const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [addedToCart, setAddedToCart] = useState(false);
   const [currentReviewIndex, setCurrentReviewIndex] = useState(0);
+  const [slideDirection, setSlideDirection] = useState("");
+  const [isSliding, setIsSliding] = useState(false);
+  const reviewsContainerRef = useRef(null);
 
   const productImages = [
     "/product_photos/product-photo-main.png",
@@ -43,15 +46,15 @@ export default function ProductPage() {
     {
       id: 1,
       rating: 5,
-      text: "Absolutely love this tankini! The fit is perfect and the quality is amazing. The high-waisted bottom is so flattering and the top provides great support. Can't wait to wear it on vacation!",
-      author: "Sarah M.",
-      initial: "S",
+      text: "so comfy, and I feel so confident. The quality is unmatched, and cuts in all the right places!",
+      author: "@leahhoveyy - model",
+      initial: "L",
     },
     {
       id: 2,
       rating: 5,
-      text: "The sizing guide was so helpful! I ordered a Medium top and Large bottom and the fit is exactly what I wanted. The material feels luxurious and the color is gorgeous.",
-      author: "Maria L.",
+      text: "I have been absolutely obsessed with the Aiyu tankini ever since I first put it on! I am pretty small and petite so finding clothes, especially swimsuits, that fit is such a challenge. The Aiyu tankini fits like a glove and I am actually shocked at how good it looks on me. With a short torso & long legs, low-rise bottoms are a necessity. Wearing Aiyu makes me feel the most confident!",
+      author: "@mayaegreen - model",
       initial: "M",
     },
     {
@@ -135,6 +138,16 @@ export default function ProductPage() {
       current.push(reviews[(currentReviewIndex + i) % reviews.length]);
     }
     return current;
+  };
+
+  const handleSlide = (direction: "left" | "right") => {
+    setSlideDirection(direction);
+    setIsSliding(true);
+    setTimeout(() => {
+      if (direction === "left") prevReviews();
+      else nextReviews();
+      setIsSliding(false);
+    }, 350); // match transition duration
   };
 
   return (
@@ -448,24 +461,35 @@ export default function ProductPage() {
           <div className="relative">
             {/* Left Arrow */}
             <button
-              onClick={prevReviews}
-              className="absolute -left-18 top-1/2 transform -translate-y-1/2 z-10 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-200"
+              onClick={() => !isSliding && handleSlide("left")}
+              className="absolute -left-18 top-1/2 transform -translate-y-1/2 z-10 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-200 disabled:opacity-50"
               aria-label="Previous reviews"
+              disabled={isSliding}
             >
               <ChevronLeft className="w-6 h-6 text-white" />
             </button>
 
             {/* Right Arrow */}
             <button
-              onClick={nextReviews}
-              className="absolute -right-18 top-1/2 transform -translate-y-1/2 z-10 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-200"
+              onClick={() => !isSliding && handleSlide("right")}
+              className="absolute -right-18 top-1/2 transform -translate-y-1/2 z-10 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-200 disabled:opacity-50"
               aria-label="Next reviews"
+              disabled={isSliding}
             >
               <ChevronRight className="w-6 h-6 text-white" />
             </button>
 
             {/* Reviews Container */}
-            <div>
+            <div
+              ref={reviewsContainerRef}
+              className={`transition-transform duration-350 ease-in-out ${
+                isSliding
+                  ? slideDirection === "left"
+                    ? "-translate-x-full opacity-0"
+                    : "translate-x-full opacity-0"
+                  : "translate-x-0 opacity-100"
+              }`}
+            >
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 {getCurrentReviews().map((review) => (
                   <div
@@ -496,7 +520,7 @@ export default function ProductPage() {
                         <p className="text-white font-medium">
                           {review.author}
                         </p>
-                        <p className="text-white/70 text-sm">Verified Buyer</p>
+                        {/* <p className="text-white/70 text-sm">Verified Buyer</p> */}
                       </div>
                     </div>
                   </div>

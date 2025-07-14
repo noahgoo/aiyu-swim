@@ -91,7 +91,7 @@ function CheckoutContent() {
     const completeOrder = {
       ...orderData,
       items: cart.items,
-      total: cart.total,
+      total: cart.total - discount,
       orderNumber: `AIYU-${Date.now().toString().slice(-6)}`,
       orderDate: new Date().toLocaleDateString(),
     };

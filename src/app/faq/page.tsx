@@ -49,7 +49,7 @@ const faqData: FAQSection[] = [
       {
         question: "What if I order the wrong size?",
         answer:
-          "No worries! If you ordered the wrong size, we offer free exchanges within 14 days of receiving your order, as long as the swimsuit is unworn, unwashed, and in its original condition with tags and hygiene liner intact.\n\n Just reach out to us at aiyuswim@gmail.com with your order number, and we’ll help you get the right fit. Check our Return & Exchanges FAQ below for more information. s attached.",
+          "No worries! If you ordered the wrong size, we offer free exchanges within 14 days of receiving your order, as long as the swimsuit is unworn, unwashed, and in its original condition with tags and hygiene liner intact.\n\n Just reach out to us at aiyuswim@gmail.com with your order number, and we’ll help you get the right fit. Check our Return & Exchanges FAQ below for more information.",
       },
       {
         question: "Do your swimsuits run small or large?",

@@ -208,8 +208,8 @@ export default function ProductPage() {
 
   return (
     <div className="min-h-screen bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-12">
           {/* Product Image */}
           <div className="space-y-4">
             {/* Main Image */}
@@ -224,12 +224,12 @@ export default function ProductPage() {
             </div>
 
             {/* Thumbnail Gallery */}
-            <div className="flex gap-2 justify-center">
+            <div className="flex gap-2 justify-center image-gallery">
               {productImages.map((image, index) => (
                 <button
                   key={index}
                   onClick={() => setSelectedImage(index)}
-                  className={`w-20 h-24 bg-gray-100 rounded-lg overflow-hidden border-2 transition-all ${
+                  className={`w-16 h-20 md:w-20 md:h-24 bg-gray-100 rounded-lg overflow-hidden border-2 transition-all touch-target ${
                     selectedImage === index
                       ? "border-[#CA2128] ring-2 ring-[#CA2128]/20"
                       : "border-gray-200 hover:border-gray-300"
@@ -251,7 +251,7 @@ export default function ProductPage() {
           <div className="space-y-6">
             {/* Product Name */}
             <h1
-              className="text-2xl font-medium tracking-wide"
+              className="text-xl md:text-2xl font-medium tracking-wide"
               style={{ color: "#CA2128" }}
             >
               LITTLE BLACK TANKINI
@@ -263,7 +263,7 @@ export default function ProductPage() {
             </p>
 
             {/* Size Selection */}
-            <div className="space-y-4">
+            <div className="space-y-4 mobile-form-space">
               <div className="flex justify-between items-center">
                 <Link
                   href="/sizing-guide"
@@ -282,7 +282,7 @@ export default function ProductPage() {
                   value={selectedTopSize}
                   onValueChange={setSelectedTopSize}
                 >
-                  <SelectTrigger className="w-full border-gray-300 rounded-none h-12">
+                  <SelectTrigger className="w-full border-gray-300 rounded-none h-12 mobile-input">
                     <SelectValue placeholder="Select top size" />
                   </SelectTrigger>
                   <SelectContent>
@@ -303,7 +303,7 @@ export default function ProductPage() {
                   value={selectedBottomSize}
                   onValueChange={setSelectedBottomSize}
                 >
-                  <SelectTrigger className="w-full border-gray-300 rounded-none h-12">
+                  <SelectTrigger className="w-full border-gray-300 rounded-none h-12 mobile-input">
                     <SelectValue placeholder="Select bottom size" />
                   </SelectTrigger>
                   <SelectContent>
@@ -332,7 +332,7 @@ export default function ProductPage() {
                 value={quantity.toString()}
                 onValueChange={(value) => setQuantity(parseInt(value))}
               >
-                <SelectTrigger className="w-full border-gray-300 rounded-none h-12">
+                <SelectTrigger className="w-full border-gray-300 rounded-none h-12 mobile-input">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -354,7 +354,7 @@ export default function ProductPage() {
             <div className="flex gap-3">
               <Button
                 onClick={handleAddToCart}
-                className={`w-full h-12 rounded-full font-medium tracking-wide transition-all ${
+                className={`w-full h-12 rounded-full font-medium tracking-wide transition-all mobile-button ${
                   isValidForCheckout
                     ? "text-white hover:opacity-90"
                     : "text-gray-400 cursor-not-allowed opacity-50"

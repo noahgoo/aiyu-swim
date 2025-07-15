@@ -10,22 +10,23 @@ export default function HomePage() {
     <div className="min-h-screen">
       {/* Hero Section with Fixed Wave Background */}
       <section
-        className="relative h-[65vh] flex items-center justify-center"
+        className="relative h-[60vh] md:h-[65vh] flex items-center justify-center mobile-hero"
         style={{
           backgroundImage: "url(/background3.jpg)",
           backgroundSize: "cover",
-          backgroundPosition: "center bottom",
+          backgroundPosition: "center center",
           backgroundRepeat: "no-repeat",
-          backgroundAttachment: "fixed",
+          backgroundAttachment: "scroll",
         }}
       >
         {/* Overlay for better text contrast */}
         <div className="absolute inset-0 bg-black/20"></div>
 
-        {/* Main Logo - Even Bigger */}
+        {/* Main Logo - Responsive sizing */}
         <div className="relative z-10 text-center">
           <div className="mb-8">
-            <AiyuLogo variant="red" size="10xl" />
+            <AiyuLogo variant="red" size="6xl" className="md:hidden" />
+            <AiyuLogo variant="red" size="10xl" className="hidden md:block" />
           </div>
         </div>
       </section>
@@ -52,7 +53,7 @@ export default function HomePage() {
           </div>
 
           {/* Product Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-8 md:mb-12 max-w-5xl mx-auto">
             {/* Product 1 - Bottom */}
             <div className="text-center">
               <div
@@ -112,7 +113,7 @@ export default function HomePage() {
             <Link href="/product">
               <Button
                 size="lg"
-                className="text-white rounded-full px-12 py-4 text-lg tracking-wider hover:opacity-90 transition-opacity"
+                className="text-white rounded-full px-8 md:px-12 py-3 md:py-4 text-base md:text-lg tracking-wider hover:opacity-90 transition-opacity mobile-button w-full md:w-auto"
                 style={{ backgroundColor: "#CA2128" }}
               >
                 SHOP NOW
@@ -146,13 +147,13 @@ export default function HomePage() {
       </section>
 
       {/* Fixed Logo Icon - Bottom Right */}
-      <div className="fixed bottom-6 right-6 z-50">
+      <div className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50">
         <Image
           src="/aiyulogo-13.png"
           alt="Aiyu Logo"
           width={64}
           height={64}
-          className="w-16 h-16 object-contain"
+          className="w-12 h-12 md:w-16 md:h-16 object-contain"
         />
       </div>
     </div>

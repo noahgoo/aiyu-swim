@@ -44,7 +44,8 @@ export default function Navigation() {
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
           <Link href="/" className="flex items-center">
-            <AiyuLogo variant="red" size="lg" />
+            <AiyuLogo variant="red" size="md" className="md:hidden" />
+            <AiyuLogo variant="red" size="lg" className="hidden md:block" />
           </Link>
 
           {/* Desktop Navigation */}
@@ -131,7 +132,7 @@ export default function Navigation() {
               variant="ghost"
               size="sm"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="hover:opacity-80 transition-opacity"
+              className="hover:opacity-80 transition-opacity touch-target p-2"
               style={{ color: "#CA2128" }}
             >
               {isMenuOpen ? (
@@ -146,13 +147,13 @@ export default function Navigation() {
         {/* Mobile Navigation */}
         {isMenuOpen && (
           <div
-            className="md:hidden py-6"
+            className="md:hidden py-4 mobile-padding"
             style={{ borderTopColor: "#FACCCF", borderTopWidth: "1px" }}
           >
-            <div className="flex flex-col space-y-6">
+            <div className="flex flex-col space-y-4">
               <Link
                 href="/"
-                className="transition-colors font-medium tracking-wide uppercase text-sm hover:opacity-80"
+                className="transition-colors font-medium tracking-wide uppercase text-sm hover:opacity-80 mobile-nav-item touch-target"
                 style={{ color: "#CA2128" }}
                 onClick={() => setIsMenuOpen(false)}
               >

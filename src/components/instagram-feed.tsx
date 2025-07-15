@@ -57,7 +57,7 @@ export default function InstagramFeed() {
   }
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 instagram-feed">
       {posts.slice(0, 4).map((post, index) => (
         <div
           key={index}

@@ -2,8 +2,8 @@
 @import "tw-animate-css";
 
 @font-face {
-  font-family: 'Lancelot';
-  src: url('/fonts/lancelot-v27-latin-regular.woff2') format('woff2');
+  font-family: "Lancelot";
+  src: url("/fonts/lancelot-v27-latin-regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -11,7 +11,7 @@
 
 /* Utility class for Lancelot font */
 .font-lancelot {
-  font-family: 'Lancelot', serif !important;
+  font-family: "Lancelot", serif !important;
 }
 
 @custom-variant dark (&:is(.dark *));
@@ -21,7 +21,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-family-lancelot: 'Lancelot', serif;
+  --font-family-lancelot: "Lancelot", serif;
   --font-family-avenir: var(--font-avenir), sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -133,5 +133,192 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* Mobile-specific optimizations */
+@layer utilities {
+  /* Better touch targets for mobile */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Improved mobile spacing */
+  .mobile-padding {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Mobile-friendly text sizes */
+  .mobile-text-sm {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .mobile-text-base {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  .mobile-text-lg {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+
+  /* Mobile grid improvements */
+  .mobile-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  /* Mobile-friendly buttons */
+  .mobile-button {
+    min-height: 48px;
+    padding: 12px 24px;
+    font-size: 16px;
+  }
+
+  /* Prevent zoom on input focus (iOS) */
+  .mobile-input {
+    font-size: 16px;
+  }
+
+  /* Mobile-friendly form spacing */
+  .mobile-form-space {
+    gap: 1.5rem;
+  }
+
+  /* Mobile navigation improvements */
+  .mobile-nav-item {
+    padding: 1rem 0;
+    border-bottom: 1px solid #f3f4f6;
+  }
+
+  /* Mobile image optimizations */
+  .mobile-image-container {
+    aspect-ratio: 3/4;
+    object-fit: cover;
+  }
+
+  /* Mobile-friendly card spacing */
+  .mobile-card {
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Mobile hero section adjustments */
+  .mobile-hero {
+    min-height: 60vh;
+    padding: 2rem 1rem;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-attachment: scroll !important;
+  }
+
+  /* Mobile checkout improvements */
+  .mobile-checkout {
+    padding: 1rem;
+  }
+
+  .mobile-checkout-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+/* Responsive breakpoint improvements */
+@media (max-width: 640px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Improve mobile navigation */
+  nav {
+    padding: 0.5rem 0;
+  }
+
+  /* Better mobile form inputs */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Mobile-friendly buttons */
+  button {
+    min-height: 44px;
+  }
+
+  /* Mobile image gallery */
+  .image-gallery {
+    gap: 0.5rem;
+  }
+
+  .image-gallery img {
+    width: 60px;
+    height: 72px;
+  }
+
+  /* Mobile product details */
+  .product-details {
+    padding: 1rem;
+  }
+
+  /* Mobile cart items */
+  .cart-item {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  /* Mobile Instagram feed */
+  .instagram-feed {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+
+  /* Mobile logo optimizations */
+  .mobile-logo {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Ensure logo doesn't overflow on mobile */
+  img[alt="Aiyu"] {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Mobile background image optimizations */
+  .mobile-hero {
+    background-size: cover !important;
+    background-position: center center !important;
+    background-attachment: scroll !important;
+  }
+
+  /* Prevent background image zoom on mobile */
+  @media (max-width: 640px) {
+    .mobile-hero {
+      background-size: cover !important;
+      background-position: center center !important;
+      background-attachment: scroll !important;
+    }
+  }
+}
+
+/* Tablet optimizations */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .instagram-feed {
+    grid-template-columns: repeat(4, 1fr);
   }
 }

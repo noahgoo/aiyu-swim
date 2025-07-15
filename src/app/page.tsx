@@ -12,7 +12,7 @@ export default function HomePage() {
       <section
         className="relative h-[65vh] flex items-center justify-center"
         style={{
-          backgroundImage: "url(/wave.jpg)",
+          backgroundImage: "url(/background3.jpg)",
           backgroundSize: "cover",
           backgroundPosition: "center bottom",
           backgroundRepeat: "no-repeat",
@@ -44,7 +44,7 @@ export default function HomePage() {
               AIYU&apos;S FIRST LAUNCH:
             </p>
             <h2
-              className="text-5xl md:text-6xl font-[Georgia,serif] mb-12"
+              className="text-5xl md:text-6xl font-lancelot mb-12"
               style={{ color: "#CA2128" }}
             >
               Little Black Tankini
@@ -132,7 +132,7 @@ export default function HomePage() {
           <div className="text-center mb-12">
             <div className="flex items-center justify-center space-x-3 mb-6">
               <Instagram className="w-8 h-8 text-white" />
-              <h2 className="text-2xl md:text-3xl font-medium text-white font-avenir">
+              <h2 className="text-2xl md:text-3xl font-medium text-white font-avenir italic">
                 @aiyuswim
               </h2>
             </div>

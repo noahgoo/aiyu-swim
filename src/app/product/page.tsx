@@ -4,6 +4,7 @@ import { useState, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -30,6 +31,10 @@ export default function ProductPage() {
   const [selectedImage, setSelectedImage] = useState(0);
   const [isAddingToCart, setIsAddingToCart] = useState(false);
   const [addedToCart, setAddedToCart] = useState(false);
+  const [email, setEmail] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [subscribeMessage, setSubscribeMessage] = useState("");
+  const [isSubscribeError, setIsSubscribeError] = useState(false);
   const [currentReviewIndex, setCurrentReviewIndex] = useState(0);
   const [slideDirection, setSlideDirection] = useState("");
   const [isSliding, setIsSliding] = useState(false);
@@ -108,11 +113,6 @@ export default function ProductPage() {
       // Show success feedback
       setAddedToCart(true);
 
-      // Reset success state after 2 seconds
-      setTimeout(() => {
-        setAddedToCart(false);
-      }, 2000);
-
       // Trigger a custom event to update navigation cart count
       window.dispatchEvent(new CustomEvent("cartUpdated"));
     } catch (error) {
@@ -120,6 +120,57 @@ export default function ProductPage() {
     } finally {
       setIsAddingToCart(false);
     }
+  };
+
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!email) {
+      setSubscribeMessage("Please enter your email address");
+      setIsSubscribeError(true);
+      return;
+    }
+
+    setIsSubmitting(true);
+    setSubscribeMessage("");
+    setIsSubscribeError(false);
+
+    try {
+      const response = await fetch("/api/subscribe", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setSubscribeMessage("You're subscribed! Check your email for your code! 💕");
+        setIsSubscribeError(false);
+        setEmail("");
+      } else if (response.status === 409) {
+        setSubscribeMessage("You're already subscribed! Check your email for your code! 💕");
+        setIsSubscribeError(false);
+        setEmail("");
+      } else {
+        setSubscribeMessage(data.error || "Something went wrong. Please try again.");
+        setIsSubscribeError(true);
+      }
+    } catch (error) {
+      setSubscribeMessage("Something went wrong. Please try again.");
+      setIsSubscribeError(true);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleDismissMessage = () => {
+    setAddedToCart(false);
+    setEmail("");
+    setSubscribeMessage("");
+    setIsSubscribeError(false);
   };
 
   const nextReviews = () => {
@@ -157,12 +208,12 @@ export default function ProductPage() {
           {/* Product Image */}
           <div className="space-y-4">
             {/* Main Image */}
-            <div className="aspect-[3/4] bg-gray-100 rounded-lg overflow-hidden">
+            <div className="aspect-[3/4] bg-gray-100 rounded-lg overflow-hidden max-w-[75%] mx-auto">
               <Image
                 src={productImages[selectedImage]}
                 alt="Aiyu Swimsuit"
-                width={600}
-                height={800}
+                width={450}
+                height={600}
                 className="w-full h-full object-cover"
               />
             </div>
@@ -202,7 +253,7 @@ export default function ProductPage() {
             </h1>
 
             {/* Price */}
-            <p className="text-xl" style={{ color: "#EBB4CD" }}>
+            <p className="text-xl" style={{ color: "#CA2128" }}>
               $125.00
             </p>
 
@@ -323,16 +374,62 @@ export default function ProductPage() {
 
             {/* Success Message */}
             {addedToCart && (
-              <div className="text-center">
-                <p className="text-sm text-green-600 font-medium">
-                  Item added to cart successfully!
-                </p>
-                <Link
-                  href="/checkout"
-                  className="text-sm text-[#CA2128] hover:text-red-700 underline"
-                >
-                  View Cart
-                </Link>
+              <div className="bg-green-50 border border-green-200 rounded-lg p-4 space-y-4">
+                <div className="flex justify-between items-start">
+                  <div className="text-center flex-1">
+                    <p className="text-sm text-green-600 font-medium mb-2">
+                      Item added to cart successfully!
+                    </p>
+                    <Link
+                      href="/checkout"
+                      className="text-sm text-[#CA2128] hover:text-red-700 underline"
+                    >
+                      View Cart
+                    </Link>
+                  </div>
+                  <button
+                    onClick={handleDismissMessage}
+                    className="text-gray-400 hover:text-gray-600 ml-2"
+                  >
+                    ×
+                  </button>
+                </div>
+                
+                <div className="border-t border-green-200 pt-4">
+                  <div className="text-center mb-3">
+                    <p className="text-sm text-gray-700 font-medium mb-1">
+                      Get 10% Off Your First Order!
+                    </p>
+                    <p className="text-xs text-gray-600">
+                      Join our email list and get 10% off your first order as a thank-you! Enter code at checkout.
+                    </p>
+                  </div>
+                  
+                  <form onSubmit={handleSubscribe} className="space-y-3">
+                    <Input
+                      type="email"
+                      placeholder="Enter your email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="text-sm"
+                    />
+                    <Button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="w-full bg-red-600 hover:bg-red-700 text-white text-sm py-2"
+                    >
+                      {isSubmitting ? "Subscribing..." : "Get My 10% Off"}
+                    </Button>
+                  </form>
+                  
+                  {subscribeMessage && (
+                    <div className={`mt-2 text-xs text-center ${
+                      isSubscribeError ? "text-red-600" : "text-green-600"
+                    }`}>
+                      {subscribeMessage}
+                    </div>
+                  )}
+                </div>
               </div>
             )}
 
@@ -355,10 +452,7 @@ export default function ProductPage() {
                 {showProductInfo && (
                   <div className="pb-4 text-sm text-gray-600 leading-relaxed">
                     <p className="mb-4">
-                      Your new go-to swim essential—our Little Black Tankini is
-                      a modern take on the classic black bikini, designed to
-                      give you a sleek silhouette with more coverage and
-                      confidence.
+                      Classic, effortless, essential. Our Little Black Tankini is made from luxuriously soft Italian fabric that hugs just right, and holds up wear after wear. With fast-drying technology, this tankini top features a flattering square neckline, built-in underwire for support, and a no-dig, seamless fit that smooths and stays put. Minimal, timeless, and made to last — it's the black swimsuit you'll reach for again and again.
                     </p>
 
                     {/* Features Table */}
@@ -426,10 +520,14 @@ export default function ProductPage() {
                 {showReturnPolicy && (
                   <div className="pb-4 text-sm text-gray-600 leading-relaxed">
                     We want you to love your Aiyu suit and feel confident and
-                    comfortable in it! If something&apos;s not quite right,
-                    we&apos;re here to help. Please visit our FAQ page for more
-                    information on returns.
-                    <br />
+                    comfortable in it! If something&apos;s not quite right, we offer a 14-day refund policy. Visit our FAQ page for full details on{" "}
+                    <Link
+                      href="/faq?section=returns#returns-exchanges"
+                      className="text-[#CA2128] hover:text-red-700 underline font-medium"
+                    >
+                      Returns & Exchanges
+                    </Link>
+                    .
                   </div>
                 )}
               </div>
@@ -507,10 +605,7 @@ export default function ProductPage() {
                         <Star key={i} className="w-4 h-4 text-white/40" />
                       ))}
                     </div> */}
-                    <p className="text-white/90 mb-4 leading-relaxed">
-                      &quot;{review.text}&quot;
-                    </p>
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 mb-4">
                       <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
                         <span className="text-white font-medium">
                           {review.initial}
@@ -523,6 +618,9 @@ export default function ProductPage() {
                         {/* <p className="text-white/70 text-sm">Verified Buyer</p> */}
                       </div>
                     </div>
+                    <p className="text-white/90 leading-relaxed">
+                      &quot;{review.text}&quot;
+                    </p>
                   </div>
                 ))}
               </div>

@@ -16,7 +16,7 @@ const DEMO_POSTS = [
   },
   {
     url: "https://www.instagram.com/p/DI_wXAkvEal/",
-    thumbnail: "/second-insta-aiyu.png",
+    thumbnail: "/second-insta-aiyu.PNG",
   },
   {
     url: "https://www.instagram.com/p/DEgqniTu1Rk/",

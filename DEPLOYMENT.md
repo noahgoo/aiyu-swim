@@ -81,7 +81,7 @@ Configure these DNS records:
 
 - Type: A
 - Name: @
-- Value: 76.76.19.36
+- Value: 216.198.79.1
 
 **For www subdomain:**
 
@@ -94,6 +94,8 @@ Configure these DNS records:
 - Type: CNAME
 - Name: @
 - Value: cname.vercel-dns.com
+
+**Note:** Vercel has updated their IP addresses. The old records (76.76.19.36 and 76.76.21.21) will continue to work but the new IP (216.198.79.1) is recommended for new configurations.
 
 ## Step 5: Configure Stripe Webhooks
 

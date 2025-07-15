@@ -144,6 +144,133 @@ function CheckoutContent() {
         <div
           className={`grid grid-cols-1 ${cart.items.length > 0 ? "lg:grid-cols-2" : "lg:grid-cols-1 justify-items-center"} gap-12`}
         >
+          {/* Order Summary */}
+          <Card
+            className={`bg-white/80 backdrop-blur-sm border-red-100 h-fit ${cart.items.length === 0 ? "w-full mx-auto" : ""}`}
+          >
+            <CardHeader>
+              <CardTitle className="flex items-center text-red-600">
+                <ShoppingBag className="w-5 h-5 mr-2" />
+                Order Summary
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+              {/* Product List */}
+              {cart.items.length > 0 ? (
+                cart.items.map((item) => (
+                  <div
+                    key={item.id}
+                    className="flex items-center space-x-4 p-4 bg-red-50 rounded-lg"
+                  >
+                    <Image
+                      src={item.image}
+                      alt={item.name}
+                      width={80}
+                      height={80}
+                      className="w-20 h-20 object-cover rounded-lg"
+                    />
+                    <div>
+                      <h3 className="font-medium text-red-600">{item.name}</h3>
+                      <p className="text-sm text-gray-600">
+                        Top: {item.topSize.toUpperCase()}, Bottom:{" "}
+                        {item.bottomSize.toUpperCase()}
+                      </p>
+                      <p className="text-sm text-gray-600">
+                        Quantity: {item.quantity}
+                      </p>
+                    </div>
+                    <div className="ml-auto text-right">
+                      <p className="font-semibold text-red-600">
+                        ${(item.price * item.quantity).toFixed(2)}
+                      </p>
+                      <button
+                        onClick={() => handleRemoveFromCart(item.id)}
+                        className="text-xs text-gray-500 hover:text-red-600 mt-1"
+                      >
+                        <X className="w-4 h-4 inline-block mr-1" />
+                        Remove
+                      </button>
+                    </div>
+                  </div>
+                ))
+              ) : (
+                <p className="text-center text-gray-500 py-8">
+                  Your cart is empty.
+                </p>
+              )}
+
+              {cart.items.length > 0 && (
+                <>
+                  {/* Pricing Breakdown */}
+                  <div className="space-y-3 pt-4 border-t border-red-100">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Subtotal</span>
+                      <span className="text-gray-900">
+                        ${cart.total.toFixed(2)}
+                      </span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Shipping</span>
+                      <span className="text-gray-900">Free</span>
+                    </div>
+                    <div className="flex justify-between items-center py-2">
+                      <span className="text-gray-600">Promo Code</span>
+                      <div className="flex gap-2">
+                        <input
+                          type="text"
+                          value={promoCode}
+                          onChange={(e) => setPromoCode(e.target.value)}
+                          className="border border-red-200 rounded px-2 py-1 text-sm focus:outline-none focus:border-red-400"
+                          placeholder="Enter code"
+                        />
+                        <button
+                          type="button"
+                          onClick={handleApplyPromo}
+                          className="bg-red-600 text-white px-3 py-1 rounded text-sm hover:bg-red-700"
+                        >
+                          Apply
+                        </button>
+                      </div>
+                    </div>
+                    {promoError && (
+                      <div className="text-xs text-red-600 text-right pb-2">
+                        {promoError}
+                      </div>
+                    )}
+                    {discount > 0 && (
+                      <div className="flex justify-between text-sm text-green-600">
+                        <span>Promo Discount</span>
+                        <span>- ${discount.toFixed(2)}</span>
+                      </div>
+                    )}
+                    {/* <div className="flex justify-between">
+                      <span className="text-gray-600">Tax</span>
+                      <span className="text-gray-900">Handled at checkout</span>
+                    </div> */}
+                    <div className="flex justify-between text-lg font-semibold pt-3 border-t border-red-100">
+                      <span className="text-red-600">Total</span>
+                      <span className="text-red-600">
+                        ${(cart.total - discount).toFixed(2)}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Benefits */}
+                  <div className="space-y-3 pt-4 border-t border-red-100">
+                    <div className="flex items-center text-sm text-gray-600">
+                      <Truck className="w-4 h-4 mr-2 text-red-600" />
+                      Free shipping on all US orders!
+                    </div>
+                    <div className="flex items-center text-sm text-gray-600">
+                      <ShoppingBag className="w-4 h-4 mr-2 text-red-600" />
+                      Free 14 day exchanges
+                    </div>
+                  </div>
+                </>
+              )}
+            </CardContent>
+          </Card>
+
           {/* Customer Information */}
           {cart.items.length > 0 ? (
             <Card className="bg-white/80 backdrop-blur-sm border-red-100">
@@ -289,133 +416,6 @@ function CheckoutContent() {
               </CardContent>
             </Card>
           ) : null}
-
-          {/* Order Summary */}
-          <Card
-            className={`bg-white/80 backdrop-blur-sm border-red-100 h-fit ${cart.items.length === 0 ? "w-full mx-auto" : ""}`}
-          >
-            <CardHeader>
-              <CardTitle className="flex items-center text-red-600">
-                <ShoppingBag className="w-5 h-5 mr-2" />
-                Order Summary
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              {/* Product List */}
-              {cart.items.length > 0 ? (
-                cart.items.map((item) => (
-                  <div
-                    key={item.id}
-                    className="flex items-center space-x-4 p-4 bg-red-50 rounded-lg"
-                  >
-                    <Image
-                      src={item.image}
-                      alt={item.name}
-                      width={80}
-                      height={80}
-                      className="w-20 h-20 object-cover rounded-lg"
-                    />
-                    <div>
-                      <h3 className="font-medium text-red-600">{item.name}</h3>
-                      <p className="text-sm text-gray-600">
-                        Top: {item.topSize.toUpperCase()}, Bottom:{" "}
-                        {item.bottomSize.toUpperCase()}
-                      </p>
-                      <p className="text-sm text-gray-600">
-                        Quantity: {item.quantity}
-                      </p>
-                    </div>
-                    <div className="ml-auto text-right">
-                      <p className="font-semibold text-red-600">
-                        ${(item.price * item.quantity).toFixed(2)}
-                      </p>
-                      <button
-                        onClick={() => handleRemoveFromCart(item.id)}
-                        className="text-xs text-gray-500 hover:text-red-600 mt-1"
-                      >
-                        <X className="w-4 h-4 inline-block mr-1" />
-                        Remove
-                      </button>
-                    </div>
-                  </div>
-                ))
-              ) : (
-                <p className="text-center text-gray-500 py-8">
-                  Your cart is empty.
-                </p>
-              )}
-
-              {cart.items.length > 0 && (
-                <>
-                  {/* Pricing Breakdown */}
-                  <div className="space-y-3 pt-4 border-t border-red-100">
-                    <div className="flex justify-between">
-                      <span className="text-gray-600">Subtotal</span>
-                      <span className="text-gray-900">
-                        ${cart.total.toFixed(2)}
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-600">Shipping</span>
-                      <span className="text-gray-900">Free</span>
-                    </div>
-                    <div className="flex justify-between items-center py-2">
-                      <span className="text-gray-600">Promo Code</span>
-                      <div className="flex gap-2">
-                        <input
-                          type="text"
-                          value={promoCode}
-                          onChange={(e) => setPromoCode(e.target.value)}
-                          className="border border-red-200 rounded px-2 py-1 text-sm focus:outline-none focus:border-red-400"
-                          placeholder="Enter code"
-                        />
-                        <button
-                          type="button"
-                          onClick={handleApplyPromo}
-                          className="bg-red-600 text-white px-3 py-1 rounded text-sm hover:bg-red-700"
-                        >
-                          Apply
-                        </button>
-                      </div>
-                    </div>
-                    {promoError && (
-                      <div className="text-xs text-red-600 text-right pb-2">
-                        {promoError}
-                      </div>
-                    )}
-                    {discount > 0 && (
-                      <div className="flex justify-between text-sm text-green-600">
-                        <span>Promo Discount</span>
-                        <span>- ${discount.toFixed(2)}</span>
-                      </div>
-                    )}
-                    {/* <div className="flex justify-between">
-                      <span className="text-gray-600">Tax</span>
-                      <span className="text-gray-900">Handled at checkout</span>
-                    </div> */}
-                    <div className="flex justify-between text-lg font-semibold pt-3 border-t border-red-100">
-                      <span className="text-red-600">Total</span>
-                      <span className="text-red-600">
-                        ${(cart.total - discount).toFixed(2)}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Benefits */}
-                  <div className="space-y-3 pt-4 border-t border-red-100">
-                    <div className="flex items-center text-sm text-gray-600">
-                      <Truck className="w-4 h-4 mr-2 text-red-600" />
-                      Free shipping on all US orders!
-                    </div>
-                    <div className="flex items-center text-sm text-gray-600">
-                      <ShoppingBag className="w-4 h-4 mr-2 text-red-600" />
-                      Free 14 day exchanges
-                    </div>
-                  </div>
-                </>
-              )}
-            </CardContent>
-          </Card>
         </div>
       </div>
 

@@ -10,7 +10,7 @@ export default function AboutPage() {
       <section className="py-24" style={{ backgroundColor: "#CA2128" }}>
         <div className="max-w-6xl mx-auto text-center px-4 sm:px-6 lg:px-8">
           <h1 className="text-4xl md:text-6xl font-[Georgia,serif] text-white mb-8 leading-tight">
-            Timless. Thoughtful. Made to last.
+            Timeless. Thoughtful. Made to last.
           </h1>
           <p className="text-xl text-white/90 leading-relaxed max-w-3xl mx-auto font-avenir">
             We&apos;re here to help every woman feel beautiful and confident

@@ -64,12 +64,12 @@ export default function ContactPage() {
       <section className="py-24" style={{ backgroundColor: "#FACCCF" }}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1
-            className="text-5xl md:text-6xl font-[Georgia,serif] mb-8 tracking-wider"
+            className="text-5xl md:text-6xl font-lancelot mb-8 tracking-wider"
             style={{ color: "#CA2128" }}
           >
-            Get In Touch
+            Get in Touch
           </h1>
-          <p className="text-xl text-red-700/80 leading-relaxed">
+          <p className="text-xl text-red-700/80 leading-relaxed font-avenir">
             We&apos;d love to hear from you. Send us a message and we&apos;ll
             respond as soon as possible.
           </p>
@@ -80,7 +80,7 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
           {/* Contact Information */}
           <div>
-            <h2 className="text-3xl font-serif text-red-600 mb-8">
+            <h2 className="text-3xl font-avenir text-red-600 mb-8">
               Contact Information
             </h2>
 
@@ -123,7 +123,7 @@ export default function ContactPage() {
 
           {/* Contact Form */}
           <div>
-            <h2 className="text-3xl font-serif text-red-600 mb-8">
+            <h2 className="text-3xl font-avenir text-red-600 mb-8">
               Send us a message
             </h2>
 
@@ -218,7 +218,7 @@ export default function ContactPage() {
           <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6">
             <Heart className="w-8 h-8 text-white" />
           </div>
-          <h2 className="text-3xl font-serif text-white mb-4">
+          <h2 className="text-3xl font-lancelot text-white mb-4">
             Stay Connected
           </h2>
           <p className="text-white/90 mb-6">

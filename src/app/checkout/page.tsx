@@ -11,6 +11,7 @@ import { ShoppingBag, CreditCard, Truck, X } from "lucide-react";
 import { loadStripe } from "@stripe/stripe-js";
 import { Elements } from "@stripe/react-stripe-js";
 import { getCart, removeFromCart, CartItem, Cart } from "@/lib/cart";
+import OrderConfirmationModal from "@/components/order-confirmation-modal";
 
 const stripePromise = loadStripe(
   process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!
@@ -40,6 +41,7 @@ function CheckoutContent() {
   const [promoCode, setPromoCode] = useState("");
   const [discount, setDiscount] = useState(0);
   const [promoError, setPromoError] = useState("");
+  const [showConfirmationModal, setShowConfirmationModal] = useState(false);
 
   const handleRemoveFromCart = (itemId: string) => {
     removeFromCart(itemId);
@@ -88,6 +90,11 @@ function CheckoutContent() {
       return;
     }
 
+    // Show confirmation modal instead of proceeding directly to payment
+    setShowConfirmationModal(true);
+  };
+
+  const handleConfirmOrder = async () => {
     const completeOrder = {
       ...orderData,
       items: cart.items,
@@ -118,6 +125,11 @@ function CheckoutContent() {
       console.error("Error creating Stripe session:", error);
       alert("There was an error processing your payment. Please try again.");
     }
+  };
+
+  const handleEditOrder = () => {
+    setShowConfirmationModal(false);
+    // Focus could be added here if needed to scroll to top of form
   };
 
   return (
@@ -421,6 +433,20 @@ function CheckoutContent() {
           className="w-16 h-16 object-contain"
         />
       </div>
+
+      {/* Order Confirmation Modal */}
+      <OrderConfirmationModal
+        isOpen={showConfirmationModal}
+        onClose={() => setShowConfirmationModal(false)}
+        onEdit={handleEditOrder}
+        onConfirm={handleConfirmOrder}
+        orderData={orderData}
+        cartItems={cart.items}
+        subtotal={cart.total}
+        discount={discount}
+        total={cart.total - discount}
+        promoCode={promoCode}
+      />
     </div>
   );
 }

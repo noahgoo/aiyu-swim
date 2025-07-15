@@ -9,8 +9,8 @@ export default function AboutPage() {
       {/* Hero Section */}
       <section className="py-24" style={{ backgroundColor: "#CA2128" }}>
         <div className="max-w-6xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl md:text-6xl font-[Georgia,serif] text-white mb-8 leading-tight">
-            Timless. Thoughtful. Made to last.
+          <h1 className="text-4xl md:text-6xl font-lancelot text-white mb-8 leading-tight">
+            Timeless. Thoughtful. Made to last.
           </h1>
           <p className="text-xl text-white/90 leading-relaxed max-w-3xl mx-auto font-avenir">
             We&apos;re here to help every woman feel beautiful and confident
@@ -26,7 +26,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
               <h2
-                className="text-3xl md:text-4xl font-avenir mb-6"
+                className="text-3xl md:text-4xl font-lancelot mb-6"
                 style={{ color: "#CA2128" }}
               >
                 Our Story
@@ -73,7 +73,7 @@ export default function AboutPage() {
       <section className="py-24 bg-red-50">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-[Georgia,serif] text-red-600 mb-6">
+            <h2 className="text-3xl md:text-4xl font-lancelot text-red-600 mb-6">
               What We Stand For
             </h2>
           </div>
@@ -129,7 +129,7 @@ export default function AboutPage() {
       {/* CTA Section */}
       <section className="py-24" style={{ backgroundColor: "#CA2128" }}>
         <div className="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
-          <h2 className="text-4xl md:text-5xl font-[Georgia,serif] text-white mb-8">
+          <h2 className="text-4xl md:text-5xl font-lancelot text-white mb-8">
             Experience the difference.
           </h2>
           <Link href="/product">

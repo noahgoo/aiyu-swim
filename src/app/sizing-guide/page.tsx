@@ -22,7 +22,7 @@ export default function SizingGuidePage() {
         {/* Title */}
         <div className="text-center mb-12">
           <h1
-            className="text-4xl md:text-5xl font-[Georgia,serif] mb-6"
+            className="text-4xl md:text-5xl font-lancelot mb-6"
             style={{ color: "#CA2128" }}
           >
             Size Guide
@@ -164,47 +164,54 @@ export default function SizingGuidePage() {
         </div>
 
         {/* Care Instructions */}
-        <div
-          className="rounded-lg p-6 text-white"
-          style={{ backgroundColor: "#CA2128" }}
-        >
-          <h2 className="text-2xl font-medium mb-4">Care Instructions</h2>
-          <p className="text-white/90 mb-6">
-            To keep your Aiyu swimsuit looking its best for seasons to come, we
-            recommend the following care:
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <h3 className="font-medium mb-1">Rinse after each wear</h3>
-              <p className="text-white/90 mb-16">
-                Gently rinse with cold water after swimming to remove salt,
-                chlorine, and sunscreen.
-              </p>
-              <h3 className="font-medium mb-1">Hand wash only</h3>
-              <p className="text-white/90">
-                Wash with mild soap in cold water. Avoid bleach, harsh
-                detergents, or fabric softeners.
-              </p>
-            </div>
-            <div>
-              <h3 className="font-medium mb-1">Lay flat to dry</h3>
-              <p className="text-white/90 mb-4">
-                Do not wring out your swimsuit. Instead, gently press out excess
-                water and lay flat in the shade to dry. Avoid direct sunlight or
-                tumble drying, which can damage the fabric over time.
-              </p>
+        <div className="mb-12">
+          <h2 className="text-2xl font-medium text-red-600 mb-6">
+            Care Instructions
+          </h2>
+          <div className="bg-red-50 rounded-lg p-6">
+            <p className="text-gray-700 mb-6">
+              To keep your Aiyu swimsuit looking its best for seasons to come, we
+              recommend the following care:
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+              <div>
+                <h3 className="font-medium text-gray-900 mb-3">Rinse after each wear</h3>
+                <p className="text-gray-700">
+                  Gently rinse with cold water after swimming to remove salt,
+                  chlorine, and sunscreen.
+                </p>
+              </div>
 
-              <h3 className="font-medium mb-1">Avoid rough surfaces</h3>
-              <p className="text-white/90">
-                Sitting on rough pool edges or decks can cause snagging—always
-                use a towel to protect your suit.
-              </p>
+              <div>
+                <h3 className="font-medium text-gray-900 mb-3">Lay flat to dry</h3>
+                <p className="text-gray-700">
+                  Do not wring out your swimsuit. Instead, gently press out excess
+                  water and lay flat in the shade to dry. Avoid direct sunlight or
+                  tumble drying, which can damage the fabric over time.
+                </p>
+              </div>
+
+              <div>
+                <h3 className="font-medium text-gray-900 mb-3">Hand wash only</h3>
+                <p className="text-gray-700">
+                  Wash with mild soap in cold water. Avoid bleach, harsh
+                  detergents, or fabric softeners.
+                </p>
+              </div>
+
+              <div>
+                <h3 className="font-medium text-gray-900 mb-3">Avoid rough surfaces</h3>
+                <p className="text-gray-700">
+                  Sitting on rough pool edges or decks can cause snagging—always
+                  use a towel to protect your suit.
+                </p>
+              </div>
             </div>
+            <p className="text-gray-700 mt-6 text-center font-medium">
+              Aiyu suits are made with high-quality, long-lasting materials. With
+              care, they're ensured to stay beautiful season after season.
+            </p>
           </div>
-          <p className="text-white/90 mt-6 text-center font-medium">
-            Aiyu suits are made with high-quality, long-lasting materials. With
-            care, they're ensured to stay beautiful season after season.
-          </p>
         </div>
 
         {/* Contact */}

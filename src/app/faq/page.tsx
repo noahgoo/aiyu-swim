@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 import { ChevronDown, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
@@ -136,12 +137,34 @@ const faqData: FAQSection[] = [
 ];
 
 export default function FAQPage() {
+  const searchParams = useSearchParams();
   const [openSections, setOpenSections] = useState<{ [key: string]: boolean }>(
     {}
   );
   const [openQuestions, setOpenQuestions] = useState<{
     [key: string]: boolean;
   }>({});
+
+  useEffect(() => {
+    const section = searchParams.get('section');
+    if (section === 'returns') {
+      setOpenSections(prev => ({
+        ...prev,
+        'Returns & Exchanges': true
+      }));
+      
+      // Scroll to the Returns & Exchanges section after it opens
+      setTimeout(() => {
+        const element = document.getElementById('returns-exchanges');
+        if (element) {
+          element.scrollIntoView({ 
+            behavior: 'smooth', 
+            block: 'start' 
+          });
+        }
+      }, 100); // Small delay to ensure section has opened
+    }
+  }, [searchParams]);
 
   const toggleSection = (sectionTitle: string) => {
     setOpenSections((prev) => ({
@@ -176,14 +199,11 @@ export default function FAQPage() {
         {/* Title */}
         <div className="text-center mb-12">
           <h1
-            className="text-4xl md:text-5xl font-serif mb-6"
+            className="text-4xl md:text-5xl font-lancelot mb-6"
             style={{ color: "#CA2128" }}
           >
             Frequently Asked Questions
           </h1>
-          <p className="text-xl text-gray-700">
-            Find answers to common questions about Aiyu swimwear.
-          </p>
         </div>
 
         {/* FAQ Sections */}
@@ -191,7 +211,9 @@ export default function FAQPage() {
           {faqData.map((section, sectionIndex) => (
             <div
               key={section.title}
+              id={section.title === "Returns & Exchanges" ? "returns-exchanges" : undefined}
               className="border border-red-200 rounded-lg overflow-hidden"
+              style={section.title === "Returns & Exchanges" ? { scrollMarginTop: '120px' } : undefined}
             >
               {/* Section Header */}
               <button

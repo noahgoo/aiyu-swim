@@ -37,7 +37,7 @@ const faqData: FAQSection[] = [
       {
         question: "What if my package is lost or damaged?",
         answer:
-          "If you received an item that is defective or not what you ordered, please reach out to our email aiyuswim@gmail.com within 5 days of receiving your order, and we’ll make it right.",
+          "If you received an item that is defective or not what you ordered, please reach out to our email hello@aiyuswim.com within 5 days of receiving your order, and we’ll make it right.",
       },
     ],
   },
@@ -52,7 +52,7 @@ const faqData: FAQSection[] = [
       {
         question: "What if I order the wrong size?",
         answer:
-          "No worries! If you ordered the wrong size, we offer free exchanges within 14 days of receiving your order, as long as the swimsuit is unworn, unwashed, and in its original condition with tags and hygiene liner intact.\n\n Just reach out to us at aiyuswim@gmail.com with your order number, and we’ll help you get the right fit. Check our Return & Exchanges FAQ below for more information.",
+          "No worries! If you ordered the wrong size, we offer free exchanges within 14 days of receiving your order, as long as the swimsuit is unworn, unwashed, and in its original condition with tags and hygiene liner intact.\n\n Just reach out to us at hello@aiyuswim.com with your order number, and we’ll help you get the right fit. Check our Return & Exchanges FAQ below for more information.",
       },
       {
         question: "Do your swimsuits run small or large?",
@@ -72,7 +72,7 @@ const faqData: FAQSection[] = [
       {
         question: "How do I start a return or exchange?",
         answer:
-          "To start a return or exchange, please email us at aiyuswim@gmail.com with your order number and reason for return. We do not accept returns that show signs of wear, deodorant marks, stains, or damage.",
+          "To start a return or exchange, please email us at hello@aiyuswim.com with your order number and reason for return. We do not accept returns that show signs of wear, deodorant marks, stains, or damage.",
       },
       {
         question: "How long will it take to get my refund?",
@@ -87,7 +87,7 @@ const faqData: FAQSection[] = [
       {
         question: "Can I return items I bought on sale?",
         answer:
-          "Sale items are eligible for size exchange or store credit as long as they meet our return policy requirements:\n •	Unworn and unwashed\n •	Tags and hygiene liner still attached\n •	Returned within 14 days of delivery \n\nFinal sale items (if marked as such) are not eligible for return or exchange.\n We’re a small brand doing our best to reduce waste and overproduction—thank you for your support and understanding!\n\n If you have any questions, don’t hesitate to reach out at aiyuswim@gmail.com",
+          "Sale items are eligible for size exchange or store credit as long as they meet our return policy requirements:\n •	Unworn and unwashed\n •	Tags and hygiene liner still attached\n •	Returned within 14 days of delivery \n\nFinal sale items (if marked as such) are not eligible for return or exchange.\n We’re a small brand doing our best to reduce waste and overproduction—thank you for your support and understanding!\n\n If you have any questions, don’t hesitate to reach out at hello@aiyuswim.com",
       },
     ],
   },
@@ -107,7 +107,7 @@ const faqData: FAQSection[] = [
       {
         question: "Can I modify or cancel my order?",
         answer:
-          "Orders can be modified or cancelled within 2 hours of placement. Contact us immediately at aiyuswim@gmail.com if you need changes.",
+          "Orders can be modified or cancelled within 2 hours of placement. Contact us immediately at hello@aiyuswim.com if you need changes.",
       },
       {
         question: "Do you offer discounts or promotions?",
@@ -127,7 +127,7 @@ const faqData: FAQSection[] = [
       {
         question: "Can I become an Aiyu ambassador?",
         answer:
-          "We’re always looking to partner with people who align with our mission—celebrating self-love, sustainability, and timeless style.\n\nIf you’re passionate about what Aiyu stands for and want to help us spread the word, we’d love to hear from you.\n\nReach out to us at aiyuswim@gmail.com with a bit about yourself and why you’d be a great fit.\n\nLet’s create something beautiful together!",
+          "We’re always looking to partner with people who align with our mission—celebrating self-love, sustainability, and timeless style.\n\nIf you’re passionate about what Aiyu stands for and want to help us spread the word, we’d love to hear from you.\n\nReach out to us at hello@aiyuswim.com with a bit about yourself and why you’d be a great fit.\n\nLet’s create something beautiful together!",
       },
       {
         question: "How can I stay updated on new releases?",

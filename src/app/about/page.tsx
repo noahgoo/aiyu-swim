@@ -56,14 +56,15 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div
-              className="aspect-square rounded-2xl flex items-center justify-center"
-              style={{ backgroundColor: "#FACCCF" }}
-            >
-              <div className="text-center" style={{ color: "#CA2128" }}>
-                <Heart className="w-24 h-24 mx-auto mb-4" />
-                <p className="text-xl font-medium">Founder Photo</p>
-              </div>
+            <div className="aspect-square rounded-2xl overflow-hidden">
+              <Image
+                src="/founder_photo.png"
+                alt="Mylee and Miya - Aiyu Founders"
+                width={600}
+                height={600}
+                className="w-full h-full object-cover"
+                priority
+              />
             </div>
           </div>
         </div>

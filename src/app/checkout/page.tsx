@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, Suspense } from "react";
-import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -10,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { ShoppingBag, CreditCard, Truck, X } from "lucide-react";
 import { loadStripe } from "@stripe/stripe-js";
 import { Elements } from "@stripe/react-stripe-js";
-import { getCart, removeFromCart, CartItem, Cart } from "@/lib/cart";
+import { getCart, removeFromCart, Cart } from "@/lib/cart";
 import OrderConfirmationModal from "@/components/order-confirmation-modal";
 
 const stripePromise = loadStripe(
@@ -18,12 +17,9 @@ const stripePromise = loadStripe(
 );
 
 function CheckoutContent() {
-  const router = useRouter();
   const [cart, setCart] = useState<Cart>({ items: [], total: 0 }); // Initialize with empty cart
-  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
-    setIsClient(true);
     setCart(getCart()); // Load cart from localStorage after hydration
   }, []);
 

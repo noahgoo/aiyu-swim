@@ -4,9 +4,8 @@ import { useEffect, useState, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CheckCircle, Heart, Package, Mail } from "lucide-react";
-import AiyuLogo from "@/components/aiyu-logo";
+import { Card, CardContent } from "@/components/ui/card";
+import { CheckCircle, Heart, Mail } from "lucide-react";
 import { clearCart } from "@/lib/cart";
 
 interface OrderData {
@@ -54,7 +53,10 @@ function SuccessContent() {
           clearCart(); // Clear the cart after successful order
           window.dispatchEvent(new CustomEvent("cartUpdated")); // Update cart UI
         } catch (error) {
-          console.error("Failed to send confirmation email or clear cart:", error);
+          console.error(
+            "Failed to send confirmation email or clear cart:",
+            error
+          );
         }
       };
       sendEmailAndClearCart();
@@ -101,8 +103,6 @@ function SuccessContent() {
           </div>
         </div>
 
-
-
         {/* What's Next Section */}
         <Card
           className="text-white mb-12"
@@ -115,12 +115,12 @@ function SuccessContent() {
             </h2>
             <div className="max-w-2xl mx-auto space-y-4 text-lg font-avenir">
               <p>
-                You'll receive a confirmation email shortly with your order
+                You&apos;ll receive a confirmation email shortly with your order
                 details
               </p>
               <p>
-                Your swimwear will be carefully packaged and shipped within
-                3-10 business days
+                Your swimwear will be carefully packaged and shipped within 3-10
+                business days
               </p>
               <p>Track your order using the order number above</p>
               <p className="text-xl font-medium mt-6">
@@ -133,14 +133,20 @@ function SuccessContent() {
         {/* Welcome Section */}
         <Card className="bg-gradient-to-br from-pink-100 to-pink-200 border-pink-200 text-center">
           <CardContent className="py-12">
-            <h2 className="text-3xl md:text-4xl font-avenir mb-6" style={{ color: "#CA2128" }}>
+            <h2
+              className="text-3xl md:text-4xl font-avenir mb-6"
+              style={{ color: "#CA2128" }}
+            >
               Welcome to the Aiyu family!
             </h2>
             <p className="text-lg text-red-700/80 mb-8 max-w-2xl mx-auto font-avenir">
-              Thanks for joining us on this journey! We're excited to grow a community where self-love meets timeless swimwear.
+              Thanks for joining us on this journey! We&apos;re excited to grow
+              a community where self-love meets timeless swimwear.
             </p>
             <p className="text-lg text-red-700/80 mb-8 max-w-2xl mx-auto font-avenir">
-              We'd love to hear your thoughts! Leave us a review or message us on instagram @aiyuswim where we also share styling tips, bts, and exclusive offers!
+              We&apos;d love to hear your thoughts! Leave us a review or message
+              us on instagram @aiyuswim where we also share styling tips, bts,
+              and exclusive offers!
             </p>
             <div className="space-y-4 sm:space-y-0 sm:space-x-4 sm:flex sm:justify-center">
               <Link href="/about">
@@ -164,13 +170,16 @@ function SuccessContent() {
         <div className="text-center mt-12 pt-8 border-t border-red-100">
           <div className="flex items-center justify-center mb-4">
             <Mail className="w-5 h-5 text-red-600 mr-2" />
-            <h3 className="text-lg font-medium text-red-600 font-avenir">Need Help?</h3>
+            <h3 className="text-lg font-medium text-red-600 font-avenir">
+              Need Help?
+            </h3>
           </div>
           <p className="text-gray-600 mb-4 font-avenir">
-            We're here to answer any questions about your order.
+            We&apos;re here to answer any questions about your order.
           </p>
           <p className="text-sm text-gray-500 font-avenir">
-            Email us at aiyuswim@gmail.com • We typically respond within 24 hours
+            Email us at aiyuswim@gmail.com • We typically respond within 24
+            hours
           </p>
         </div>
       </div>

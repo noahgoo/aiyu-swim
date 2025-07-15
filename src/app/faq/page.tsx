@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { ChevronDown, ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
+import { Suspense } from "react";
 
 interface FAQSection {
   title: string;
@@ -136,7 +138,7 @@ const faqData: FAQSection[] = [
   },
 ];
 
-export default function FAQPage() {
+function FAQPageContent() {
   const searchParams = useSearchParams();
   const [openSections, setOpenSections] = useState<{ [key: string]: boolean }>(
     {}
@@ -146,20 +148,20 @@ export default function FAQPage() {
   }>({});
 
   useEffect(() => {
-    const section = searchParams.get('section');
-    if (section === 'returns') {
-      setOpenSections(prev => ({
+    const section = searchParams.get("section");
+    if (section === "returns") {
+      setOpenSections((prev) => ({
         ...prev,
-        'Returns & Exchanges': true
+        "Returns & Exchanges": true,
       }));
-      
+
       // Scroll to the Returns & Exchanges section after it opens
       setTimeout(() => {
-        const element = document.getElementById('returns-exchanges');
+        const element = document.getElementById("returns-exchanges");
         if (element) {
-          element.scrollIntoView({ 
-            behavior: 'smooth', 
-            block: 'start' 
+          element.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
           });
         }
       }, 100); // Small delay to ensure section has opened
@@ -211,9 +213,17 @@ export default function FAQPage() {
           {faqData.map((section, sectionIndex) => (
             <div
               key={section.title}
-              id={section.title === "Returns & Exchanges" ? "returns-exchanges" : undefined}
+              id={
+                section.title === "Returns & Exchanges"
+                  ? "returns-exchanges"
+                  : undefined
+              }
               className="border border-red-200 rounded-lg overflow-hidden"
-              style={section.title === "Returns & Exchanges" ? { scrollMarginTop: '120px' } : undefined}
+              style={
+                section.title === "Returns & Exchanges"
+                  ? { scrollMarginTop: "120px" }
+                  : undefined
+              }
             >
               {/* Section Header */}
               <button
@@ -281,7 +291,8 @@ export default function FAQPage() {
             Still have questions?
           </h3>
           <p className="text-gray-700 mb-6">
-            Can't find what you're looking for? We're here to help!
+            Can&apos;t find what you&apos;re looking for? We&apos;re here to
+            help!
           </p>
           <Link
             href="/contact"
@@ -294,12 +305,22 @@ export default function FAQPage() {
 
       {/* Fixed Logo Icon - Bottom Right */}
       <div className="fixed bottom-6 right-6 z-50">
-        <img
+        <Image
           src="/aiyulogo-13.png"
           alt="Aiyu Logo"
+          width={64}
+          height={64}
           className="w-16 h-16 object-contain"
         />
       </div>
     </div>
+  );
+}
+
+export default function FAQPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <FAQPageContent />
+    </Suspense>
   );
 }

@@ -16,7 +16,6 @@ import {
   ChevronDown,
   ExternalLink,
   Check,
-  Star,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
@@ -147,18 +146,24 @@ export default function ProductPage() {
       const data = await response.json();
 
       if (response.ok) {
-        setSubscribeMessage("You're subscribed! Check your email for your code! 💕");
+        setSubscribeMessage(
+          "You're subscribed! Check your email for your code! 💕"
+        );
         setIsSubscribeError(false);
         setEmail("");
       } else if (response.status === 409) {
-        setSubscribeMessage("You're already subscribed! Check your email for your code! 💕");
+        setSubscribeMessage(
+          "You're already subscribed! Check your email for your code! 💕"
+        );
         setIsSubscribeError(false);
         setEmail("");
       } else {
-        setSubscribeMessage(data.error || "Something went wrong. Please try again.");
+        setSubscribeMessage(
+          data.error || "Something went wrong. Please try again."
+        );
         setIsSubscribeError(true);
       }
-    } catch (error) {
+    } catch {
       setSubscribeMessage("Something went wrong. Please try again.");
       setIsSubscribeError(true);
     } finally {
@@ -394,17 +399,18 @@ export default function ProductPage() {
                     ×
                   </button>
                 </div>
-                
+
                 <div className="border-t border-green-200 pt-4">
                   <div className="text-center mb-3">
                     <p className="text-sm text-gray-700 font-medium mb-1">
                       Get 10% Off Your First Order!
                     </p>
                     <p className="text-xs text-gray-600">
-                      Join our email list and get 10% off your first order as a thank-you! Enter code at checkout.
+                      Join our email list and get 10% off your first order as a
+                      thank-you! Enter code at checkout.
                     </p>
                   </div>
-                  
+
                   <form onSubmit={handleSubscribe} className="space-y-3">
                     <Input
                       type="email"
@@ -421,11 +427,13 @@ export default function ProductPage() {
                       {isSubmitting ? "Subscribing..." : "Get My 10% Off"}
                     </Button>
                   </form>
-                  
+
                   {subscribeMessage && (
-                    <div className={`mt-2 text-xs text-center ${
-                      isSubscribeError ? "text-red-600" : "text-green-600"
-                    }`}>
+                    <div
+                      className={`mt-2 text-xs text-center ${
+                        isSubscribeError ? "text-red-600" : "text-green-600"
+                      }`}
+                    >
                       {subscribeMessage}
                     </div>
                   )}
@@ -452,7 +460,14 @@ export default function ProductPage() {
                 {showProductInfo && (
                   <div className="pb-4 text-sm text-gray-600 leading-relaxed">
                     <p className="mb-4">
-                      Classic, effortless, essential. Our Little Black Tankini is made from luxuriously soft Italian fabric that hugs just right, and holds up wear after wear. With fast-drying technology, this tankini top features a flattering square neckline, built-in underwire for support, and a no-dig, seamless fit that smooths and stays put. Minimal, timeless, and made to last — it's the black swimsuit you'll reach for again and again.
+                      Classic, effortless, essential. Our Little Black Tankini
+                      is made from luxuriously soft Italian fabric that hugs
+                      just right, and holds up wear after wear. With fast-drying
+                      technology, this tankini top features a flattering square
+                      neckline, built-in underwire for support, and a no-dig,
+                      seamless fit that smooths and stays put. Minimal,
+                      timeless, and made to last &mdash; it&apos;s the black
+                      swimsuit you&apos;ll reach for again and again.
                     </p>
 
                     {/* Features Table */}
@@ -520,7 +535,9 @@ export default function ProductPage() {
                 {showReturnPolicy && (
                   <div className="pb-4 text-sm text-gray-600 leading-relaxed">
                     We want you to love your Aiyu suit and feel confident and
-                    comfortable in it! If something&apos;s not quite right, we offer a 14-day refund policy. Visit our FAQ page for full details on{" "}
+                    comfortable in it! If something&apos;s not quite right, we
+                    offer a 14-day refund policy. Visit our FAQ page for full
+                    details on{" "}
                     <Link
                       href="/faq?section=returns#returns-exchanges"
                       className="text-[#CA2128] hover:text-red-700 underline font-medium"

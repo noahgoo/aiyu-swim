@@ -51,7 +51,7 @@ export default function ContactPage() {
       } else {
         setSubmissionStatus("error");
       }
-    } catch (error) {
+    } catch {
       setSubmissionStatus("error");
     } finally {
       setIsSending(false);

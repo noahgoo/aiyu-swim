@@ -1,6 +1,5 @@
-
-import { NextResponse } from 'next/server';
-import { Resend } from 'resend';
+import { NextResponse } from "next/server";
+import { Resend } from "resend";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -11,16 +10,26 @@ export async function POST(request: Request) {
     const companyNotificationEmail = "kimballberrett@gmail.com";
     const fromAddress = "onboarding@resend.dev"; // Use a known working address
 
-    const itemsHtml = orderData.items.map((item: any) => `
+    const itemsHtml = orderData.items
+      .map(
+        (item: {
+          name: string;
+          topSize: string;
+          bottomSize: string;
+          quantity: number;
+          price: number;
+        }) => `
       <p>
         <strong>${item.name}</strong><br>
         Top: ${item.topSize.toUpperCase()}, Bottom: ${item.bottomSize.toUpperCase()}<br>
         Quantity: ${item.quantity}<br>
         Price: ${(item.price * item.quantity).toFixed(2)}
       </p>
-    `).join('');
+    `
+      )
+      .join("");
 
-    console.log('Attempting to send customer email to:', orderData.email);
+    console.log("Attempting to send customer email to:", orderData.email);
     // Email to the customer
     const customerEmailPromise = resend.emails.send({
       from: fromAddress,
@@ -42,10 +51,10 @@ export async function POST(request: Request) {
 
     // Email to the company
     const companyEmailPromise = resend.emails.send({
-        from: fromAddress,
-        to: companyNotificationEmail,
-        subject: `New Order Received: #${orderData.orderNumber}`,
-        html: `
+      from: fromAddress,
+      to: companyNotificationEmail,
+      subject: `New Order Received: #${orderData.orderNumber}`,
+      html: `
           <h1>New Order Received</h1>
           <h2>Order Details</h2>
           <p><strong>Order Number:</strong> ${orderData.orderNumber}</p>
@@ -68,7 +77,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error('Error sending email:', error);
-    return NextResponse.json({ error: 'Error sending email' }, { status: 500 });
+    console.error("Error sending email:", error);
+    return NextResponse.json({ error: "Error sending email" }, { status: 500 });
   }
 }

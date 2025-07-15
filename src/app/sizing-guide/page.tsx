@@ -60,13 +60,13 @@ export default function SizingGuidePage() {
                   XS
                 </td>
                 <td className="border border-red-200 px-4 py-3 text-center">
-                  30-32"
+                  30-32&quot;
                 </td>
                 <td className="border border-red-200 px-4 py-3 text-center">
-                  23.5-25.5"
+                  23.5-25.5&quot;
                 </td>
                 <td className="border border-red-200 px-4 py-3 text-center">
-                  33-35"
+                  33-35&quot;
                 </td>
               </tr>
               <tr className="bg-red-25">
@@ -74,13 +74,13 @@ export default function SizingGuidePage() {
                   S
                 </td>
                 <td className="border border-red-200 px-4 py-3 text-center">
-                  32.5-34.5"
+                  32.5-34.5&quot;
                 </td>
                 <td className="border border-red-200 px-4 py-3 text-center">
-                  26-27.5"
+                  26-27.5&quot;
                 </td>
                 <td className="border border-red-200 px-4 py-3 text-center">
-                  35-36.5"
+                  35-36.5&quot;
                 </td>
               </tr>
               <tr>
@@ -88,13 +88,13 @@ export default function SizingGuidePage() {
                   M
                 </td>
                 <td className="border border-red-200 px-4 py-3 text-center">
-                  34.5-36"
+                  34.5-36&quot;
                 </td>
                 <td className="border border-red-200 px-4 py-3 text-center">
-                  28-29.5"
+                  28-29.5&quot;
                 </td>
                 <td className="border border-red-200 px-4 py-3 text-center">
-                  37-38.5"
+                  37-38.5&quot;
                 </td>
               </tr>
               <tr className="bg-red-25">
@@ -102,13 +102,13 @@ export default function SizingGuidePage() {
                   L
                 </td>
                 <td className="border border-red-200 px-4 py-3 text-center">
-                  36.5-38"
+                  36.5-38&quot;
                 </td>
                 <td className="border border-red-200 px-4 py-3 text-center">
-                  30-31.5"
+                  30-31.5&quot;
                 </td>
                 <td className="border border-red-200 px-4 py-3 text-center">
-                  39-40.5"
+                  39-40.5&quot;
                 </td>
               </tr>
               <tr>
@@ -116,13 +116,13 @@ export default function SizingGuidePage() {
                   XL
                 </td>
                 <td className="border border-red-200 px-4 py-3 text-center">
-                  38.5-41"
+                  38.5-41&quot;
                 </td>
                 <td className="border border-red-200 px-4 py-3 text-center">
-                  32-34"
+                  32-34&quot;
                 </td>
                 <td className="border border-red-200 px-4 py-3 text-center">
-                  41-42.5"
+                  41-42.5&quot;
                 </td>
               </tr>
             </tbody>
@@ -155,8 +155,8 @@ export default function SizingGuidePage() {
               <div>
                 <h3 className="font-medium text-gray-900 mb-3">Hip</h3>
                 <p className="text-gray-700">
-                  Stand with heels together & measure around the fullest part of
-                  the hips.
+                  Stand with heels together &amp; measure around the fullest
+                  part of the hips.
                 </p>
               </div>
             </div>
@@ -170,12 +170,14 @@ export default function SizingGuidePage() {
           </h2>
           <div className="bg-red-50 rounded-lg p-6">
             <p className="text-gray-700 mb-6">
-              To keep your Aiyu swimsuit looking its best for seasons to come, we
-              recommend the following care:
+              To keep your Aiyu swimsuit looking its best for seasons to come,
+              we recommend the following care:
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
               <div>
-                <h3 className="font-medium text-gray-900 mb-3">Rinse after each wear</h3>
+                <h3 className="font-medium text-gray-900 mb-3">
+                  Rinse after each wear
+                </h3>
                 <p className="text-gray-700">
                   Gently rinse with cold water after swimming to remove salt,
                   chlorine, and sunscreen.
@@ -183,16 +185,21 @@ export default function SizingGuidePage() {
               </div>
 
               <div>
-                <h3 className="font-medium text-gray-900 mb-3">Lay flat to dry</h3>
+                <h3 className="font-medium text-gray-900 mb-3">
+                  Lay flat to dry
+                </h3>
                 <p className="text-gray-700">
-                  Do not wring out your swimsuit. Instead, gently press out excess
-                  water and lay flat in the shade to dry. Avoid direct sunlight or
-                  tumble drying, which can damage the fabric over time.
+                  Do not wring out your swimsuit. Instead, gently press out
+                  excess water and lay flat in the shade to dry. Avoid direct
+                  sunlight or tumble drying, which can damage the fabric over
+                  time.
                 </p>
               </div>
 
               <div>
-                <h3 className="font-medium text-gray-900 mb-3">Hand wash only</h3>
+                <h3 className="font-medium text-gray-900 mb-3">
+                  Hand wash only
+                </h3>
                 <p className="text-gray-700">
                   Wash with mild soap in cold water. Avoid bleach, harsh
                   detergents, or fabric softeners.
@@ -200,16 +207,19 @@ export default function SizingGuidePage() {
               </div>
 
               <div>
-                <h3 className="font-medium text-gray-900 mb-3">Avoid rough surfaces</h3>
+                <h3 className="font-medium text-gray-900 mb-3">
+                  Avoid rough surfaces
+                </h3>
                 <p className="text-gray-700">
-                  Sitting on rough pool edges or decks can cause snagging—always
-                  use a towel to protect your suit.
+                  Sitting on rough pool edges or decks can cause
+                  snagging&mdash;always use a towel to protect your suit.
                 </p>
               </div>
             </div>
             <p className="text-gray-700 mt-6 text-center font-medium">
-              Aiyu suits are made with high-quality, long-lasting materials. With
-              care, they're ensured to stay beautiful season after season.
+              Aiyu suits are made with high-quality, long-lasting materials.
+              With care, they&apos;re ensured to stay beautiful season after
+              season.
             </p>
           </div>
         </div>

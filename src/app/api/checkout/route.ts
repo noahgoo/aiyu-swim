@@ -11,19 +11,39 @@ export async function POST(request: Request) {
     console.log("Received orderData:", JSON.stringify(orderData, null, 2));
     const origin = request.headers.get("origin") || "";
 
-    const lineItems = orderData.items.map(
-      (item: { name: string; price: number; quantity: number }) => ({
-        price_data: {
-          currency: "usd",
-          product_data: {
-            name: item.name,
-            images: ["https://via.placeholder.com/150"],
-          },
-          unit_amount: item.price * 100,
-        },
-        quantity: item.quantity,
-      })
+    // Calculate the original total from items
+    const originalTotal = orderData.items.reduce(
+      (sum: number, item: { price: number; quantity: number }) => 
+        sum + (item.price * item.quantity), 
+      0
     );
+
+    // Use the discounted total from orderData
+    const finalTotal = orderData.total;
+    
+    // Calculate discount ratio to apply proportionally to each item
+    const discountRatio = finalTotal / originalTotal;
+    
+    console.log(`Original total: $${originalTotal}, Final total: $${finalTotal}, Discount ratio: ${discountRatio}`);
+
+    const lineItems = orderData.items.map(
+      (item: { name: string; price: number; quantity: number; image: string }) => {
+        // Apply the discount ratio to each item's price
+        const discountedPrice = Math.round(item.price * discountRatio * 100);
+        
+        return {
+          price_data: {
+            currency: "usd",
+            product_data: {
+              name: item.name,
+            },
+            unit_amount: discountedPrice,
+          },
+          quantity: item.quantity,
+        };
+      }
+    );
+    
     console.log("Generated lineItems:", JSON.stringify(lineItems, null, 2));
 
     const session = await stripe.checkout.sessions.create({

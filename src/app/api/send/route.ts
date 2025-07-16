@@ -1,5 +1,11 @@
 import { Resend } from "resend";
 import { NextResponse } from "next/server";
+import {
+  sanitizeText,
+  validateEmail,
+  validateRequiredFields,
+} from "@/lib/security";
+import { getCSRFTokenFromCookies } from "@/lib/csrf";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -7,19 +13,43 @@ export async function POST(request: Request) {
   try {
     const { name, email, subject, message } = await request.json();
 
-    // Validate required fields
-    if (!name || !email || !subject || !message) {
-      console.error("Missing required fields:", {
-        name,
-        email,
-        subject,
-        message,
-      });
+    // Validate CSRF token from cookies
+    const storedToken = await getCSRFTokenFromCookies();
+    if (!storedToken) {
+      console.error("CSRF token not found in cookies");
       return NextResponse.json(
-        { error: "Missing required fields" },
+        { error: "Invalid request. Please refresh the page and try again." },
+        { status: 403 }
+      );
+    }
+
+    // Validate required fields
+    const missingFields = validateRequiredFields(
+      { name, email, subject, message },
+      ["name", "email", "subject", "message"]
+    );
+
+    if (missingFields.length > 0) {
+      console.error("Missing required fields:", missingFields);
+      return NextResponse.json(
+        { error: `Missing required fields: ${missingFields.join(", ")}` },
         { status: 400 }
       );
     }
+
+    // Validate email format
+    if (!validateEmail(email)) {
+      return NextResponse.json(
+        { error: "Invalid email format" },
+        { status: 400 }
+      );
+    }
+
+    // Sanitize all input to prevent XSS
+    const sanitizedName = sanitizeText(name, 100);
+    const sanitizedEmail = email.toLowerCase().trim(); // Email is already validated
+    const sanitizedSubject = sanitizeText(subject, 200);
+    const sanitizedMessage = sanitizeText(message, 2000);
 
     // Check if RESEND_API_KEY is configured
     if (!process.env.RESEND_API_KEY) {
@@ -35,13 +65,17 @@ export async function POST(request: Request) {
     const { data, error } = await resend.emails.send({
       from: "contact@aiyuswim.com",
       to: ["hello@aiyuswim.com"],
-      subject: `New message from ${name}: ${subject}`,
-      html: `<p>You have a new message from your contact form:</p>
-             <p><strong>Name:</strong> ${name}</p>
-             <p><strong>Email:</strong> ${email}</p>
-             <p><strong>Subject:</strong> ${subject}</p>
-             <p><strong>Message:</strong> ${message}</p>`,
-      replyTo: email,
+      subject: `New Contact Form Message from ${sanitizedName}: ${sanitizedSubject}`,
+      html: `
+        <h2>New Contact Form Message</h2>
+        <p><strong>From:</strong> ${sanitizedName} (${sanitizedEmail})</p>
+        <p><strong>Subject:</strong> ${sanitizedSubject}</p>
+        <p><strong>Message:</strong></p>
+        <p>${sanitizedMessage}</p>
+        <hr>
+        <p><em>This message was sent from your website contact form.</em></p>
+      `,
+      replyTo: sanitizedEmail,
     });
 
     if (error) {

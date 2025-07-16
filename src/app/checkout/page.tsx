@@ -95,6 +95,7 @@ function CheckoutContent() {
       ...orderData,
       items: cart.items,
       total: cart.total - discount,
+      promoCode: promoCode, // Include promo code for server validation
       orderNumber: `AIYU-${Date.now().toString().slice(-6)}`,
       orderDate: new Date().toLocaleDateString(),
     };
@@ -110,12 +111,31 @@ function CheckoutContent() {
         body: JSON.stringify({ orderData: completeOrder }),
       });
 
-      const { sessionId } = await response.json();
+      const data = await response.json();
+
+      if (!response.ok) {
+        console.error("Checkout error:", data.error);
+        alert(
+          data.error ||
+            "There was an error processing your payment. Please try again."
+        );
+        return;
+      }
+
+      const { sessionId } = data;
       console.log("Received sessionId:", sessionId);
+
+      if (!sessionId) {
+        alert("No session ID received. Please try again.");
+        return;
+      }
+
       const stripe = await stripePromise;
       console.log("Stripe object after loading:", stripe);
       if (stripe) {
         await stripe.redirectToCheckout({ sessionId });
+      } else {
+        alert("Stripe failed to load. Please refresh the page and try again.");
       }
     } catch (error) {
       console.error("Error creating Stripe session:", error);

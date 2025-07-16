@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,6 +18,23 @@ export default function ContactPage() {
   const [submissionStatus, setSubmissionStatus] = useState<
     "success" | "error" | null
   >(null);
+
+  // Fetch CSRF token from server on component mount
+  useEffect(() => {
+    const fetchCSRFToken = async () => {
+      try {
+        await fetch("/api/csrf", {
+          method: "GET",
+          credentials: "include", // Include cookies
+        });
+        // The token is now set in cookies by the server
+      } catch (error) {
+        console.error("Failed to fetch CSRF token:", error);
+      }
+    };
+
+    fetchCSRFToken();
+  }, []);
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -41,6 +58,7 @@ export default function ContactPage() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify(formData),
+        credentials: "include", // Include cookies for CSRF validation
       });
 
       const data = await response.json();
@@ -48,6 +66,11 @@ export default function ContactPage() {
       if (response.ok && !data.error) {
         setSubmissionStatus("success");
         setFormData({ name: "", email: "", subject: "", message: "" });
+        // Fetch new CSRF token after successful submission
+        await fetch("/api/csrf", {
+          method: "GET",
+          credentials: "include",
+        });
       } else {
         setSubmissionStatus("error");
       }

@@ -12,7 +12,7 @@ export async function GET() {
 
     // Find aiyuswim.com domain
     const aiyuDomain = Array.isArray(domains.data)
-      ? domains.data.find((d: any) => d.name === "aiyuswim.com")
+      ? domains.data.find((d: { name: string }) => d.name === "aiyuswim.com")
       : null;
 
     if (!aiyuDomain) {
@@ -21,7 +21,7 @@ export async function GET() {
         status: "FAILED",
         error: "Domain 'aiyuswim.com' not found in Resend account",
         availableDomains: Array.isArray(domains.data)
-          ? domains.data.map((d: any) => d.name)
+          ? domains.data.map((d: { name: string }) => d.name)
           : [],
       });
     }
@@ -38,12 +38,12 @@ export async function GET() {
       },
       message: "Domain found and verification status retrieved",
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Domain verification test error:", error);
     return NextResponse.json({
       test: "Domain Verification",
       status: "FAILED",
-      error: error.message,
+      error: error instanceof Error ? error.message : "Unknown error",
       details: error,
     });
   }

@@ -32,29 +32,31 @@ export async function GET() {
         apiKeyPresent: true,
         apiKeyFormat: "valid",
         domains: Array.isArray(domains.data)
-          ? domains.data.map((d: any) => ({
-              name: d.name,
-              status: d.status,
-              verification: d.verification,
-            }))
+          ? domains.data.map(
+              (d: { name: string; status: string; verification: unknown }) => ({
+                name: d.name,
+                status: d.status,
+                verification: d.verification,
+              })
+            )
           : [],
         message: "Successfully connected to Resend API",
       });
-    } catch (apiError: any) {
+    } catch (apiError: unknown) {
       return NextResponse.json({
         test: "Resend Connection",
         status: "FAILED",
         apiKeyPresent: true,
         apiKeyFormat: "valid",
-        error: apiError.message,
+        error: apiError instanceof Error ? apiError.message : "Unknown error",
         details: apiError,
       });
     }
-  } catch (error: any) {
+  } catch (error: unknown) {
     return NextResponse.json({
       test: "General Error",
       status: "FAILED",
-      error: error.message,
+      error: error instanceof Error ? error.message : "Unknown error",
     });
   }
 }

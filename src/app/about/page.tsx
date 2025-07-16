@@ -56,15 +56,17 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="aspect-square rounded-2xl overflow-hidden">
-              <Image
-                src="/founder_photo.png"
-                alt="Mylee and Miya - Aiyu Founders"
-                width={600}
-                height={600}
-                className="w-full h-full object-cover"
-                priority
-              />
+            <div className="max-w-md mx-auto lg:mx-0">
+              <div className="aspect-square rounded-2xl overflow-hidden">
+                <Image
+                  src="/founder_photo_2.png"
+                  alt="Mylee and Miya - Aiyu Founders"
+                  width={600}
+                  height={600}
+                  className="w-full h-full object-cover"
+                  priority
+                />
+              </div>
             </div>
           </div>
         </div>

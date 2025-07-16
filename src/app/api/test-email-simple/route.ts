@@ -27,12 +27,12 @@ export async function GET() {
       result: result,
       message: "Simple test email sent successfully",
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Simple email test error:", error);
     return NextResponse.json({
       test: "Simple Email Send",
       status: "FAILED",
-      error: error.message,
+      error: error instanceof Error ? error.message : "Unknown error",
       details: error,
     });
   }

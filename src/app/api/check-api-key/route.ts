@@ -22,10 +22,10 @@ export async function GET() {
         ? "Valid Resend format"
         : "Invalid format",
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     return NextResponse.json({
       status: "ERROR",
-      message: error.message,
+      message: error instanceof Error ? error.message : "Unknown error",
     });
   }
 }

@@ -33,7 +33,7 @@ export async function POST(request: Request) {
     console.log("Attempting to send email to:", "hello@aiyuswim.com");
 
     const { data, error } = await resend.emails.send({
-      from: "onboarding@resend.dev",
+      from: "contact@aiyuswim.com",
       to: ["hello@aiyuswim.com"],
       subject: `New message from ${name}: ${subject}`,
       html: `<p>You have a new message from your contact form:</p>

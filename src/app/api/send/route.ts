@@ -35,12 +35,16 @@ export async function POST(request: Request) {
     const { data, error } = await resend.emails.send({
       from: "contact@aiyuswim.com",
       to: ["hello@aiyuswim.com"],
-      subject: `New message from ${name}: ${subject}`,
-      html: `<p>You have a new message from your contact form:</p>
-             <p><strong>Name:</strong> ${name}</p>
-             <p><strong>Email:</strong> ${email}</p>
-             <p><strong>Subject:</strong> ${subject}</p>
-             <p><strong>Message:</strong> ${message}</p>`,
+      subject: `New Contact Form Message from ${name}: ${subject}`,
+      html: `
+        <h2>New Contact Form Message</h2>
+        <p><strong>From:</strong> ${name} (${email})</p>
+        <p><strong>Subject:</strong> ${subject}</p>
+        <p><strong>Message:</strong></p>
+        <p>${message}</p>
+        <hr>
+        <p><em>This message was sent from your website contact form.</em></p>
+      `,
       replyTo: email,
     });
 

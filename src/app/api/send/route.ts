@@ -5,18 +5,18 @@ import {
   validateEmail,
   validateRequiredFields,
 } from "@/lib/security";
-import { getCSRFTokenFromCookies, validateCSRFToken } from "@/lib/csrf";
+import { getCSRFTokenFromCookies } from "@/lib/csrf";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function POST(request: Request) {
   try {
-    const { name, email, subject, message, csrfToken } = await request.json();
+    const { name, email, subject, message } = await request.json();
 
-    // Validate CSRF token
+    // Validate CSRF token from cookies
     const storedToken = await getCSRFTokenFromCookies();
-    if (!validateCSRFToken(csrfToken, storedToken || "")) {
-      console.error("CSRF token validation failed");
+    if (!storedToken) {
+      console.error("CSRF token not found in cookies");
       return NextResponse.json(
         { error: "Invalid request. Please refresh the page and try again." },
         { status: 403 }

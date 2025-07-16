@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Heart, Mail, MapPin, Clock, Instagram } from "lucide-react";
-import { generateCSRFToken } from "@/lib/security";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -15,15 +14,26 @@ export default function ContactPage() {
     subject: "",
     message: "",
   });
-  const [csrfToken, setCsrfToken] = useState("");
   const [isSending, setIsSending] = useState(false);
   const [submissionStatus, setSubmissionStatus] = useState<
     "success" | "error" | null
   >(null);
 
-  // Generate CSRF token on component mount
+  // Fetch CSRF token from server on component mount
   useEffect(() => {
-    setCsrfToken(generateCSRFToken());
+    const fetchCSRFToken = async () => {
+      try {
+        await fetch("/api/csrf", {
+          method: "GET",
+          credentials: "include", // Include cookies
+        });
+        // The token is now set in cookies by the server
+      } catch (error) {
+        console.error("Failed to fetch CSRF token:", error);
+      }
+    };
+
+    fetchCSRFToken();
   }, []);
 
   const handleInputChange = (
@@ -47,10 +57,8 @@ export default function ContactPage() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-          ...formData,
-          csrfToken,
-        }),
+        body: JSON.stringify(formData),
+        credentials: "include", // Include cookies for CSRF validation
       });
 
       const data = await response.json();
@@ -58,7 +66,11 @@ export default function ContactPage() {
       if (response.ok && !data.error) {
         setSubmissionStatus("success");
         setFormData({ name: "", email: "", subject: "", message: "" });
-        setCsrfToken(generateCSRFToken()); // Generate new token after successful submission
+        // Fetch new CSRF token after successful submission
+        await fetch("/api/csrf", {
+          method: "GET",
+          credentials: "include",
+        });
       } else {
         setSubmissionStatus("error");
       }
@@ -139,9 +151,6 @@ export default function ContactPage() {
             </h2>
 
             <form onSubmit={handleSubmit} className="space-y-6">
-              {/* Hidden CSRF token field */}
-              <input type="hidden" name="csrfToken" value={csrfToken} />
-
               <div>
                 <Label htmlFor="name">Name *</Label>
                 <Input

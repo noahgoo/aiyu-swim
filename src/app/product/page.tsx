@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -20,7 +20,6 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { addToCart } from "@/lib/cart";
-import inventory from "@/lib/inventory.json";
 
 export default function ProductPage() {
   const [selectedTopSize, setSelectedTopSize] = useState("");
@@ -38,7 +37,30 @@ export default function ProductPage() {
   const [currentReviewIndex, setCurrentReviewIndex] = useState(0);
   const [slideDirection, setSlideDirection] = useState("");
   const [isSliding, setIsSliding] = useState(false);
+  const [inventory, setInventory] = useState<{tops: Record<string, number>, bottoms: Record<string, number>}>({
+    tops: {},
+    bottoms: {}
+  });
+  const [inventoryLoading, setInventoryLoading] = useState(true);
   const reviewsContainerRef = useRef(null);
+
+  // Load inventory from API
+  useEffect(() => {
+    async function loadInventory() {
+      try {
+        const response = await fetch('/api/inventory');
+        if (response.ok) {
+          const data = await response.json();
+          setInventory(data);
+        }
+      } catch (error) {
+        console.error('Failed to load inventory:', error);
+      } finally {
+        setInventoryLoading(false);
+      }
+    }
+    loadInventory();
+  }, []);
 
   const productImages = [
     "/product_photos/product-photo-main.png",
@@ -250,9 +272,10 @@ export default function ProductPage() {
                 <Select
                   value={selectedTopSize}
                   onValueChange={setSelectedTopSize}
+                  disabled={inventoryLoading}
                 >
                   <SelectTrigger className="w-full border-gray-300 rounded-none h-12 mobile-input">
-                    <SelectValue placeholder="Select top size" />
+                    <SelectValue placeholder={inventoryLoading ? "Loading sizes..." : "Select top size"} />
                   </SelectTrigger>
                   <SelectContent>
                     {Object.entries(inventory.tops).map(([size, stock]) => (
@@ -271,9 +294,10 @@ export default function ProductPage() {
                 <Select
                   value={selectedBottomSize}
                   onValueChange={setSelectedBottomSize}
+                  disabled={inventoryLoading}
                 >
                   <SelectTrigger className="w-full border-gray-300 rounded-none h-12 mobile-input">
-                    <SelectValue placeholder="Select bottom size" />
+                    <SelectValue placeholder={inventoryLoading ? "Loading sizes..." : "Select bottom size"} />
                   </SelectTrigger>
                   <SelectContent>
                     {Object.entries(inventory.bottoms).map(([size, stock]) => (

@@ -178,6 +178,35 @@ export default function Footer() {
             />
           </div>
         </div>
+
+        {/* Legal Links */}
+        <div className="border-t border-white/20 pt-8 mt-8">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
+            <p className="text-white/80 text-sm">
+              © {new Date().getFullYear()} Aiyu LLC. All rights reserved.
+            </p>
+            <div className="flex flex-wrap justify-center gap-6 text-sm">
+              <Link
+                href="/privacy-policy"
+                className="text-white/80 hover:text-white transition-colors"
+              >
+                Privacy Policy
+              </Link>
+              <Link
+                href="/terms-of-service"
+                className="text-white/80 hover:text-white transition-colors"
+              >
+                Terms of Service
+              </Link>
+              <Link
+                href="/faq"
+                className="text-white/80 hover:text-white transition-colors"
+              >
+                FAQ
+              </Link>
+            </div>
+          </div>
+        </div>
       </div>
     </footer>
   );

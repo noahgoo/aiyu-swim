@@ -22,7 +22,7 @@ const faqData: FAQSection[] = [
       {
         question: "How long does shipping take?",
         answer:
-          "All orders are carefully packed in-house. Please allow 1-2 business days for processing before your order ships out.\n\n All orders will be delivered within 3-7 business days once shipped!",
+          "All orders are carefully packed in-house. Please allow 1-2 business days for processing before your order ships out.\n\n All orders will be delivered within 10-14 business days once shipped!",
       },
       {
         question: "Do you ship internationally?",

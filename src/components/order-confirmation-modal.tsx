@@ -40,7 +40,7 @@ export default function OrderConfirmationModal({
   subtotal,
   discount,
   total,
-  promoCode
+  promoCode,
 }: OrderConfirmationModalProps) {
   if (!isOpen) return null;
 
@@ -76,7 +76,9 @@ export default function OrderConfirmationModal({
                   <h3 className="text-lg font-medium text-red-600">Contact</h3>
                   <div className="p-3 bg-red-50 rounded-lg">
                     <p className="text-sm text-gray-600">Email Address</p>
-                    <p className="font-medium text-gray-900">{orderData.email}</p>
+                    <p className="font-medium text-gray-900">
+                      {orderData.email}
+                    </p>
                   </div>
                 </div>
 
@@ -86,11 +88,15 @@ export default function OrderConfirmationModal({
                   <div className="grid grid-cols-2 gap-4">
                     <div className="p-3 bg-red-50 rounded-lg">
                       <p className="text-sm text-gray-600">First Name</p>
-                      <p className="font-medium text-gray-900">{orderData.firstName}</p>
+                      <p className="font-medium text-gray-900">
+                        {orderData.firstName}
+                      </p>
                     </div>
                     <div className="p-3 bg-red-50 rounded-lg">
                       <p className="text-sm text-gray-600">Last Name</p>
-                      <p className="font-medium text-gray-900">{orderData.lastName}</p>
+                      <p className="font-medium text-gray-900">
+                        {orderData.lastName}
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -104,26 +110,36 @@ export default function OrderConfirmationModal({
                   <div className="space-y-3">
                     <div className="p-3 bg-red-50 rounded-lg">
                       <p className="text-sm text-gray-600">Street Address</p>
-                      <p className="font-medium text-gray-900">{orderData.address}</p>
+                      <p className="font-medium text-gray-900">
+                        {orderData.address}
+                      </p>
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div className="p-3 bg-red-50 rounded-lg">
                         <p className="text-sm text-gray-600">City</p>
-                        <p className="font-medium text-gray-900">{orderData.city}</p>
+                        <p className="font-medium text-gray-900">
+                          {orderData.city}
+                        </p>
                       </div>
                       <div className="p-3 bg-red-50 rounded-lg">
                         <p className="text-sm text-gray-600">State</p>
-                        <p className="font-medium text-gray-900">{orderData.state}</p>
+                        <p className="font-medium text-gray-900">
+                          {orderData.state}
+                        </p>
                       </div>
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div className="p-3 bg-red-50 rounded-lg">
                         <p className="text-sm text-gray-600">ZIP Code</p>
-                        <p className="font-medium text-gray-900">{orderData.zipCode}</p>
+                        <p className="font-medium text-gray-900">
+                          {orderData.zipCode}
+                        </p>
                       </div>
                       <div className="p-3 bg-red-50 rounded-lg">
                         <p className="text-sm text-gray-600">Country</p>
-                        <p className="font-medium text-gray-900">{orderData.country}</p>
+                        <p className="font-medium text-gray-900">
+                          {orderData.country}
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -175,7 +191,9 @@ export default function OrderConfirmationModal({
                 <div className="space-y-3 pt-4 border-t border-red-100">
                   <div className="flex justify-between">
                     <span className="text-gray-600">Subtotal</span>
-                    <span className="text-gray-900">${subtotal.toFixed(2)}</span>
+                    <span className="text-gray-900">
+                      ${subtotal.toFixed(2)}
+                    </span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-600">Shipping</span>
@@ -209,7 +227,7 @@ export default function OrderConfirmationModal({
           </div>
 
           {/* Action Buttons */}
-          <div className="flex gap-4 mt-8 pt-6 border-t border-red-100">
+          <div className="flex flex-col md:flex-row gap-4 mt-8 pt-6 border-t border-red-100">
             <Button
               onClick={onEdit}
               variant="outline"
@@ -230,4 +248,4 @@ export default function OrderConfirmationModal({
       </div>
     </div>
   );
-} 
+}

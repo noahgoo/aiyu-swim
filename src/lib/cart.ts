@@ -111,3 +111,25 @@ export function clearCart(): void {
   if (typeof window === "undefined") return;
   localStorage.removeItem(CART_KEY);
 }
+
+// Utility function to clear cart and refresh page
+export function clearCartAndRefresh(): void {
+  if (typeof window === "undefined") return;
+  clearCart();
+  window.location.reload();
+}
+
+// Debug function to log cart contents
+export function debugCart(): void {
+  if (typeof window === "undefined") return;
+  console.log("Current cart:", getCart());
+  console.log("LocalStorage cart data:", localStorage.getItem(CART_KEY));
+}
+
+// Utility function to check cart contents
+export function logCartContents(): void {
+  if (typeof window === "undefined") return;
+  const cart = getCart();
+  console.log("Cart contents:", cart);
+  console.log("Cart item count:", getCartItemCount());
+}

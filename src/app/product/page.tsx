@@ -1,4 +1,4 @@
-'use client'
+"use client";
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
@@ -91,6 +91,13 @@ export default function ProductPage() {
       author: "Sarah",
       initial: "S",
     },
+    {
+      id: 4,
+      rating: 5,
+      text: "It feels like shapewear and flatters all of the right features! The low rise bottoms are perfect. It has such a strong structure that I know it will stand the test of time. Seriously the best swimsuit I’ve ever put on my body",
+      author: "Grace Bingham @gracieadeline - model",
+      initial: "G",
+    },
   ];
 
   const isValidForCheckout = selectedTopSize && selectedBottomSize;
@@ -103,7 +110,7 @@ export default function ProductPage() {
     try {
       addToCart({
         name: "LITTLE BLACK TANKINI",
-        price: 125.0,
+        price: 87.0,
         topSize: selectedTopSize,
         bottomSize: selectedBottomSize,
         quantity: quantity,
@@ -178,19 +185,36 @@ export default function ProductPage() {
   };
 
   const nextReviews = () => {
-    setCurrentReviewIndex((prev) => (prev + 3) % reviews.length);
+    const reviewsPerPage = 3;
+    const maxIndex = reviews.length - reviewsPerPage;
+    setCurrentReviewIndex((prev) =>
+      prev >= maxIndex ? maxIndex : prev + reviewsPerPage
+    );
   };
 
   const prevReviews = () => {
-    setCurrentReviewIndex(
-      (prev) => (prev - 3 + reviews.length) % reviews.length
-    );
+    const reviewsPerPage = 3;
+    setCurrentReviewIndex((prev) => (prev <= 0 ? 0 : prev - reviewsPerPage));
   };
 
   const getCurrentReviews = () => {
     const current = [];
-    for (let i = 0; i < 3; i++) {
-      current.push(reviews[(currentReviewIndex + i) % reviews.length]);
+    const reviewsPerPage = 3;
+    const totalPages = Math.ceil(reviews.length / reviewsPerPage);
+    const currentPage = Math.floor(currentReviewIndex / reviewsPerPage);
+
+    // If we're on the last page and there are fewer than 3 reviews remaining
+    if (currentPage === totalPages - 1) {
+      const remainingReviews =
+        reviews.length % reviewsPerPage || reviewsPerPage;
+      for (let i = 0; i < remainingReviews; i++) {
+        current.push(reviews[currentReviewIndex + i]);
+      }
+    } else {
+      // Show 3 reviews for full pages
+      for (let i = 0; i < reviewsPerPage; i++) {
+        current.push(reviews[currentReviewIndex + i]);
+      }
     }
     return current;
   };
@@ -251,9 +275,17 @@ export default function ProductPage() {
               LITTLE BLACK TANKINI
             </h1>
 
-            <p className="text-xl" style={{ color: "#CA2128" }}>
-              $125.00
-            </p>
+            <div className="flex items-center gap-3">
+              <p
+                className="text-xl text-gray-500"
+                style={{ textDecoration: "line-through" }}
+              >
+                $125.00
+              </p>
+              <p className="text-xl font-semibold" style={{ color: "#CA2128" }}>
+                $87.00
+              </p>
+            </div>
 
             <div className="space-y-4 mobile-form-space">
               <div className="flex justify-between items-center">
@@ -279,7 +311,11 @@ export default function ProductPage() {
                   </SelectTrigger>
                   <SelectContent>
                     {Object.entries(inventory.tops).map(([size, stock]) => (
-                      <SelectItem key={size} value={size.toLowerCase()} disabled={stock === 0}>
+                      <SelectItem
+                        key={size}
+                        value={size.toLowerCase()}
+                        disabled={stock === 0}
+                      >
                         {size} {stock === 0 && "(Out of Stock)"}
                       </SelectItem>
                     ))}
@@ -301,7 +337,11 @@ export default function ProductPage() {
                   </SelectTrigger>
                   <SelectContent>
                     {Object.entries(inventory.bottoms).map(([size, stock]) => (
-                      <SelectItem key={size} value={size.toLowerCase()} disabled={stock === 0}>
+                      <SelectItem
+                        key={size}
+                        value={size.toLowerCase()}
+                        disabled={stock === 0}
+                      >
                         {size} {stock === 0 && "(Out of Stock)"}
                       </SelectItem>
                     ))}
@@ -554,7 +594,7 @@ export default function ProductPage() {
               onClick={() => !isSliding && handleSlide("left")}
               className="hidden md:block absolute -left-18 top-1/2 transform -translate-y-1/2 z-10 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-200 disabled:opacity-50"
               aria-label="Previous reviews"
-              disabled={isSliding}
+              disabled={isSliding || currentReviewIndex === 0}
             >
               <ChevronLeft className="w-6 h-6 text-white" />
             </button>
@@ -563,7 +603,7 @@ export default function ProductPage() {
               onClick={() => !isSliding && handleSlide("right")}
               className="hidden md:block absolute -right-18 top-1/2 transform -translate-y-1/2 z-10 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-200 disabled:opacity-50"
               aria-label="Next reviews"
-              disabled={isSliding}
+              disabled={isSliding || currentReviewIndex >= reviews.length - 3}
             >
               <ChevronRight className="w-6 h-6 text-white" />
             </button>
@@ -609,7 +649,7 @@ export default function ProductPage() {
                 onClick={() => !isSliding && handleSlide("left")}
                 className="bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-200 disabled:opacity-50"
                 aria-label="Previous reviews"
-                disabled={isSliding}
+                disabled={isSliding || currentReviewIndex === 0}
               >
                 <ChevronLeft className="w-5 h-5 text-white" />
               </button>
@@ -635,7 +675,7 @@ export default function ProductPage() {
                 onClick={() => !isSliding && handleSlide("right")}
                 className="bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-200 disabled:opacity-50"
                 aria-label="Next reviews"
-                disabled={isSliding}
+                disabled={isSliding || currentReviewIndex >= reviews.length - 3}
               >
                 <ChevronRight className="w-5 h-5 text-white" />
               </button>

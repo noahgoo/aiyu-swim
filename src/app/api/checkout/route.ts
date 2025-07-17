@@ -70,6 +70,7 @@ export async function POST(request: Request) {
                 topSize: item.topSize,
                 bottomSize: item.bottomSize,
               },
+              tax_code: "txcd_99999999", // General tax code for clothing
             },
             unit_amount: discountedPrice,
           },
@@ -90,6 +91,16 @@ export async function POST(request: Request) {
       cancel_url: `${origin}/checkout`,
       metadata: {
         orderNumber: orderData.orderNumber,
+      },
+      // Enable automatic tax calculation
+      automatic_tax: {
+        enabled: true,
+      },
+      // Collect customer address for tax calculation
+      customer_creation: "always",
+      billing_address_collection: "required",
+      shipping_address_collection: {
+        allowed_countries: ["US", "CA"], // Add more countries as needed
       },
     });
 

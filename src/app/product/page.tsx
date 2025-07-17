@@ -1,4 +1,4 @@
-"use client";
+'use client'
 
 import { useState, useRef } from "react";
 import Link from "next/link";
@@ -20,6 +20,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { addToCart } from "@/lib/cart";
+import inventory from "@/lib/inventory.json";
 
 export default function ProductPage() {
   const [selectedTopSize, setSelectedTopSize] = useState("");
@@ -68,27 +69,6 @@ export default function ProductPage() {
       author: "Sarah",
       initial: "S",
     },
-    // {
-    //   id: 4,
-    //   rating: 5,
-    //   text: "Fast shipping and excellent customer service! The tankini fits like a dream and I've gotten so many compliments. Definitely ordering in another size for my sister!",
-    //   author: "Amanda K.",
-    //   initial: "A",
-    // },
-    // {
-    //   id: 5,
-    //   rating: 5,
-    //   text: "This is my third Aiyu purchase and I'm never disappointed! The quality is consistently amazing and the designs are so elegant. This tankini is perfect for both swimming and lounging by the pool.",
-    //   author: "Rachel T.",
-    //   initial: "R",
-    // },
-    // {
-    //   id: 6,
-    //   rating: 5,
-    //   text: "Love love love! The adjustable straps and removable padding make this so versatile. I can customize the fit exactly how I want it. Will definitely be a repeat customer!",
-    //   author: "Lisa H.",
-    //   initial: "L",
-    // },
   ];
 
   const isValidForCheckout = selectedTopSize && selectedBottomSize;
@@ -99,7 +79,6 @@ export default function ProductPage() {
     setIsAddingToCart(true);
 
     try {
-      // Add item to cart
       addToCart({
         name: "LITTLE BLACK TANKINI",
         price: 125.0,
@@ -109,10 +88,8 @@ export default function ProductPage() {
         image: "/product_photos/product-photo-main.png",
       });
 
-      // Show success feedback
       setAddedToCart(true);
 
-      // Trigger a custom event to update navigation cart count
       window.dispatchEvent(new CustomEvent("cartUpdated"));
     } catch (error) {
       console.error("Error adding to cart:", error);
@@ -203,16 +180,14 @@ export default function ProductPage() {
       if (direction === "left") prevReviews();
       else nextReviews();
       setIsSliding(false);
-    }, 350); // match transition duration
+    }, 350);
   };
 
   return (
     <div className="min-h-screen bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-12">
-          {/* Product Image */}
           <div className="space-y-4">
-            {/* Main Image */}
             <div className="aspect-[3/4] bg-gray-100 rounded-lg overflow-hidden max-w-[75%] mx-auto">
               <Image
                 src={productImages[selectedImage]}
@@ -223,7 +198,6 @@ export default function ProductPage() {
               />
             </div>
 
-            {/* Thumbnail Gallery */}
             <div className="flex gap-2 justify-center image-gallery">
               {productImages.map((image, index) => (
                 <button
@@ -247,9 +221,7 @@ export default function ProductPage() {
             </div>
           </div>
 
-          {/* Product Details */}
           <div className="space-y-6">
-            {/* Product Name */}
             <h1
               className="text-xl md:text-2xl font-medium tracking-wide"
               style={{ color: "#CA2128" }}
@@ -257,12 +229,10 @@ export default function ProductPage() {
               LITTLE BLACK TANKINI
             </h1>
 
-            {/* Price */}
             <p className="text-xl" style={{ color: "#CA2128" }}>
               $125.00
             </p>
 
-            {/* Size Selection */}
             <div className="space-y-4 mobile-form-space">
               <div className="flex justify-between items-center">
                 <Link
@@ -273,7 +243,6 @@ export default function ProductPage() {
                 </Link>
               </div>
 
-              {/* Top Size */}
               <div className="space-y-2">
                 <label className="block text-sm font-medium text-gray-600">
                   Top Size *
@@ -286,15 +255,15 @@ export default function ProductPage() {
                     <SelectValue placeholder="Select top size" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="xs">XS</SelectItem>
-                    <SelectItem value="s">S</SelectItem>
-                    <SelectItem value="m">M</SelectItem>
-                    <SelectItem value="l">L</SelectItem>
+                    {Object.entries(inventory.tops).map(([size, stock]) => (
+                      <SelectItem key={size} value={size.toLowerCase()} disabled={stock === 0}>
+                        {size} {stock === 0 && "(Out of Stock)"}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </div>
 
-              {/* Bottom Size */}
               <div className="space-y-2">
                 <label className="block text-sm font-medium text-gray-600">
                   Bottom Size *
@@ -307,15 +276,15 @@ export default function ProductPage() {
                     <SelectValue placeholder="Select bottom size" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="xs">XS</SelectItem>
-                    <SelectItem value="s">S</SelectItem>
-                    <SelectItem value="m">M</SelectItem>
-                    <SelectItem value="l">L</SelectItem>
+                    {Object.entries(inventory.bottoms).map(([size, stock]) => (
+                      <SelectItem key={size} value={size.toLowerCase()} disabled={stock === 0}>
+                        {size} {stock === 0 && "(Out of Stock)"}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </div>
 
-              {/* Size validation message */}
               {(!selectedTopSize || !selectedBottomSize) && (
                 <p className="text-sm text-gray-500">
                   Please select both top and bottom sizes to continue
@@ -323,7 +292,6 @@ export default function ProductPage() {
               )}
             </div>
 
-            {/* Quantity Selection */}
             <div className="space-y-3">
               <label className="block text-sm font-medium text-gray-700">
                 Quantity
@@ -350,7 +318,6 @@ export default function ProductPage() {
               </Select>
             </div>
 
-            {/* Action Buttons */}
             <div className="flex gap-3">
               <Button
                 onClick={handleAddToCart}
@@ -377,7 +344,6 @@ export default function ProductPage() {
               </Button>
             </div>
 
-            {/* Success Message */}
             {addedToCart && (
               <div className="bg-green-50 border border-green-200 rounded-lg p-4 space-y-4">
                 <div className="flex justify-between items-start">
@@ -441,7 +407,6 @@ export default function ProductPage() {
               </div>
             )}
 
-            {/* Product Info Accordion */}
             <div className="border-t border-gray-200 pt-6 space-y-4">
               <div>
                 <button
@@ -470,7 +435,6 @@ export default function ProductPage() {
                       swimsuit you&apos;ll reach for again and again.
                     </p>
 
-                    {/* Features Table */}
                     <div className="bg-gray-50 rounded-lg p-4">
                       <h4 className="font-medium text-gray-800 mb-3">
                         Key Features
@@ -553,28 +517,15 @@ export default function ProductPage() {
         </div>
       </div>
 
-      {/* Customer Reviews Section */}
       <div className="bg-[#8B0000] py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-serif text-white mb-4">
               Feedback from Our First Wearers
             </h2>
-            {/* <div className="flex justify-center items-center gap-2 mb-2">
-              {[...Array(5)].map((_, i) => (
-                <Star
-                  key={i}
-                  className="w-6 h-6 fill-[#EBB4CD] text-[#EBB4CD]"
-                />
-              ))}
-              <span className="text-white/90 ml-2 text-lg">4.8 out of 5</span>
-            </div>
-            <p className="text-white/80">Based on 127 reviews</p> */}
           </div>
 
-          {/* Reviews Carousel */}
           <div className="relative">
-            {/* Desktop Arrows - Side Positioning */}
             <button
               onClick={() => !isSliding && handleSlide("left")}
               className="hidden md:block absolute -left-18 top-1/2 transform -translate-y-1/2 z-10 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-200 disabled:opacity-50"
@@ -593,7 +544,6 @@ export default function ProductPage() {
               <ChevronRight className="w-6 h-6 text-white" />
             </button>
 
-            {/* Reviews Container */}
             <div
               ref={reviewsContainerRef}
               className={`transition-transform duration-350 ease-in-out ${
@@ -630,7 +580,6 @@ export default function ProductPage() {
               </div>
             </div>
 
-            {/* Mobile Navigation - Bottom Positioning */}
             <div className="md:hidden flex justify-center items-center gap-4 mt-8">
               <button
                 onClick={() => !isSliding && handleSlide("left")}
@@ -641,7 +590,6 @@ export default function ProductPage() {
                 <ChevronLeft className="w-5 h-5 text-white" />
               </button>
 
-              {/* Review Indicators */}
               <div className="flex gap-2">
                 {Array.from({ length: Math.ceil(reviews.length / 3) }).map(
                   (_, i) => (
@@ -669,7 +617,6 @@ export default function ProductPage() {
               </button>
             </div>
 
-            {/* Desktop Review Indicators */}
             <div className="hidden md:flex justify-center mt-8 gap-2">
               {Array.from({ length: Math.ceil(reviews.length / 3) }).map(
                 (_, i) => (
@@ -690,7 +637,6 @@ export default function ProductPage() {
         </div>
       </div>
 
-      {/* Fixed Logo Icon - Bottom Right */}
       <div className="fixed bottom-6 right-6 z-50">
         <Image
           src="/aiyulogo-13.png"

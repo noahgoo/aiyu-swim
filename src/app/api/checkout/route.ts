@@ -55,6 +55,8 @@ export async function POST(request: Request) {
         price: number;
         quantity: number;
         image: string;
+        topSize?: string;
+        bottomSize?: string;
       }) => {
         // Apply the discount ratio to each item's price
         const discountedPrice = Math.round(item.price * discountRatio * 100);
@@ -64,6 +66,10 @@ export async function POST(request: Request) {
             currency: "usd",
             product_data: {
               name: item.name,
+              metadata: {
+                topSize: item.topSize,
+                bottomSize: item.bottomSize,
+              },
             },
             unit_amount: discountedPrice,
           },

@@ -1,13 +1,10 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
-import * as fs from "fs/promises";
-import path from "path";
+import { supabaseAdmin } from "@/lib/supabase";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   apiVersion: "2025-06-30.basil",
 });
-
-const inventoryPath = path.join(process.cwd(), "src", "lib", "inventory.json");
 
 interface InventoryItem {
   quantity: number;
@@ -16,31 +13,65 @@ interface InventoryItem {
 }
 
 async function updateInventory(items: InventoryItem[]) {
-  const currentInventory = JSON.parse(
-    await fs.readFile(inventoryPath, "utf-8")
-  );
-
   for (const item of items) {
     if (item.topSize) {
       const size = item.topSize.toUpperCase();
-      if (currentInventory.tops[size] >= item.quantity) {
-        currentInventory.tops[size] -= item.quantity;
-      } else {
-        throw new Error(`Not enough stock for Top size ${size}.`);
+      
+      // Use the database function for safe updates
+      const { data, error } = await supabaseAdmin.rpc('update_inventory', {
+        p_item_type: 'top',
+        p_size: size,
+        p_quantity_change: -item.quantity // Negative because we're reducing stock
+      });
+
+      if (error) {
+        console.error('Supabase error updating top inventory:', error);
+        throw new Error(`Database error updating top size ${size}: ${error.message}`);
+      }
+
+      if (!data) {
+        // Get current stock for error message
+        const { data: currentStock } = await supabaseAdmin
+          .from('inventory')
+          .select('quantity')
+          .eq('item_type', 'top')
+          .eq('size', size)
+          .single();
+        
+        throw new Error(`Not enough stock for Top size ${size}. Available: ${currentStock?.quantity || 0}, Requested: ${item.quantity}`);
       }
     }
+
     if (item.bottomSize) {
       const size = item.bottomSize.toUpperCase();
-      if (currentInventory.bottoms[size] >= item.quantity) {
-        currentInventory.bottoms[size] -= item.quantity;
-      } else {
-        throw new Error(`Not enough stock for Bottom size ${size}.`);
+      
+      // Use the database function for safe updates
+      const { data, error } = await supabaseAdmin.rpc('update_inventory', {
+        p_item_type: 'bottom',
+        p_size: size,
+        p_quantity_change: -item.quantity // Negative because we're reducing stock
+      });
+
+      if (error) {
+        console.error('Supabase error updating bottom inventory:', error);
+        throw new Error(`Database error updating bottom size ${size}: ${error.message}`);
+      }
+
+      if (!data) {
+        // Get current stock for error message
+        const { data: currentStock } = await supabaseAdmin
+          .from('inventory')
+          .select('quantity')
+          .eq('item_type', 'bottom')
+          .eq('size', size)
+          .single();
+          
+        throw new Error(`Not enough stock for Bottom size ${size}. Available: ${currentStock?.quantity || 0}, Requested: ${item.quantity}`);
       }
     }
   }
 
-  await fs.writeFile(inventoryPath, JSON.stringify(currentInventory, null, 2));
-  console.log("Inventory updated successfully");
+  console.log('Inventory updated successfully in Supabase');
 }
 
 export async function POST(request: Request) {
@@ -105,7 +136,8 @@ export async function POST(request: Request) {
     try {
       await updateInventory(items);
     } catch (error: unknown) {
-      const message = error instanceof Error ? error.message : "Unknown error";
+      const message = error instanceof Error ? error.message : 'Unknown error';
+      console.error('Inventory update failed:', message);
       return NextResponse.json({ error: message }, { status: 400 });
     }
   }

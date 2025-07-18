@@ -111,7 +111,7 @@ export default function SizingGuidePage() {
                   39-40.5&quot;
                 </td>
               </tr>
-              <tr>
+              {/* <tr>
                 <td className="border border-red-200 px-4 py-3 font-medium text-center">
                   XL
                 </td>
@@ -124,7 +124,7 @@ export default function SizingGuidePage() {
                 <td className="border border-red-200 px-4 py-3 text-center">
                   41-42.5&quot;
                 </td>
-              </tr>
+              </tr> */}
             </tbody>
           </table>
         </div>

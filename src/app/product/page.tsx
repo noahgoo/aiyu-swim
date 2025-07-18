@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -18,8 +18,10 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  AlertTriangle,
 } from "lucide-react";
 import { addToCart } from "@/lib/cart";
+import { trackPerformance } from "@/lib/performance";
 
 export default function ProductPage() {
   const [selectedTopSize, setSelectedTopSize] = useState("");
@@ -37,30 +39,114 @@ export default function ProductPage() {
   const [currentReviewIndex, setCurrentReviewIndex] = useState(0);
   const [slideDirection, setSlideDirection] = useState("");
   const [isSliding, setIsSliding] = useState(false);
-  const [inventory, setInventory] = useState<{tops: Record<string, number>, bottoms: Record<string, number>}>({
+  const [inventory, setInventory] = useState<{
+    tops: Record<string, number>;
+    bottoms: Record<string, number>;
+  }>({
     tops: {},
-    bottoms: {}
+    bottoms: {},
   });
   const [inventoryLoading, setInventoryLoading] = useState(true);
+  const [inventoryError, setInventoryError] = useState("");
   const reviewsContainerRef = useRef(null);
 
   // Load inventory from API
   useEffect(() => {
+    const startTime = performance.now();
+
     async function loadInventory() {
       try {
-        const response = await fetch('/api/inventory');
+        const response = await fetch("/api/inventory");
         if (response.ok) {
           const data = await response.json();
           setInventory(data);
+
+          // Track product page performance
+          const loadTime = performance.now() - startTime;
+          trackPerformance.productView("little-black-tankini", loadTime);
+        } else {
+          setInventoryError("Failed to load inventory");
         }
       } catch (error) {
-        console.error('Failed to load inventory:', error);
+        console.error("Failed to load inventory:", error);
+        setInventoryError("Failed to load inventory");
       } finally {
         setInventoryLoading(false);
       }
     }
     loadInventory();
   }, []);
+
+  // Calculate maximum available quantity based on selected sizes
+  const getMaxAvailableQuantity = useCallback(() => {
+    if (!selectedTopSize || !selectedBottomSize) return 10;
+
+    const topStock = inventory.tops[selectedTopSize.toUpperCase()] || 0;
+    const bottomStock =
+      inventory.bottoms[selectedBottomSize.toUpperCase()] || 0;
+
+    return Math.min(topStock, bottomStock, 10); // Cap at 10 for UI
+  }, [selectedTopSize, selectedBottomSize, inventory]);
+
+  // Get available quantity options
+  const getAvailableQuantityOptions = () => {
+    const maxQty = getMaxAvailableQuantity();
+    const options = [];
+
+    for (let i = 1; i <= Math.min(maxQty, 10); i++) {
+      options.push(i);
+    }
+
+    return options;
+  };
+
+  // Check if current quantity is valid
+  const isQuantityValid = () => {
+    const maxQty = getMaxAvailableQuantity();
+    return quantity <= maxQty;
+  };
+
+  // Auto-adjust quantity if it exceeds available stock
+  useEffect(() => {
+    const maxQty = getMaxAvailableQuantity();
+    if (quantity > maxQty && maxQty > 0) {
+      setQuantity(maxQty);
+    }
+  }, [
+    selectedTopSize,
+    selectedBottomSize,
+    inventory,
+    quantity,
+    getMaxAvailableQuantity,
+  ]);
+
+  // Check if checkout is valid
+  const isValidForCheckout =
+    selectedTopSize &&
+    selectedBottomSize &&
+    isQuantityValid() &&
+    !inventoryLoading &&
+    !inventoryError;
+
+  // Get stock warning message
+  const getStockWarning = () => {
+    if (!selectedTopSize || !selectedBottomSize) return null;
+
+    const topStock = inventory.tops[selectedTopSize.toUpperCase()] || 0;
+    const bottomStock =
+      inventory.bottoms[selectedBottomSize.toUpperCase()] || 0;
+    const maxQty = Math.min(topStock, bottomStock);
+
+    if (maxQty === 0) {
+      return "This size combination is out of stock";
+    } else if (maxQty < 5) {
+      return "Limited stock available";
+    }
+
+    return null;
+  };
+
+  const stockWarning = getStockWarning();
 
   const productImages = [
     "/product_photos/product-photo-main.png",
@@ -100,28 +186,38 @@ export default function ProductPage() {
     },
   ];
 
-  const isValidForCheckout = selectedTopSize && selectedBottomSize;
-
   const handleAddToCart = async () => {
     if (!isValidForCheckout) return;
 
+    const startTime = performance.now();
     setIsAddingToCart(true);
 
     try {
-      addToCart({
-        name: "LITTLE BLACK TANKINI",
-        price: 87.0,
-        topSize: selectedTopSize,
-        bottomSize: selectedBottomSize,
-        quantity: quantity,
-        image: "/product_photos/product-photo-main.png",
-      });
+      const result = addToCart(
+        {
+          name: "LITTLE BLACK TANKINI",
+          price: 87.0,
+          topSize: selectedTopSize,
+          bottomSize: selectedBottomSize,
+          quantity: quantity,
+          image: "/product_photos/product-photo-main.png",
+        },
+        inventory
+      );
 
-      setAddedToCart(true);
+      if (result.success) {
+        setAddedToCart(true);
+        window.dispatchEvent(new CustomEvent("cartUpdated"));
 
-      window.dispatchEvent(new CustomEvent("cartUpdated"));
+        // Track add to cart performance
+        const actionTime = performance.now() - startTime;
+        trackPerformance.addToCart("little-black-tankini", actionTime);
+      } else {
+        alert(result.error || "Failed to add item to cart");
+      }
     } catch (error) {
       console.error("Error adding to cart:", error);
+      alert("Failed to add item to cart");
     } finally {
       setIsAddingToCart(false);
     }
@@ -307,7 +403,13 @@ export default function ProductPage() {
                   disabled={inventoryLoading}
                 >
                   <SelectTrigger className="w-full border-gray-300 rounded-none h-12 mobile-input">
-                    <SelectValue placeholder={inventoryLoading ? "Loading sizes..." : "Select top size"} />
+                    <SelectValue
+                      placeholder={
+                        inventoryLoading
+                          ? "Loading sizes..."
+                          : "Select top size"
+                      }
+                    />
                   </SelectTrigger>
                   <SelectContent>
                     {Object.entries(inventory.tops).map(([size, stock]) => (
@@ -333,7 +435,13 @@ export default function ProductPage() {
                   disabled={inventoryLoading}
                 >
                   <SelectTrigger className="w-full border-gray-300 rounded-none h-12 mobile-input">
-                    <SelectValue placeholder={inventoryLoading ? "Loading sizes..." : "Select bottom size"} />
+                    <SelectValue
+                      placeholder={
+                        inventoryLoading
+                          ? "Loading sizes..."
+                          : "Select bottom size"
+                      }
+                    />
                   </SelectTrigger>
                   <SelectContent>
                     {Object.entries(inventory.bottoms).map(([size, stock]) => (
@@ -354,6 +462,11 @@ export default function ProductPage() {
                   Please select both top and bottom sizes to continue
                 </p>
               )}
+              {stockWarning && (
+                <p className="text-sm text-red-500 flex items-center gap-1">
+                  <AlertTriangle className="w-4 h-4" /> {stockWarning}
+                </p>
+              )}
             </div>
 
             <div className="space-y-3">
@@ -363,21 +476,17 @@ export default function ProductPage() {
               <Select
                 value={quantity.toString()}
                 onValueChange={(value) => setQuantity(parseInt(value))}
+                disabled={inventoryLoading}
               >
                 <SelectTrigger className="w-full border-gray-300 rounded-none h-12 mobile-input">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="1">1</SelectItem>
-                  <SelectItem value="2">2</SelectItem>
-                  <SelectItem value="3">3</SelectItem>
-                  <SelectItem value="4">4</SelectItem>
-                  <SelectItem value="5">5</SelectItem>
-                  <SelectItem value="6">6</SelectItem>
-                  <SelectItem value="7">7</SelectItem>
-                  <SelectItem value="8">8</SelectItem>
-                  <SelectItem value="9">9</SelectItem>
-                  <SelectItem value="10">10</SelectItem>
+                  {getAvailableQuantityOptions().map((option) => (
+                    <SelectItem key={option} value={option.toString()}>
+                      {option}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>

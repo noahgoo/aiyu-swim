@@ -13,6 +13,11 @@ export interface Cart {
   total: number;
 }
 
+export interface InventoryData {
+  tops: Record<string, number>;
+  bottoms: Record<string, number>;
+}
+
 const CART_KEY = "aiyu-cart";
 
 export function getCart(): Cart {
@@ -43,8 +48,62 @@ export function saveCart(cart: Cart): void {
   }
 }
 
-export function addToCart(item: Omit<CartItem, "id">): CartItem {
+// Validate inventory before adding to cart
+export function validateInventory(
+  topSize: string,
+  bottomSize: string,
+  quantity: number,
+  inventory: InventoryData
+): { valid: boolean; maxAvailable?: number; message?: string } {
+  const topStock = inventory.tops[topSize.toUpperCase()] || 0;
+  const bottomStock = inventory.bottoms[bottomSize.toUpperCase()] || 0;
+  const maxAvailable = Math.min(topStock, bottomStock);
+
+  if (maxAvailable === 0) {
+    return {
+      valid: false,
+      message: "This size combination is out of stock",
+    };
+  }
+
+  if (quantity > maxAvailable) {
+    return {
+      valid: false,
+      maxAvailable,
+      message: `Only ${maxAvailable} items available in this size combination`,
+    };
+  }
+
+  return { valid: true };
+}
+
+export function addToCart(
+  item: Omit<CartItem, "id">,
+  inventory?: InventoryData
+): {
+  success: boolean;
+  item?: CartItem;
+  error?: string;
+  maxAvailable?: number;
+} {
   const cart = getCart();
+
+  // Validate inventory if provided
+  if (inventory) {
+    const validation = validateInventory(
+      item.topSize,
+      item.bottomSize,
+      item.quantity,
+      inventory
+    );
+    if (!validation.valid) {
+      return {
+        success: false,
+        error: validation.message,
+        maxAvailable: validation.maxAvailable,
+      };
+    }
+  }
 
   // Generate unique ID based on product and sizes
   const id = `${item.name}-${item.topSize}-${item.bottomSize}`;
@@ -55,8 +114,28 @@ export function addToCart(item: Omit<CartItem, "id">): CartItem {
   );
 
   if (existingItemIndex > -1) {
+    // Check if combined quantity exceeds inventory
+    const newTotalQuantity =
+      cart.items[existingItemIndex].quantity + item.quantity;
+
+    if (inventory) {
+      const validation = validateInventory(
+        item.topSize,
+        item.bottomSize,
+        newTotalQuantity,
+        inventory
+      );
+      if (!validation.valid) {
+        return {
+          success: false,
+          error: validation.message,
+          maxAvailable: validation.maxAvailable,
+        };
+      }
+    }
+
     // Update quantity of existing item
-    cart.items[existingItemIndex].quantity += item.quantity;
+    cart.items[existingItemIndex].quantity = newTotalQuantity;
   } else {
     // Add new item
     const newItem: CartItem = { ...item, id };
@@ -71,7 +150,8 @@ export function addToCart(item: Omit<CartItem, "id">): CartItem {
 
   saveCart(cart);
 
-  return cart.items.find((cartItem) => cartItem.id === id)!;
+  const addedItem = cart.items.find((cartItem) => cartItem.id === id)!;
+  return { success: true, item: addedItem };
 }
 
 export function getCartItemCount(): number {
@@ -89,22 +169,50 @@ export function removeFromCart(itemId: string): void {
   saveCart(cart);
 }
 
-export function updateCartItemQuantity(itemId: string, quantity: number): void {
+export function updateCartItemQuantity(
+  itemId: string,
+  quantity: number,
+  inventory?: InventoryData
+): { success: boolean; error?: string; maxAvailable?: number } {
   const cart = getCart();
   const itemIndex = cart.items.findIndex((item) => item.id === itemId);
 
   if (itemIndex > -1) {
+    const item = cart.items[itemIndex];
+
     if (quantity <= 0) {
       cart.items.splice(itemIndex, 1);
     } else {
+      // Validate inventory if provided
+      if (inventory) {
+        const validation = validateInventory(
+          item.topSize,
+          item.bottomSize,
+          quantity,
+          inventory
+        );
+        if (!validation.valid) {
+          return {
+            success: false,
+            error: validation.message,
+            maxAvailable: validation.maxAvailable,
+          };
+        }
+      }
+
       cart.items[itemIndex].quantity = quantity;
     }
+
     cart.total = cart.items.reduce(
       (sum, item) => sum + item.price * item.quantity,
       0
     );
     saveCart(cart);
+
+    return { success: true };
   }
+
+  return { success: false, error: "Item not found in cart" };
 }
 
 export function clearCart(): void {

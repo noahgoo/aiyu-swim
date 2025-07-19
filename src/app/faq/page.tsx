@@ -67,7 +67,7 @@ const faqData: FAQSection[] = [
       {
         question: "What's your return policy?",
         answer:
-          "We accept returns or exchanges on unworn, unwashed, and undamaged items with original tags and hygiene liners attached, within 14 days of delivery. If you received an item that is defective or not what you ordered, please reach out within 5 days of receiving your order, and we’ll make it right.",
+          "We accept returns or exchanges on unworn, unwashed, and undamaged items with hygiene liners attached, within 14 days of delivery. If you received an item that is defective or not what you ordered, please reach out within 5 days of receiving your order, and we’ll make it right.",
       },
       {
         question: "How do I start a return or exchange?",

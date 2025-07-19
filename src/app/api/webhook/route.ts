@@ -16,62 +16,70 @@ async function updateInventory(items: InventoryItem[]) {
   for (const item of items) {
     if (item.topSize) {
       const size = item.topSize.toUpperCase();
-      
+
       // Use the database function for safe updates
-      const { data, error } = await supabaseAdmin.rpc('update_inventory', {
-        p_item_type: 'top',
+      const { data, error } = await supabaseAdmin.rpc("update_inventory", {
+        p_item_type: "top",
         p_size: size,
-        p_quantity_change: -item.quantity // Negative because we're reducing stock
+        p_quantity_change: -item.quantity, // Negative because we're reducing stock
       });
 
       if (error) {
-        console.error('Supabase error updating top inventory:', error);
-        throw new Error(`Database error updating top size ${size}: ${error.message}`);
+        console.error("Supabase error updating top inventory:", error);
+        throw new Error(
+          `Database error updating top size ${size}: ${error.message}`
+        );
       }
 
       if (!data) {
         // Get current stock for error message
         const { data: currentStock } = await supabaseAdmin
-          .from('inventory')
-          .select('quantity')
-          .eq('item_type', 'top')
-          .eq('size', size)
+          .from("inventory")
+          .select("quantity")
+          .eq("item_type", "top")
+          .eq("size", size)
           .single();
-        
-        throw new Error(`Not enough stock for Top size ${size}. Available: ${currentStock?.quantity || 0}, Requested: ${item.quantity}`);
+
+        throw new Error(
+          `Not enough stock for Top size ${size}. Available: ${currentStock?.quantity || 0}, Requested: ${item.quantity}`
+        );
       }
     }
 
     if (item.bottomSize) {
       const size = item.bottomSize.toUpperCase();
-      
+
       // Use the database function for safe updates
-      const { data, error } = await supabaseAdmin.rpc('update_inventory', {
-        p_item_type: 'bottom',
+      const { data, error } = await supabaseAdmin.rpc("update_inventory", {
+        p_item_type: "bottom",
         p_size: size,
-        p_quantity_change: -item.quantity // Negative because we're reducing stock
+        p_quantity_change: -item.quantity, // Negative because we're reducing stock
       });
 
       if (error) {
-        console.error('Supabase error updating bottom inventory:', error);
-        throw new Error(`Database error updating bottom size ${size}: ${error.message}`);
+        console.error("Supabase error updating bottom inventory:", error);
+        throw new Error(
+          `Database error updating bottom size ${size}: ${error.message}`
+        );
       }
 
       if (!data) {
         // Get current stock for error message
         const { data: currentStock } = await supabaseAdmin
-          .from('inventory')
-          .select('quantity')
-          .eq('item_type', 'bottom')
-          .eq('size', size)
+          .from("inventory")
+          .select("quantity")
+          .eq("item_type", "bottom")
+          .eq("size", size)
           .single();
-          
-        throw new Error(`Not enough stock for Bottom size ${size}. Available: ${currentStock?.quantity || 0}, Requested: ${item.quantity}`);
+
+        throw new Error(
+          `Not enough stock for Bottom size ${size}. Available: ${currentStock?.quantity || 0}, Requested: ${item.quantity}`
+        );
       }
     }
   }
 
-  console.log('Inventory updated successfully in Supabase');
+  console.log("Inventory updated successfully in Supabase");
 }
 
 export async function POST(request: Request) {
@@ -136,8 +144,8 @@ export async function POST(request: Request) {
     try {
       await updateInventory(items);
     } catch (error: unknown) {
-      const message = error instanceof Error ? error.message : 'Unknown error';
-      console.error('Inventory update failed:', message);
+      const message = error instanceof Error ? error.message : "Unknown error";
+      console.error("Inventory update failed:", message);
       return NextResponse.json({ error: message }, { status: 400 });
     }
   }

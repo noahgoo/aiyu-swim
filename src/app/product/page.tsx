@@ -372,7 +372,7 @@ export default function ProductPage() {
             </h1>
 
             <div className="flex items-center gap-3">
-              <p className="text-xl font-semibold" style={{ color: "#C82125" }}>
+              <p className="text-xl font-semibold" style={{ color: "#C82128" }}>
                 $125.00
               </p>
             </div>

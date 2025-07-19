@@ -196,7 +196,7 @@ export default function ProductPage() {
       const result = addToCart(
         {
           name: "LITTLE BLACK TANKINI",
-          price: 87.0,
+          price: 125.0,
           topSize: selectedTopSize,
           bottomSize: selectedBottomSize,
           quantity: quantity,
@@ -372,14 +372,8 @@ export default function ProductPage() {
             </h1>
 
             <div className="flex items-center gap-3">
-              <p
-                className="text-xl text-gray-500"
-                style={{ textDecoration: "line-through" }}
-              >
+              <p className="text-xl font-semibold" style={{ color: "#C82125" }}>
                 $125.00
-              </p>
-              <p className="text-xl font-semibold" style={{ color: "#CA2128" }}>
-                $87.00
               </p>
             </div>
 

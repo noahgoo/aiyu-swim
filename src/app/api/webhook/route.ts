@@ -112,10 +112,13 @@ export async function POST(request: Request) {
     const lineItems = sessionWithLineItems.line_items;
 
     if (!lineItems) {
-      return NextResponse.json(
-        { error: "Webhook Error: No line items found" },
-        { status: 400 }
-      );
+      console.error("WEBHOOK ERROR: No line items found for session", event.data.object.id);
+      // Return 200 to prevent Stripe retries - this is a data issue, not a webhook failure
+      return NextResponse.json({
+        received: true,
+        error: "No line items found",
+        sessionId: event.data.object.id
+      });
     }
 
     const items = lineItems.data
@@ -141,12 +144,47 @@ export async function POST(request: Request) {
       });
     }
 
+    // Attempt inventory update with proper error handling
     try {
       await updateInventory(items);
+      console.log(`SUCCESS: Inventory updated for session ${event.data.object.id}`);
     } catch (error: unknown) {
       const message = error instanceof Error ? error.message : "Unknown error";
-      console.error("Inventory update failed:", message);
-      return NextResponse.json({ error: message }, { status: 400 });
+      
+      // Log detailed error information for business tracking
+      console.error("INVENTORY UPDATE FAILED:", {
+        sessionId: event.data.object.id,
+        error: message,
+        items: items,
+        totalAmount: totalAmount,
+        customerEmail: sessionWithLineItems.customer_details?.email,
+        timestamp: new Date().toISOString()
+      });
+      
+      // Send email alert to notify team of critical inventory issues
+      try {
+        await fetch(`${process.env.NEXT_PUBLIC_APP_URL || 'https://aiyuswim.com'}/api/send-alert`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            type: 'inventory_error',
+            sessionId: event.data.object.id,
+            error: message,
+            items: items,
+            totalAmount: totalAmount / 100, // Convert cents to dollars
+            customerEmail: sessionWithLineItems.customer_details?.email,
+            customerName: `${sessionWithLineItems.customer_details?.name || 'Unknown'}`,
+            timestamp: new Date().toISOString()
+          })
+        });
+      } catch (alertError) {
+        console.error("Failed to send inventory alert email:", alertError);
+        // Don't throw - webhook must still succeed
+      }
+      
+      // CRITICAL: Return 200 status to prevent Stripe retries
+      // The payment succeeded, so we must acknowledge the webhook
+      // Inventory issues are business logic problems, not webhook delivery failures
     }
   }
 

@@ -49,6 +49,8 @@ export default function ProductPage() {
   const [inventoryLoading, setInventoryLoading] = useState(true);
   const [inventoryError, setInventoryError] = useState("");
   const reviewsContainerRef = useRef(null);
+  const [userReviews, setUserReviews] = useState([]);
+  const [reviewsLoading, setReviewsLoading] = useState(true);
 
   // Load inventory from API
   useEffect(() => {
@@ -75,6 +77,24 @@ export default function ProductPage() {
       }
     }
     loadInventory();
+  }, []);
+
+  useEffect(() => {
+    async function fetchReviews() {
+      try {
+        const response = await fetch("/api/reviews");
+        if (response.ok) {
+          const data = await response.json();
+          setUserReviews(data);
+        }
+      } catch (error) {
+        console.error("Failed to fetch reviews:", error);
+      } finally {
+        setReviewsLoading(false);
+      }
+    }
+
+    fetchReviews();
   }, []);
 
   // Calculate maximum available quantity based on selected sizes
@@ -153,37 +173,6 @@ export default function ProductPage() {
     "/product_photos/product-photo-side.png",
     "/product_photos/product-photo-back.png",
     "/product_photos/product-photo-multi.png",
-  ];
-
-  const reviews = [
-    {
-      id: 1,
-      rating: 5,
-      text: "so comfy, and I feel so confident. The quality is unmatched, and cuts in all the right places!",
-      author: "@leahhoveyy - model",
-      initial: "L",
-    },
-    {
-      id: 2,
-      rating: 5,
-      text: "I have been absolutely obsessed with the Aiyu tankini ever since I first put it on! I am pretty small and petite so finding clothes, especially swimsuits, that fit is such a challenge. The Aiyu tankini fits like a glove and I am actually shocked at how good it looks on me. With a short torso & long legs, low-rise bottoms are a necessity. Wearing Aiyu makes me feel the most confident!",
-      author: "@mayaegreen - model",
-      initial: "M",
-    },
-    {
-      id: 3,
-      rating: 4,
-      text: "I love the low rise and great coverage bottoms while still feeling beautiful and confident!!",
-      author: "Sarah",
-      initial: "S",
-    },
-    {
-      id: 4,
-      rating: 5,
-      text: "It feels like shapewear and flatters all of the right features! The low rise bottoms are perfect. It has such a strong structure that I know it will stand the test of time. Seriously the best swimsuit I’ve ever put on my body",
-      author: "Grace Bingham @gracieadeline - model",
-      initial: "G",
-    },
   ];
 
   const handleAddToCart = async () => {
@@ -282,7 +271,7 @@ export default function ProductPage() {
 
   const nextReviews = () => {
     const reviewsPerPage = 3;
-    const maxIndex = reviews.length - reviewsPerPage;
+    const maxIndex = userReviews.length - reviewsPerPage;
     setCurrentReviewIndex((prev) =>
       prev >= maxIndex ? maxIndex : prev + reviewsPerPage
     );
@@ -294,22 +283,27 @@ export default function ProductPage() {
   };
 
   const getCurrentReviews = () => {
-    const current = [];
+    // If no reviews or still loading, return empty array
+    if (reviewsLoading || !userReviews || userReviews.length === 0) {
+      return [];
+    }
+
+    const current: any[] = [];
     const reviewsPerPage = 3;
-    const totalPages = Math.ceil(reviews.length / reviewsPerPage);
+    const totalPages = Math.ceil(userReviews.length / reviewsPerPage);
     const currentPage = Math.floor(currentReviewIndex / reviewsPerPage);
 
     // If we're on the last page and there are fewer than 3 reviews remaining
     if (currentPage === totalPages - 1) {
       const remainingReviews =
-        reviews.length % reviewsPerPage || reviewsPerPage;
+        userReviews.length % reviewsPerPage || reviewsPerPage;
       for (let i = 0; i < remainingReviews; i++) {
-        current.push(reviews[currentReviewIndex + i]);
+        current.push(userReviews[currentReviewIndex + i]);
       }
     } else {
       // Show 3 reviews for full pages
       for (let i = 0; i < reviewsPerPage; i++) {
-        current.push(reviews[currentReviewIndex + i]);
+        current.push(userReviews[currentReviewIndex + i]);
       }
     }
     return current;
@@ -690,26 +684,38 @@ export default function ProductPage() {
             <h2 className="text-3xl md:text-4xl font-serif text-white mb-4">
               Feedback from Our First Wearers
             </h2>
+            <Link
+              href="/reviews"
+              className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors underline"
+            >
+              Write a Review
+            </Link>
           </div>
 
           <div className="relative">
-            <button
-              onClick={() => !isSliding && handleSlide("left")}
-              className="hidden md:block absolute -left-18 top-1/2 transform -translate-y-1/2 z-10 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-200 disabled:opacity-50"
-              aria-label="Previous reviews"
-              disabled={isSliding || currentReviewIndex === 0}
-            >
-              <ChevronLeft className="w-6 h-6 text-white" />
-            </button>
+            {getCurrentReviews().length > 0 && (
+              <>
+                <button
+                  onClick={() => !isSliding && handleSlide("left")}
+                  className="hidden md:block absolute -left-18 top-1/2 transform -translate-y-1/2 z-10 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-200 disabled:opacity-50"
+                  aria-label="Previous reviews"
+                  disabled={isSliding || currentReviewIndex === 0}
+                >
+                  <ChevronLeft className="w-6 h-6 text-white" />
+                </button>
 
-            <button
-              onClick={() => !isSliding && handleSlide("right")}
-              className="hidden md:block absolute -right-18 top-1/2 transform -translate-y-1/2 z-10 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-200 disabled:opacity-50"
-              aria-label="Next reviews"
-              disabled={isSliding || currentReviewIndex >= reviews.length - 3}
-            >
-              <ChevronRight className="w-6 h-6 text-white" />
-            </button>
+                <button
+                  onClick={() => !isSliding && handleSlide("right")}
+                  className="hidden md:block absolute -right-18 top-1/2 transform -translate-y-1/2 z-10 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-200 disabled:opacity-50"
+                  aria-label="Next reviews"
+                  disabled={
+                    isSliding || currentReviewIndex >= userReviews.length - 3
+                  }
+                >
+                  <ChevronRight className="w-6 h-6 text-white" />
+                </button>
+              </>
+            )}
 
             <div
               ref={reviewsContainerRef}
@@ -722,44 +728,92 @@ export default function ProductPage() {
               }`}
             >
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                {getCurrentReviews().map((review) => (
-                  <div
-                    key={review.id}
-                    className="bg-white/10 backdrop-blur-sm rounded-lg p-6 border border-white/20"
-                  >
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
-                        <span className="text-white font-medium">
-                          {review.initial}
-                        </span>
+                {getCurrentReviews().length > 0 ? (
+                  getCurrentReviews().map((review) => (
+                    <div
+                      key={review.id}
+                      className="bg-white/10 backdrop-blur-sm rounded-lg p-6 border border-white/20"
+                    >
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                          <span className="text-white font-medium">
+                            {review.initial}
+                          </span>
+                        </div>
+                        <div>
+                          <p className="text-white font-medium">
+                            {review.author}
+                          </p>
+                        </div>
                       </div>
-                      <div>
-                        <p className="text-white font-medium">
-                          {review.author}
-                        </p>
-                      </div>
+                      <p className="text-white/90 leading-relaxed">
+                        &quot;{review.text}&quot;
+                      </p>
                     </div>
-                    <p className="text-white/90 leading-relaxed">
-                      &quot;{review.text}&quot;
-                    </p>
+                  ))
+                ) : reviewsLoading ? (
+                  <div className="col-span-3 text-center text-white/80">
+                    <p>Loading reviews...</p>
                   </div>
-                ))}
+                ) : (
+                  <div className="col-span-3 text-center text-white/80">
+                    <p>No reviews yet. Be the first to write one!</p>
+                    <Link
+                      href="/reviews"
+                      className="inline-block mt-2 text-white underline hover:text-white/80"
+                    >
+                      Write a Review
+                    </Link>
+                  </div>
+                )}
               </div>
             </div>
 
-            <div className="md:hidden flex justify-center items-center gap-4 mt-8">
-              <button
-                onClick={() => !isSliding && handleSlide("left")}
-                className="bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-200 disabled:opacity-50"
-                aria-label="Previous reviews"
-                disabled={isSliding || currentReviewIndex === 0}
-              >
-                <ChevronLeft className="w-5 h-5 text-white" />
-              </button>
+            {getCurrentReviews().length > 0 && (
+              <>
+                <div className="md:hidden flex justify-center items-center gap-4 mt-8">
+                  <button
+                    onClick={() => !isSliding && handleSlide("left")}
+                    className="bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-200 disabled:opacity-50"
+                    aria-label="Previous reviews"
+                    disabled={isSliding || currentReviewIndex === 0}
+                  >
+                    <ChevronLeft className="w-5 h-5 text-white" />
+                  </button>
 
-              <div className="flex gap-2">
-                {Array.from({ length: Math.ceil(reviews.length / 3) }).map(
-                  (_, i) => (
+                  <div className="flex gap-2">
+                    {Array.from({
+                      length: Math.ceil(userReviews.length / 3),
+                    }).map((_, i) => (
+                      <button
+                        key={i}
+                        onClick={() => setCurrentReviewIndex(i * 3)}
+                        className={`w-2 h-2 rounded-full transition-all ${
+                          Math.floor(currentReviewIndex / 3) === i
+                            ? "bg-[#EBB4CD]"
+                            : "bg-white/30 hover:bg-white/50"
+                        }`}
+                        aria-label={`Go to review set ${i + 1}`}
+                      />
+                    ))}
+                  </div>
+
+                  <button
+                    onClick={() => !isSliding && handleSlide("right")}
+                    className="bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-200 disabled:opacity-50"
+                    aria-label="Next reviews"
+                    disabled={
+                      isSliding || currentReviewIndex >= userReviews.length - 3
+                    }
+                  >
+                    <ChevronRight className="w-5 h-5 text-white" />
+                  </button>
+                </div>
+
+                <div className="hidden md:flex justify-center mt-8 gap-2">
+                  {Array.from({
+                    length: Math.ceil(userReviews.length / 3),
+                  }).map((_, i) => (
                     <button
                       key={i}
                       onClick={() => setCurrentReviewIndex(i * 3)}
@@ -770,36 +824,10 @@ export default function ProductPage() {
                       }`}
                       aria-label={`Go to review set ${i + 1}`}
                     />
-                  )
-                )}
-              </div>
-
-              <button
-                onClick={() => !isSliding && handleSlide("right")}
-                className="bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-full p-3 transition-all duration-200 disabled:opacity-50"
-                aria-label="Next reviews"
-                disabled={isSliding || currentReviewIndex >= reviews.length - 3}
-              >
-                <ChevronRight className="w-5 h-5 text-white" />
-              </button>
-            </div>
-
-            <div className="hidden md:flex justify-center mt-8 gap-2">
-              {Array.from({ length: Math.ceil(reviews.length / 3) }).map(
-                (_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => setCurrentReviewIndex(i * 3)}
-                    className={`w-2 h-2 rounded-full transition-all ${
-                      Math.floor(currentReviewIndex / 3) === i
-                        ? "bg-[#EBB4CD]"
-                        : "bg-white/30 hover:bg-white/50"
-                    }`}
-                    aria-label={`Go to review set ${i + 1}`}
-                  />
-                )
-              )}
-            </div>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
         </div>
       </div>

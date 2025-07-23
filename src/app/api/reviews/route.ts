@@ -147,16 +147,13 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { data, error } = await supabase
-      .from("reviews")
-      .insert([
-        {
-          author_name: sanitizedName,
-          author_initial: authorInitial,
-          text: sanitizedText,
-        },
-      ])
-      .select();
+    const { error } = await supabase.from("reviews").insert([
+      {
+        author_name: sanitizedName,
+        author_initial: authorInitial,
+        text: sanitizedText,
+      },
+    ]);
 
     if (error) {
       console.error("Supabase error:", error);
@@ -195,6 +192,7 @@ export async function GET() {
       .order("created_at", { ascending: false });
 
     if (error) {
+      console.error("Supabase error:", error);
       return NextResponse.json(
         { error: "Failed to fetch reviews" },
         { status: 500 }
@@ -211,7 +209,7 @@ export async function GET() {
     }));
 
     return NextResponse.json(transformedReviews, { status: 200 });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 }

@@ -288,7 +288,13 @@ export default function ProductPage() {
       return [];
     }
 
-    const current: any[] = [];
+    const current: Array<{
+      id: string | number;
+      rating: number;
+      text: string;
+      author: string;
+      initial: string;
+    }> = [];
     const reviewsPerPage = 3;
     const totalPages = Math.ceil(userReviews.length / reviewsPerPage);
     const currentPage = Math.floor(currentReviewIndex / reviewsPerPage);

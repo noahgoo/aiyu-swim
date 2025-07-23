@@ -110,7 +110,7 @@ export default function ReviewsPage() {
         setMessage(data.error || "Failed to submit review");
         setIsError(true);
       }
-    } catch (error) {
+    } catch {
       setMessage("Something went wrong. Please try again.");
       setIsError(true);
     } finally {

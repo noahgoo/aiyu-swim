@@ -27,7 +27,7 @@ interface OrderConfirmationModalProps {
   subtotal: number;
   discount: number;
   total: number;
-  promoCode?: string;
+  promoCodes?: string[];
 }
 
 export default function OrderConfirmationModal({
@@ -40,7 +40,7 @@ export default function OrderConfirmationModal({
   subtotal,
   discount,
   total,
-  promoCode,
+  promoCodes,
 }: OrderConfirmationModalProps) {
   if (!isOpen) return null;
 
@@ -199,10 +199,27 @@ export default function OrderConfirmationModal({
                     <span className="text-gray-600">Shipping</span>
                     <span className="text-gray-900">Free</span>
                   </div>
-                  {discount > 0 && (
-                    <div className="flex justify-between text-sm text-green-600">
-                      <span>Promo Discount ({promoCode})</span>
-                      <span>- ${discount.toFixed(2)}</span>
+                  {discount > 0 && promoCodes && promoCodes.length > 0 && (
+                    <div className="space-y-2">
+                      {promoCodes.map((code) => (
+                        <div
+                          key={code}
+                          className="flex justify-between text-sm text-green-600"
+                        >
+                          <span>Promo Discount ({code})</span>
+                          <span>
+                            - $
+                            {(code === "AIYUGIRL10"
+                              ? subtotal * 0.1
+                              : subtotal * 0.3
+                            ).toFixed(2)}
+                          </span>
+                        </div>
+                      ))}
+                      <div className="flex justify-between text-sm text-green-600 font-medium">
+                        <span>Total Promo Discount</span>
+                        <span>- ${discount.toFixed(2)}</span>
+                      </div>
                     </div>
                   )}
                   <div className="flex justify-between text-lg font-semibold pt-3 border-t border-red-100">

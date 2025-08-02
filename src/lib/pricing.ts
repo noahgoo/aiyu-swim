@@ -17,7 +17,7 @@ export interface OrderData {
   items: CartItem[];
   total: number;
   discount?: number;
-  promoCode?: string;
+  promoCodes?: string[];
 }
 
 /**
@@ -34,13 +34,17 @@ export function validateOrderPricing(orderData: OrderData): {
       return sum + item.price * item.quantity;
     }, 0);
 
-    // Apply promo code discount if provided
+    // Apply promo code discounts if provided
     let discount = 0;
-    if (
-      orderData.promoCode &&
-      orderData.promoCode.toUpperCase() === "AIYUGIRL10"
-    ) {
-      discount = subtotal * 0.1; // 10% discount
+    if (orderData.promoCodes && orderData.promoCodes.length > 0) {
+      for (const code of orderData.promoCodes) {
+        const upperCode = code.toUpperCase();
+        if (upperCode === "AIYUGIRL10") {
+          discount += subtotal * 0.1; // 10% discount
+        } else if (upperCode === "EARLYBIRD30") {
+          discount += subtotal * 0.3; // 30% discount
+        }
+      }
     }
 
     const expectedTotal = subtotal - discount;
@@ -111,7 +115,7 @@ export function validateCartItems(items: CartItem[]): {
 }
 
 /**
- * Validates promo code
+ * Validates a single promo code
  */
 export function validatePromoCode(code: string): {
   isValid: boolean;
@@ -119,6 +123,7 @@ export function validatePromoCode(code: string): {
 } {
   const validCodes = {
     AIYUGIRL10: 0.1, // 10% discount
+    EARLYBIRD30: 0.3, // 30% discount
   };
 
   const upperCode = code.toUpperCase();
@@ -127,5 +132,36 @@ export function validatePromoCode(code: string): {
   return {
     isValid: discount > 0,
     discount,
+  };
+}
+
+/**
+ * Validates multiple promo codes and returns total discount
+ */
+export function validateMultiplePromoCodes(codes: string[]): {
+  isValid: boolean;
+  totalDiscount: number;
+  validCodes: string[];
+  invalidCodes: string[];
+} {
+  const validCodes: string[] = [];
+  const invalidCodes: string[] = [];
+  let totalDiscount = 0;
+
+  for (const code of codes) {
+    const validation = validatePromoCode(code);
+    if (validation.isValid) {
+      validCodes.push(code.toUpperCase());
+      totalDiscount += validation.discount;
+    } else {
+      invalidCodes.push(code);
+    }
+  }
+
+  return {
+    isValid: validCodes.length > 0,
+    totalDiscount,
+    validCodes,
+    invalidCodes,
   };
 }

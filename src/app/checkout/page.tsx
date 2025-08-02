@@ -18,11 +18,6 @@ const stripePromise = loadStripe(
 
 function CheckoutContent() {
   const [cart, setCart] = useState<Cart>({ items: [], total: 0 }); // Initialize with empty cart
-
-  useEffect(() => {
-    setCart(getCart()); // Load cart from localStorage after hydration
-  }, []);
-
   const [orderData, setOrderData] = useState({
     email: "",
     firstName: "",
@@ -33,15 +28,34 @@ function CheckoutContent() {
     zipCode: "",
     country: "United States",
   });
-
   const [promoCode, setPromoCode] = useState("");
+  const [appliedPromoCodes, setAppliedPromoCodes] = useState<string[]>([]);
   const [discount, setDiscount] = useState(0);
   const [promoError, setPromoError] = useState("");
   const [showConfirmationModal, setShowConfirmationModal] = useState(false);
 
+  useEffect(() => {
+    setCart(getCart()); // Load cart from localStorage after hydration
+  }, []);
+
   const handleRemoveFromCart = (itemId: string) => {
     removeFromCart(itemId);
-    setCart(getCart());
+    const updatedCart = getCart();
+    setCart(updatedCart);
+
+    // Recalculate discount with updated cart
+    if (appliedPromoCodes.length > 0) {
+      let totalDiscount = 0;
+      for (const code of appliedPromoCodes) {
+        if (code === "AIYUGIRL10") {
+          totalDiscount += updatedCart.total * 0.1;
+        } else if (code === "EARLYBIRD30") {
+          totalDiscount += updatedCart.total * 0.3;
+        }
+      }
+      setDiscount(totalDiscount);
+    }
+
     window.dispatchEvent(new CustomEvent("cartUpdated"));
   };
 
@@ -53,13 +67,59 @@ function CheckoutContent() {
   };
 
   const handleApplyPromo = () => {
-    if (promoCode.trim().toUpperCase() === "AIYUGIRL10") {
-      setDiscount(cart.total * 0.1);
+    const newCode = promoCode.trim().toUpperCase();
+    if (!newCode) {
+      setPromoError("Please enter a promo code");
+      return;
+    }
+
+    // Check if code is already applied
+    if (appliedPromoCodes.includes(newCode)) {
+      setPromoError("This promo code is already applied");
+      return;
+    }
+
+    // Validate the new code
+    if (newCode === "AIYUGIRL10" || newCode === "EARLYBIRD30") {
+      const newAppliedCodes = [...appliedPromoCodes, newCode];
+      setAppliedPromoCodes(newAppliedCodes);
+
+      // Calculate total discount from all applied codes
+      let totalDiscount = 0;
+      for (const code of newAppliedCodes) {
+        if (code === "AIYUGIRL10") {
+          totalDiscount += cart.total * 0.1;
+        } else if (code === "EARLYBIRD30") {
+          totalDiscount += cart.total * 0.3;
+        }
+      }
+
+      setDiscount(totalDiscount);
       setPromoError("");
+      setPromoCode(""); // Clear input after successful application
     } else {
-      setDiscount(0);
       setPromoError("Invalid promo code");
     }
+  };
+
+  const handleRemovePromoCode = (codeToRemove: string) => {
+    const newAppliedCodes = appliedPromoCodes.filter(
+      (code) => code !== codeToRemove
+    );
+    setAppliedPromoCodes(newAppliedCodes);
+
+    // Recalculate discount
+    let totalDiscount = 0;
+    for (const code of newAppliedCodes) {
+      if (code === "AIYUGIRL10") {
+        totalDiscount += cart.total * 0.1;
+      } else if (code === "EARLYBIRD30") {
+        totalDiscount += cart.total * 0.3;
+      }
+    }
+
+    setDiscount(totalDiscount);
+    setPromoError("");
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -95,7 +155,7 @@ function CheckoutContent() {
       ...orderData,
       items: cart.items,
       total: cart.total - discount,
-      promoCode: promoCode, // Include promo code for server validation
+      promoCodes: appliedPromoCodes, // Include promo codes for server validation
       orderNumber: `AIYU-${Date.now().toString().slice(-6)}`,
       orderDate: new Date().toLocaleDateString(),
     };
@@ -257,9 +317,37 @@ function CheckoutContent() {
                         {promoError}
                       </div>
                     )}
+                    {appliedPromoCodes.length > 0 && (
+                      <div className="space-y-2 pb-2">
+                        {appliedPromoCodes.map((code) => (
+                          <div
+                            key={code}
+                            className="flex justify-between items-center text-sm"
+                          >
+                            <div className="flex items-center gap-2">
+                              <span className="text-green-600">✓ {code}</span>
+                              <button
+                                type="button"
+                                onClick={() => handleRemovePromoCode(code)}
+                                className="text-red-500 hover:text-red-700 text-xs"
+                              >
+                                Remove
+                              </button>
+                            </div>
+                            <span className="text-green-600">
+                              - $
+                              {(code === "AIYUGIRL10"
+                                ? cart.total * 0.1
+                                : cart.total * 0.3
+                              ).toFixed(2)}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                     {discount > 0 && (
-                      <div className="flex justify-between text-sm text-green-600">
-                        <span>Promo Discount</span>
+                      <div className="flex justify-between text-sm text-green-600 font-medium">
+                        <span>Total Promo Discount</span>
                         <span>- ${discount.toFixed(2)}</span>
                       </div>
                     )}
@@ -461,7 +549,7 @@ function CheckoutContent() {
         subtotal={cart.total}
         discount={discount}
         total={cart.total - discount}
-        promoCode={promoCode}
+        promoCodes={appliedPromoCodes}
       />
     </div>
   );

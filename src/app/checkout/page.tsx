@@ -10,7 +10,9 @@ import { ShoppingBag, CreditCard, Truck, X } from "lucide-react";
 import { loadStripe } from "@stripe/stripe-js";
 import { Elements } from "@stripe/react-stripe-js";
 import { getCart, removeFromCart, Cart } from "@/lib/cart";
+import { validatePromoCode } from "@/lib/pricing";
 import OrderConfirmationModal from "@/components/order-confirmation-modal";
+
 
 const stripePromise = loadStripe(
   process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY!
@@ -47,10 +49,9 @@ function CheckoutContent() {
     if (appliedPromoCodes.length > 0) {
       let totalDiscount = 0;
       for (const code of appliedPromoCodes) {
-        if (code === "AIYUGIRL10") {
-          totalDiscount += updatedCart.total * 0.1;
-        } else if (code === "EARLYBIRD30") {
-          totalDiscount += updatedCart.total * 0.3;
+        const validation = validatePromoCode(code);
+        if (validation.isValid) {
+          totalDiscount += updatedCart.total * validation.discount;
         }
       }
       setDiscount(totalDiscount);
@@ -79,24 +80,38 @@ function CheckoutContent() {
       return;
     }
 
-    // Validate the new code
-    if (newCode === "AIYUGIRL10" || newCode === "EARLYBIRD30") {
+    // Validate the new code using our validation function
+    const validation = validatePromoCode(newCode);
+    if (validation.isValid) {
       const newAppliedCodes = [...appliedPromoCodes, newCode];
       setAppliedPromoCodes(newAppliedCodes);
 
       // Calculate total discount from all applied codes
       let totalDiscount = 0;
       for (const code of newAppliedCodes) {
-        if (code === "AIYUGIRL10") {
-          totalDiscount += cart.total * 0.1;
-        } else if (code === "EARLYBIRD30") {
-          totalDiscount += cart.total * 0.3;
+        const codeValidation = validatePromoCode(code);
+        if (codeValidation.isValid) {
+          totalDiscount += cart.total * codeValidation.discount;
         }
       }
 
       setDiscount(totalDiscount);
       setPromoError("");
       setPromoCode(""); // Clear input after successful application
+      
+      // Track affiliate code applications with Vercel Analytics
+      if (validation.type === 'affiliate') {
+        console.log('Affiliate discount applied:', newCode);
+        
+        // Track with Vercel Analytics
+        if (typeof window !== 'undefined' && window.va) {
+          window.va('track', 'Affiliate Code Applied', {
+            code: newCode,
+            discount_amount: cart.total * validation.discount,
+            cart_value: cart.total,
+          });
+        }
+      }
     } else {
       setPromoError("Invalid promo code");
     }
@@ -108,13 +123,12 @@ function CheckoutContent() {
     );
     setAppliedPromoCodes(newAppliedCodes);
 
-    // Recalculate discount
+    // Recalculate discount using validation function
     let totalDiscount = 0;
     for (const code of newAppliedCodes) {
-      if (code === "AIYUGIRL10") {
-        totalDiscount += cart.total * 0.1;
-      } else if (code === "EARLYBIRD30") {
-        totalDiscount += cart.total * 0.3;
+      const validation = validatePromoCode(code);
+      if (validation.isValid) {
+        totalDiscount += cart.total * validation.discount;
       }
     }
 
@@ -336,10 +350,10 @@ function CheckoutContent() {
                             </div>
                             <span className="text-green-600">
                               - $
-                              {(code === "AIYUGIRL10"
-                                ? cart.total * 0.1
-                                : cart.total * 0.3
-                              ).toFixed(2)}
+                              {(() => {
+                                const validation = validatePromoCode(code);
+                                return (cart.total * validation.discount).toFixed(2);
+                              })()}
                             </span>
                           </div>
                         ))}

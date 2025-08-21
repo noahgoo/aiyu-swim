@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { CheckCircle, Heart, Mail } from "lucide-react";
 import { clearCart } from "@/lib/cart";
+import { trackConversion, formatLineItems, formatDiscountCodes } from "@/lib/goaffpro";
 
 interface OrderData {
   email: string;
@@ -17,9 +18,17 @@ interface OrderData {
   state: string;
   zipCode: string;
   country: string;
-  size: string;
-  product: string;
-  price: number;
+  items: Array<{
+    id: string;
+    name: string;
+    price: number;
+    quantity: number;
+    topSize: string;
+    bottomSize: string;
+    image: string;
+  }>;
+  total: number;
+  promoCodes?: string[];
   orderNumber: string;
   orderDate: string;
 }
@@ -27,6 +36,7 @@ interface OrderData {
 function SuccessContent() {
   const [orderData, setOrderData] = useState<OrderData | null>(null);
   const [emailSent, setEmailSent] = useState(false);
+  const [conversionTracked, setConversionTracked] = useState(false);
   const searchParams = useSearchParams();
 
   useEffect(() => {
@@ -62,6 +72,42 @@ function SuccessContent() {
       sendEmailAndClearCart();
     }
   }, [orderData, searchParams, emailSent]);
+
+  // Track conversion with Goaffpro
+  useEffect(() => {
+    if (orderData && !conversionTracked) {
+      try {
+        const goaffproOrderData = {
+          number: orderData.orderNumber,
+          total_price: orderData.total,
+          currency: "USD",
+          customer: {
+            email: orderData.email,
+            first_name: orderData.firstName,
+            last_name: orderData.lastName,
+          },
+          line_items: formatLineItems(orderData.items),
+          discount_codes: orderData.promoCodes ? formatDiscountCodes(orderData.promoCodes, orderData.total) : [],
+          shipping_address: {
+            address1: orderData.address,
+            city: orderData.city,
+            province: orderData.state,
+            zip: orderData.zipCode,
+            country: orderData.country,
+          },
+          created_at: orderData.orderDate,
+          tags: "online_order",
+        };
+
+        trackConversion(goaffproOrderData);
+        setConversionTracked(true);
+        
+        console.log("Goaffpro conversion tracked:", goaffproOrderData);
+      } catch (error) {
+        console.error("Error tracking conversion with Goaffpro:", error);
+      }
+    }
+  }, [orderData, conversionTracked]);
 
   if (!orderData) {
     return (

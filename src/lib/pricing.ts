@@ -43,6 +43,8 @@ export function validateOrderPricing(orderData: OrderData): {
           discount += subtotal * 0.1; // 10% discount
         } else if (upperCode === "EARLYBIRD30") {
           discount += subtotal * 0.3; // 30% discount
+        } else if (isAffiliateDiscountCode(upperCode)) {
+          discount += subtotal * 0.15; // 15% affiliate discount
         }
       }
     }
@@ -115,11 +117,39 @@ export function validateCartItems(items: CartItem[]): {
 }
 
 /**
+ * Check if a discount code is an affiliate code
+ */
+export function isAffiliateDiscountCode(code: string): boolean {
+  const affiliatePatterns = [
+    /^AFFILIATE/i,
+    /^REF/i,
+    /^PARTNER/i,
+    /^AFF/i,
+    // Add more patterns as needed for Goaffpro generated codes
+  ];
+
+  // Specific affiliate codes
+  const specificAffiliateCodes = [
+    "NOAHGOO",
+    "GRACE15",
+    // Add more specific affiliate codes here as needed
+  ];
+
+  const upperCode = code.toUpperCase();
+
+  return (
+    affiliatePatterns.some((pattern) => pattern.test(code)) ||
+    specificAffiliateCodes.includes(upperCode)
+  );
+}
+
+/**
  * Validates a single promo code
  */
 export function validatePromoCode(code: string): {
   isValid: boolean;
   discount: number;
+  type: "promo" | "affiliate";
 } {
   const validCodes = {
     AIYUGIRL10: 0.1, // 10% discount
@@ -127,11 +157,19 @@ export function validatePromoCode(code: string): {
   };
 
   const upperCode = code.toUpperCase();
-  const discount = validCodes[upperCode as keyof typeof validCodes] || 0;
+  let discount = validCodes[upperCode as keyof typeof validCodes] || 0;
+  let type: "promo" | "affiliate" = "promo";
+
+  // Check if it's an affiliate code
+  if (discount === 0 && isAffiliateDiscountCode(upperCode)) {
+    discount = 0.15; // 15% affiliate discount
+    type = "affiliate";
+  }
 
   return {
     isValid: discount > 0,
     discount,
+    type,
   };
 }
 

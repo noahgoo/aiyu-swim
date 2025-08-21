@@ -135,7 +135,7 @@ export default function Footer() {
 
           {/* Center - Navigation Links */}
           <div className="flex items-center justify-center h-full">
-            <div className="grid grid-cols-2 gap-x-8 gap-y-6 text-center">
+            <div className="grid grid-cols-2 gap-x-8 gap-y-4 text-center">
               <Link
                 href="/product"
                 className="block hover:opacity-80 transition-opacity text-lg"
@@ -185,6 +185,15 @@ export default function Footer() {
             <p className="text-white/80 text-sm">
               © {new Date().getFullYear()} Aiyu LLC. All rights reserved.
             </p>
+            <a
+              href="https://lmkwqsmqbg.goaffpro.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="col-span-2 block hover:opacity-80 transition-opacity text-lg"
+              style={{ color: "#FFFFFF" }}
+            >
+              Join Our Affiliate Program
+            </a>
             <div className="flex flex-wrap justify-center gap-6 text-sm">
               <Link
                 href="/privacy-policy"

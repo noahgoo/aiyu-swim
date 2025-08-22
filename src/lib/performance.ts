@@ -64,9 +64,3 @@ export const trackPerformance = {
   },
 };
 
-// Declare global gtag for TypeScript
-declare global {
-  interface Window {
-    gtag?: (...args: unknown[]) => void;
-  }
-}

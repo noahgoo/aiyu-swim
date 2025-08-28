@@ -57,7 +57,7 @@ const faqData: FAQSection[] = [
       {
         question: "Do your swimsuits run small or large?",
         answer:
-          "Our Little Black Tankini is designed to fit true to size, but we recommend adjusting based on your bust:\n •	If you have a larger bust or prefer more coverage/support, consider sizing up.\n •	If you have a smaller bust or prefer a snugger fit, you may prefer to size down.\n\n Need help choosing? Check out our Size Guide or email us—we’re always happy to help you find your best fit.",
+          "Our Aiyu Tankini is designed to fit true to size, but we recommend adjusting based on your bust:\n •	If you have a larger bust or prefer more coverage/support, consider sizing up.\n •	If you have a smaller bust or prefer a snugger fit, you may prefer to size down.\n\n Need help choosing? Check out our Size Guide or email us—we're always happy to help you find your best fit.",
       },
     ],
   },

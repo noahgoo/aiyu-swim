@@ -65,7 +65,7 @@ export default function ProductPage() {
 
           // Track product page performance
           const loadTime = performance.now() - startTime;
-          trackPerformance.productView("little-black-tankini", loadTime);
+          trackPerformance.productView("the-aiyu-tankini", loadTime);
         } else {
           setInventoryError("Failed to load inventory");
         }
@@ -184,7 +184,7 @@ export default function ProductPage() {
     try {
       const result = addToCart(
         {
-          name: "LITTLE BLACK TANKINI",
+          name: "THE AIYU TANKINI",
           price: 125.0,
           topSize: selectedTopSize,
           bottomSize: selectedBottomSize,
@@ -200,7 +200,7 @@ export default function ProductPage() {
 
         // Track add to cart performance
         const actionTime = performance.now() - startTime;
-        trackPerformance.addToCart("little-black-tankini", actionTime);
+        trackPerformance.addToCart("the-aiyu-tankini", actionTime);
       } else {
         alert(result.error || "Failed to add item to cart");
       }
@@ -368,7 +368,7 @@ export default function ProductPage() {
               className="text-xl md:text-2xl font-medium tracking-wide"
               style={{ color: "#CA2128" }}
             >
-              LITTLE BLACK TANKINI
+              THE AIYU TANKINI
             </h1>
 
             <div className="flex items-center gap-3">
@@ -592,7 +592,7 @@ export default function ProductPage() {
                 {showProductInfo && (
                   <div className="pb-4 text-sm text-gray-600 leading-relaxed">
                     <p className="mb-4">
-                      Classic, effortless, essential. Our Little Black Tankini
+                      Classic, effortless, essential. Our Aiyu Tankini
                       is made from luxuriously soft Italian fabric that hugs
                       just right, and holds up wear after wear. With fast-drying
                       technology, this tankini top features a flattering square

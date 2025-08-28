@@ -48,7 +48,7 @@ export default function HomePage() {
               className="text-5xl md:text-6xl font-lancelot mb-12"
               style={{ color: "#CA2128" }}
             >
-              Little Black Tankini
+              The Aiyu Tankini
             </h2>
           </div>
 

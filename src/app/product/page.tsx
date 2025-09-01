@@ -185,7 +185,7 @@ export default function ProductPage() {
       const result = addToCart(
         {
           name: "THE AIYU TANKINI",
-          price: 125.0,
+          price: 93.75,
           topSize: selectedTopSize,
           bottomSize: selectedBottomSize,
           quantity: quantity,
@@ -372,9 +372,19 @@ export default function ProductPage() {
             </h1>
 
             <div className="flex items-center gap-3">
-              <p className="text-xl font-semibold" style={{ color: "#CA2128" }}>
-                $125.00
-              </p>
+              <div className="flex flex-col">
+                <div className="flex items-center gap-3">
+                  <span className="text-lg text-gray-500 line-through">
+                    $125.00
+                  </span>
+                  <span className="bg-[#CA2128] text-white px-2 py-1 text-xs rounded font-medium">
+                    LABOR DAY SALE
+                  </span>
+                </div>
+                <p className="text-2xl font-bold" style={{ color: "#CA2128" }}>
+                  $93.75
+                </p>
+              </div>
             </div>
 
             <div className="space-y-4 mobile-form-space">
@@ -592,14 +602,14 @@ export default function ProductPage() {
                 {showProductInfo && (
                   <div className="pb-4 text-sm text-gray-600 leading-relaxed">
                     <p className="mb-4">
-                      Classic, effortless, essential. Our Aiyu Tankini
-                      is made from luxuriously soft Italian fabric that hugs
-                      just right, and holds up wear after wear. With fast-drying
-                      technology, this tankini top features a flattering square
-                      neckline, built-in underwire for support, and a no-dig,
-                      seamless fit that smooths and stays put. Minimal,
-                      timeless, and made to last &mdash; it&apos;s the black
-                      swimsuit you&apos;ll reach for again and again.
+                      Classic, effortless, essential. Our Aiyu Tankini is made
+                      from luxuriously soft Italian fabric that hugs just right,
+                      and holds up wear after wear. With fast-drying technology,
+                      this tankini top features a flattering square neckline,
+                      built-in underwire for support, and a no-dig, seamless fit
+                      that smooths and stays put. Minimal, timeless, and made to
+                      last &mdash; it&apos;s the black swimsuit you&apos;ll
+                      reach for again and again.
                     </p>
 
                     <div className="bg-gray-50 rounded-lg p-4">

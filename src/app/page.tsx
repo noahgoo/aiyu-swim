@@ -1,13 +1,108 @@
+"use client";
+
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Instagram } from "lucide-react";
+import { Instagram, X } from "lucide-react";
 import AiyuLogo from "@/components/aiyu-logo";
 import InstagramFeed from "@/components/instagram-feed";
 
 export default function HomePage() {
+  const [showBanner, setShowBanner] = useState(true);
+  const [timeLeft, setTimeLeft] = useState({ hours: 0, minutes: 0, seconds: 0 });
+  const [saleEndTime, setSaleEndTime] = useState<Date | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  // Fetch sale end time from API
+  useEffect(() => {
+    async function fetchSaleTime() {
+      try {
+        const response = await fetch('/api/sale-timer');
+        if (response.ok) {
+          const data = await response.json();
+          if (data.isActive) {
+            setSaleEndTime(new Date(data.endTime));
+          } else {
+            setShowBanner(false);
+          }
+        } else {
+          console.error('Failed to fetch sale timer');
+          setShowBanner(false);
+        }
+      } catch (error) {
+        console.error('Error fetching sale timer:', error);
+        setShowBanner(false);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchSaleTime();
+  }, []);
+
+  // Countdown timer
+  useEffect(() => {
+    if (!saleEndTime) return;
+
+    const timer = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = saleEndTime.getTime() - now;
+
+      if (distance > 0) {
+        const hours = Math.floor(distance / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        setTimeLeft({ hours, minutes, seconds });
+      } else {
+        setTimeLeft({ hours: 0, minutes: 0, seconds: 0 });
+        setShowBanner(false);
+      }
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [saleEndTime]);
   return (
     <div className="min-h-screen">
+      {/* Labor Day Flash Sale Banner */}
+      {showBanner && !loading && (
+        <div className="bg-[#CA2128] text-white py-3 px-4 relative">
+          <div className="max-w-7xl mx-auto flex items-center justify-between">
+            <div className="flex-1 text-center">
+              <div className="flex flex-col md:flex-row items-center justify-center gap-2 md:gap-6">
+                <div className="font-bold text-lg">
+                  🎉 LABOR DAY FLASH SALE - 25% OFF! 🎉
+                </div>
+                {saleEndTime ? (
+                  <div className="text-sm md:text-base">
+                    Sale ends in: 
+                    <span className="font-mono font-bold ml-2 bg-white/20 px-2 py-1 rounded">
+                      {String(timeLeft.hours).padStart(2, '0')}:
+                      {String(timeLeft.minutes).padStart(2, '0')}:
+                      {String(timeLeft.seconds).padStart(2, '0')}
+                    </span>
+                  </div>
+                ) : (
+                  <div className="text-sm md:text-base">
+                    Limited time only!
+                  </div>
+                )}
+                <Link href="/product" className="underline hover:no-underline">
+                  Shop Now →
+                </Link>
+              </div>
+            </div>
+            <button 
+              onClick={() => setShowBanner(false)}
+              className="absolute right-4 top-1/2 transform -translate-y-1/2 text-white hover:text-gray-200 transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Hero Section with Fixed Wave Background */}
       <section
         className="relative h-[60vh] md:h-[65vh] flex items-center justify-center mobile-hero"

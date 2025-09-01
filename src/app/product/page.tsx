@@ -18,7 +18,6 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
-  AlertTriangle,
 } from "lucide-react";
 import { addToCart } from "@/lib/cart";
 import { trackPerformance } from "@/lib/performance";
@@ -184,25 +183,6 @@ export default function ProductPage() {
     !inventoryLoading &&
     !inventoryError;
 
-  // Get stock warning message
-  const getStockWarning = () => {
-    if (!selectedTopSize || !selectedBottomSize) return null;
-
-    const topStock = inventory.tops[selectedTopSize.toUpperCase()] || 0;
-    const bottomStock =
-      inventory.bottoms[selectedBottomSize.toUpperCase()] || 0;
-    const maxQty = Math.min(topStock, bottomStock);
-
-    if (maxQty === 0) {
-      return "This size combination is out of stock";
-    } else if (maxQty < 5) {
-      return "Limited stock available";
-    }
-
-    return null;
-  };
-
-  const stockWarning = getStockWarning();
 
   const productImages = [
     "/product_photos/product-photo-main.png",

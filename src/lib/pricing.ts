@@ -21,6 +21,18 @@ export interface OrderData {
 }
 
 /**
+ * Server-side product pricing - THIS IS THE SOURCE OF TRUTH
+ */
+const REGULAR_PRICE = 125.00;
+const SALE_PRICE = 93.75;
+const IS_SALE_ACTIVE = process.env.LABOR_DAY_SALE === 'true';
+
+const SERVER_PRODUCT_PRICES = {
+  "THE AIYU TANKINI": IS_SALE_ACTIVE ? SALE_PRICE : REGULAR_PRICE,
+  // Add more products here as needed
+};
+
+/**
  * Validates that the submitted price matches the server-calculated price
  */
 export function validateOrderPricing(orderData: OrderData): {
@@ -29,10 +41,29 @@ export function validateOrderPricing(orderData: OrderData): {
   error?: string;
 } {
   try {
-    // Calculate the expected total on the server
-    const subtotal = orderData.items.reduce((sum, item) => {
-      return sum + item.price * item.quantity;
-    }, 0);
+    // Calculate the expected total using SERVER prices, not client prices
+    let subtotal = 0;
+    for (const item of orderData.items) {
+      const serverPrice = SERVER_PRODUCT_PRICES[item.name as keyof typeof SERVER_PRODUCT_PRICES];
+      if (!serverPrice) {
+        return {
+          isValid: false,
+          expectedTotal: 0,
+          error: `Unknown product: ${item.name}`,
+        };
+      }
+      
+      // Check if client sent correct price
+      if (Math.abs(item.price - serverPrice) > 0.01) {
+        return {
+          isValid: false,
+          expectedTotal: 0,
+          error: `Price mismatch for ${item.name}. Expected: $${serverPrice}, Received: $${item.price}`,
+        };
+      }
+      
+      subtotal += serverPrice * item.quantity;
+    }
 
     // Apply promo code discounts if provided
     let discount = 0;

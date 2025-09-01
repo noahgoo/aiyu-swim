@@ -27,6 +27,42 @@ export default function ProductPage() {
   const [selectedTopSize, setSelectedTopSize] = useState("");
   const [selectedBottomSize, setSelectedBottomSize] = useState("");
   const [quantity, setQuantity] = useState(1);
+  const [pricing, setPricing] = useState({ 
+    isLoading: true, 
+    regularPrice: 125.00, 
+    salePrice: 93.75, 
+    isSaleActive: false 
+  });
+
+  // Sizes to show "Only a few left!" - customize these lists as needed
+  const lowStockTopSizes = ["XS", "M"];
+  const lowStockBottomSizes = ["XS", "M", "L"];
+
+  // Fetch current pricing from API
+  useEffect(() => {
+    async function fetchPricing() {
+      try {
+        const response = await fetch('/api/pricing');
+        if (response.ok) {
+          const data = await response.json();
+          setPricing({
+            isLoading: false,
+            regularPrice: data.regularPrice,
+            salePrice: data.salePrice,
+            isSaleActive: data.isSaleActive
+          });
+        } else {
+          console.error('Failed to fetch pricing');
+          setPricing(prev => ({ ...prev, isLoading: false }));
+        }
+      } catch (error) {
+        console.error('Error fetching pricing:', error);
+        setPricing(prev => ({ ...prev, isLoading: false }));
+      }
+    }
+
+    fetchPricing();
+  }, []);
   const [showProductInfo, setShowProductInfo] = useState(true);
   const [showReturnPolicy, setShowReturnPolicy] = useState(true);
   const [selectedImage, setSelectedImage] = useState(0);
@@ -182,10 +218,11 @@ export default function ProductPage() {
     setIsAddingToCart(true);
 
     try {
+      const currentPrice = pricing.isSaleActive ? pricing.salePrice : pricing.regularPrice;
       const result = addToCart(
         {
           name: "THE AIYU TANKINI",
-          price: 125.0,
+          price: currentPrice,
           topSize: selectedTopSize,
           bottomSize: selectedBottomSize,
           quantity: quantity,
@@ -372,9 +409,27 @@ export default function ProductPage() {
             </h1>
 
             <div className="flex items-center gap-3">
-              <p className="text-xl font-semibold" style={{ color: "#CA2128" }}>
-                $125.00
-              </p>
+              {pricing.isLoading ? (
+                <div className="text-xl text-gray-400">Loading price...</div>
+              ) : pricing.isSaleActive ? (
+                <div className="flex flex-col">
+                  <div className="flex items-center gap-3">
+                    <span className="text-lg text-gray-500 line-through">
+                      ${pricing.regularPrice.toFixed(2)}
+                    </span>
+                    <span className="bg-[#CA2128] text-white px-2 py-1 text-xs rounded font-medium">
+                      LABOR DAY SALE
+                    </span>
+                  </div>
+                  <p className="text-2xl font-bold" style={{ color: "#CA2128" }}>
+                    ${pricing.salePrice.toFixed(2)}
+                  </p>
+                </div>
+              ) : (
+                <p className="text-xl font-semibold" style={{ color: "#CA2128" }}>
+                  ${pricing.regularPrice.toFixed(2)}
+                </p>
+              )}
             </div>
 
             <div className="space-y-4 mobile-form-space">
@@ -412,7 +467,18 @@ export default function ProductPage() {
                         value={size.toLowerCase()}
                         disabled={stock === 0}
                       >
-                        {size} {stock === 0 && "(Out of Stock)"}
+                        <div className="flex items-center justify-between w-full">
+                          <span>{size}</span>
+                          {stock === 0 ? (
+                            <span className="text-gray-500 ml-4">
+                              (Out of Stock)
+                            </span>
+                          ) : lowStockTopSizes.includes(size) ? (
+                            <span className="text-red-500 font-medium ml-4">
+                              Only a few left!
+                            </span>
+                          ) : null}
+                        </div>
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -444,7 +510,18 @@ export default function ProductPage() {
                         value={size.toLowerCase()}
                         disabled={stock === 0}
                       >
-                        {size} {stock === 0 && "(Out of Stock)"}
+                        <div className="flex items-center justify-between w-full">
+                          <span>{size}</span>
+                          {stock === 0 ? (
+                            <span className="text-gray-500 ml-4">
+                              (Out of Stock)
+                            </span>
+                          ) : lowStockBottomSizes.includes(size) ? (
+                            <span className="text-red-500 font-medium ml-4">
+                              Only a few left!
+                            </span>
+                          ) : null}
+                        </div>
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -454,11 +531,6 @@ export default function ProductPage() {
               {(!selectedTopSize || !selectedBottomSize) && (
                 <p className="text-sm text-gray-500">
                   Please select both top and bottom sizes to continue
-                </p>
-              )}
-              {stockWarning && (
-                <p className="text-sm text-red-500 flex items-center gap-1">
-                  <AlertTriangle className="w-4 h-4" /> {stockWarning}
                 </p>
               )}
             </div>
@@ -592,14 +664,14 @@ export default function ProductPage() {
                 {showProductInfo && (
                   <div className="pb-4 text-sm text-gray-600 leading-relaxed">
                     <p className="mb-4">
-                      Classic, effortless, essential. Our Aiyu Tankini
-                      is made from luxuriously soft Italian fabric that hugs
-                      just right, and holds up wear after wear. With fast-drying
-                      technology, this tankini top features a flattering square
-                      neckline, built-in underwire for support, and a no-dig,
-                      seamless fit that smooths and stays put. Minimal,
-                      timeless, and made to last &mdash; it&apos;s the black
-                      swimsuit you&apos;ll reach for again and again.
+                      Classic, effortless, essential. Our Aiyu Tankini is made
+                      from luxuriously soft Italian fabric that hugs just right,
+                      and holds up wear after wear. With fast-drying technology,
+                      this tankini top features a flattering square neckline,
+                      built-in underwire for support, and a no-dig, seamless fit
+                      that smooths and stays put. Minimal, timeless, and made to
+                      last &mdash; it&apos;s the black swimsuit you&apos;ll
+                      reach for again and again.
                     </p>
 
                     <div className="bg-gray-50 rounded-lg p-4">

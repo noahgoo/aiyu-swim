@@ -26,6 +26,7 @@ export default function ProductPage() {
   const [selectedTopSize, setSelectedTopSize] = useState("");
   const [selectedBottomSize, setSelectedBottomSize] = useState("");
   const [quantity, setQuantity] = useState(1);
+<<<<<<< Updated upstream
   const [pricing, setPricing] = useState({
     isLoading: true,
     regularPrice: 125.0,
@@ -33,6 +34,15 @@ export default function ProductPage() {
     endOfSeasonPrice: 100.0,
     isSaleActive: false,
     isEndOfSeasonSale: false,
+=======
+  const [pricing, setPricing] = useState({ 
+    isLoading: true, 
+    regularPrice: 125.00, 
+    salePrice: 93.75, 
+    endOfSeasonPrice: 100.00,
+    isSaleActive: false,
+    isEndOfSeasonSale: false 
+>>>>>>> Stashed changes
   });
 
   // Sizes to show "Only a few left!" - customize these lists as needed
@@ -52,7 +62,11 @@ export default function ProductPage() {
             salePrice: data.salePrice,
             endOfSeasonPrice: data.endOfSeasonPrice,
             isSaleActive: data.isSaleActive,
+<<<<<<< Updated upstream
             isEndOfSeasonSale: data.isEndOfSeasonSale,
+=======
+            isEndOfSeasonSale: data.isEndOfSeasonSale
+>>>>>>> Stashed changes
           });
         } else {
           console.error("Failed to fetch pricing");
@@ -187,6 +201,28 @@ export default function ProductPage() {
     !inventoryLoading &&
     !inventoryError;
 
+<<<<<<< Updated upstream
+=======
+  // Get stock warning message
+  const getStockWarning = () => {
+    if (!selectedTopSize || !selectedBottomSize) return null;
+
+    const topStock = inventory.tops[selectedTopSize.toUpperCase()] || 0;
+    const bottomStock =
+      inventory.bottoms[selectedBottomSize.toUpperCase()] || 0;
+    const maxQty = Math.min(topStock, bottomStock);
+
+    if (maxQty === 0) {
+      return "This size combination is out of stock";
+    } else if (maxQty < 5) {
+      return "Limited stock available";
+    }
+
+    return null;
+  };
+
+
+>>>>>>> Stashed changes
   const productImages = [
     "/product_photos/product-photo-main.png",
     "/product_photos/product-photo-side.png",
@@ -201,11 +237,15 @@ export default function ProductPage() {
     setIsAddingToCart(true);
 
     try {
+<<<<<<< Updated upstream
       const currentPrice = pricing.isEndOfSeasonSale
         ? pricing.endOfSeasonPrice
         : pricing.isSaleActive
           ? pricing.salePrice
           : pricing.regularPrice;
+=======
+      const currentPrice = pricing.isEndOfSeasonSale ? pricing.endOfSeasonPrice : (pricing.isSaleActive ? pricing.salePrice : pricing.regularPrice);
+>>>>>>> Stashed changes
       const result = addToCart(
         {
           name: "THE AIYU TANKINI",
@@ -408,10 +448,14 @@ export default function ProductPage() {
                       END OF SEASON SALE
                     </span>
                   </div>
+<<<<<<< Updated upstream
                   <p
                     className="text-2xl font-bold"
                     style={{ color: "#CA2128" }}
                   >
+=======
+                  <p className="text-2xl font-bold" style={{ color: "#CA2128" }}>
+>>>>>>> Stashed changes
                     ${pricing.endOfSeasonPrice.toFixed(2)}
                   </p>
                 </div>

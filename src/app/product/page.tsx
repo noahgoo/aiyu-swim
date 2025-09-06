@@ -30,7 +30,9 @@ export default function ProductPage() {
     isLoading: true, 
     regularPrice: 125.00, 
     salePrice: 93.75, 
-    isSaleActive: false 
+    endOfSeasonPrice: 100.00,
+    isSaleActive: false,
+    isEndOfSeasonSale: false 
   });
 
   // Sizes to show "Only a few left!" - customize these lists as needed
@@ -41,22 +43,24 @@ export default function ProductPage() {
   useEffect(() => {
     async function fetchPricing() {
       try {
-        const response = await fetch('/api/pricing');
+        const response = await fetch("/api/pricing");
         if (response.ok) {
           const data = await response.json();
           setPricing({
             isLoading: false,
             regularPrice: data.regularPrice,
             salePrice: data.salePrice,
-            isSaleActive: data.isSaleActive
+            endOfSeasonPrice: data.endOfSeasonPrice,
+            isSaleActive: data.isSaleActive,
+            isEndOfSeasonSale: data.isEndOfSeasonSale
           });
         } else {
-          console.error('Failed to fetch pricing');
-          setPricing(prev => ({ ...prev, isLoading: false }));
+          console.error("Failed to fetch pricing");
+          setPricing((prev) => ({ ...prev, isLoading: false }));
         }
       } catch (error) {
-        console.error('Error fetching pricing:', error);
-        setPricing(prev => ({ ...prev, isLoading: false }));
+        console.error("Error fetching pricing:", error);
+        setPricing((prev) => ({ ...prev, isLoading: false }));
       }
     }
 
@@ -183,7 +187,6 @@ export default function ProductPage() {
     !inventoryLoading &&
     !inventoryError;
 
-
   const productImages = [
     "/product_photos/product-photo-main.png",
     "/product_photos/product-photo-side.png",
@@ -198,7 +201,11 @@ export default function ProductPage() {
     setIsAddingToCart(true);
 
     try {
-      const currentPrice = pricing.isSaleActive ? pricing.salePrice : pricing.regularPrice;
+      const currentPrice = pricing.isEndOfSeasonSale
+        ? pricing.endOfSeasonPrice
+        : pricing.isSaleActive
+          ? pricing.salePrice
+          : pricing.regularPrice;
       const result = addToCart(
         {
           name: "THE AIYU TANKINI",
@@ -391,6 +398,20 @@ export default function ProductPage() {
             <div className="flex items-center gap-3">
               {pricing.isLoading ? (
                 <div className="text-xl text-gray-400">Loading price...</div>
+              ) : pricing.isEndOfSeasonSale ? (
+                <div className="flex flex-col">
+                  <div className="flex items-center gap-3">
+                    <span className="text-lg text-gray-500 line-through">
+                      ${pricing.regularPrice.toFixed(2)}
+                    </span>
+                    <span className="bg-[#CA2128] text-white px-2 py-1 text-xs rounded font-medium">
+                      END OF SEASON SALE
+                    </span>
+                  </div>
+                  <p className="text-2xl font-bold" style={{ color: "#CA2128" }}>
+                    ${pricing.endOfSeasonPrice.toFixed(2)}
+                  </p>
+                </div>
               ) : pricing.isSaleActive ? (
                 <div className="flex flex-col">
                   <div className="flex items-center gap-3">
@@ -401,12 +422,18 @@ export default function ProductPage() {
                       LABOR DAY SALE
                     </span>
                   </div>
-                  <p className="text-2xl font-bold" style={{ color: "#CA2128" }}>
+                  <p
+                    className="text-2xl font-bold"
+                    style={{ color: "#CA2128" }}
+                  >
                     ${pricing.salePrice.toFixed(2)}
                   </p>
                 </div>
               ) : (
-                <p className="text-xl font-semibold" style={{ color: "#CA2128" }}>
+                <p
+                  className="text-xl font-semibold"
+                  style={{ color: "#CA2128" }}
+                >
                   ${pricing.regularPrice.toFixed(2)}
                 </p>
               )}

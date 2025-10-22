@@ -9,6 +9,12 @@ import { getCSRFTokenFromCookies } from "@/lib/csrf";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+// Blocked email addresses (spam/bot emails)
+const BLOCKED_EMAILS = [
+  'ryates@rayengr.com',
+  // Add more email addresses here as needed
+];
+
 export async function POST(request: Request) {
   try {
     const { name, email, subject, message } = await request.json();
@@ -42,6 +48,16 @@ export async function POST(request: Request) {
       return NextResponse.json(
         { error: "Invalid email format" },
         { status: 400 }
+      );
+    }
+
+    // Check if email is blocked
+    const normalizedEmail = email.toLowerCase().trim();
+    if (BLOCKED_EMAILS.includes(normalizedEmail)) {
+      console.log(`Blocked email submission from: ${normalizedEmail}`);
+      return NextResponse.json(
+        { error: "Unable to process your request. Please try again later." },
+        { status: 403 }
       );
     }
 

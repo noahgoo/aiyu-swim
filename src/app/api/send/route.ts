@@ -6,6 +6,9 @@ import {
   validateRequiredFields,
 } from "@/lib/security";
 import { getCSRFTokenFromCookies } from "@/lib/csrf";
+import { checkRateLimit, getClientIP, RATE_LIMITS } from "@/lib/rate-limit";
+import { verifyRecaptcha } from "@/lib/recaptcha";
+import { validateHoneypot } from "@/lib/honeypot";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -17,9 +20,59 @@ const BLOCKED_EMAILS = [
 
 export async function POST(request: Request) {
   try {
-    const { name, email, subject, message } = await request.json();
+    const requestData = await request.json();
+    const { name, email, subject, message, recaptchaToken } = requestData;
 
-    // Validate CSRF token from cookies
+    // 1. Rate limiting check
+    const clientIP = getClientIP(request);
+    const rateLimitResult = checkRateLimit(clientIP, RATE_LIMITS.CONTACT_FORM);
+
+    if (!rateLimitResult.success) {
+      console.log(`Rate limit exceeded for IP: ${clientIP}`);
+      return NextResponse.json(
+        {
+          error: "Too many requests. Please wait before submitting again.",
+          retryAfter: Math.ceil((rateLimitResult.resetTime - Date.now()) / 1000)
+        },
+        {
+          status: 429,
+          headers: {
+            'X-RateLimit-Limit': rateLimitResult.limit.toString(),
+            'X-RateLimit-Remaining': rateLimitResult.remaining.toString(),
+            'X-RateLimit-Reset': rateLimitResult.resetTime.toString()
+          }
+        }
+      );
+    }
+
+    // 2. Honeypot validation
+    const honeypotResult = validateHoneypot(requestData);
+    if (!honeypotResult.success) {
+      console.log(`Honeypot triggered for IP ${clientIP}: ${honeypotResult.reason}`);
+      // Return success to not tip off bots, but don't actually send email
+      return NextResponse.json({ success: true });
+    }
+
+    // 3. reCAPTCHA verification
+    if (recaptchaToken) {
+      const recaptchaResult = await verifyRecaptcha(recaptchaToken);
+      if (!recaptchaResult.success) {
+        console.log(`reCAPTCHA failed for IP ${clientIP}: ${recaptchaResult.error}`);
+        return NextResponse.json(
+          { error: "Security verification failed. Please try again." },
+          { status: 403 }
+        );
+      }
+      console.log(`reCAPTCHA passed for IP ${clientIP} with score: ${recaptchaResult.score}`);
+    } else {
+      console.log(`No reCAPTCHA token provided for IP ${clientIP}`);
+      return NextResponse.json(
+        { error: "Security verification required. Please refresh and try again." },
+        { status: 403 }
+      );
+    }
+
+    // 4. Validate CSRF token from cookies
     const storedToken = await getCSRFTokenFromCookies();
     if (!storedToken) {
       console.error("CSRF token not found in cookies");
@@ -29,7 +82,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // Validate required fields
+    // 5. Validate required fields
     const missingFields = validateRequiredFields(
       { name, email, subject, message },
       ["name", "email", "subject", "message"]

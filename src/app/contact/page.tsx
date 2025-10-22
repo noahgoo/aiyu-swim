@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Heart, Mail, MapPin, Clock, Instagram } from "lucide-react";
+import { loadRecaptchaScript, executeRecaptcha } from "@/lib/recaptcha";
+import { HONEYPOT_FIELDS } from "@/lib/honeypot";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -13,28 +15,46 @@ export default function ContactPage() {
     email: "",
     subject: "",
     message: "",
+    // Honeypot fields (will be hidden)
+    [HONEYPOT_FIELDS.website]: "",
+    [HONEYPOT_FIELDS.phone]: "",
+    [HONEYPOT_FIELDS.company]: "",
+    [HONEYPOT_FIELDS.fullName]: "",
+    [HONEYPOT_FIELDS.emailAddress]: "",
   });
   const [isSending, setIsSending] = useState(false);
   const [submissionStatus, setSubmissionStatus] = useState<
     "success" | "error" | null
   >(null);
+  const [recaptchaLoaded, setRecaptchaLoaded] = useState(false);
 
-  // Fetch CSRF token from server on component mount
+  // reCAPTCHA site key (you'll need to set this in environment variables)
+  const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+
+  // Fetch CSRF token and load reCAPTCHA on component mount
   useEffect(() => {
-    const fetchCSRFToken = async () => {
+    const initializeSecurity = async () => {
       try {
+        // Fetch CSRF token
         await fetch("/api/csrf", {
           method: "GET",
           credentials: "include", // Include cookies
         });
-        // The token is now set in cookies by the server
+
+        // Load reCAPTCHA if site key is available
+        if (RECAPTCHA_SITE_KEY) {
+          await loadRecaptchaScript(RECAPTCHA_SITE_KEY);
+          setRecaptchaLoaded(true);
+        } else {
+          console.warn("reCAPTCHA site key not found. Please set NEXT_PUBLIC_RECAPTCHA_SITE_KEY");
+        }
       } catch (error) {
-        console.error("Failed to fetch CSRF token:", error);
+        console.error("Failed to initialize security:", error);
       }
     };
 
-    fetchCSRFToken();
-  }, []);
+    initializeSecurity();
+  }, [RECAPTCHA_SITE_KEY]);
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -52,12 +72,28 @@ export default function ContactPage() {
     setSubmissionStatus(null);
 
     try {
+      let recaptchaToken = null;
+
+      // Get reCAPTCHA token if available
+      if (RECAPTCHA_SITE_KEY && recaptchaLoaded) {
+        try {
+          recaptchaToken = await executeRecaptcha(RECAPTCHA_SITE_KEY, 'contact_form');
+        } catch (error) {
+          console.error("reCAPTCHA execution failed:", error);
+          setSubmissionStatus("error");
+          return;
+        }
+      }
+
       const response = await fetch("/api/send", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          recaptchaToken
+        }),
         credentials: "include", // Include cookies for CSRF validation
       });
 
@@ -65,12 +101,23 @@ export default function ContactPage() {
 
       if (response.ok && !data.error) {
         setSubmissionStatus("success");
-        setFormData({ name: "", email: "", subject: "", message: "" });
+        // Reset only the visible form fields
+        setFormData(prev => ({
+          ...prev,
+          name: "",
+          email: "",
+          subject: "",
+          message: ""
+        }));
         // Fetch new CSRF token after successful submission
         await fetch("/api/csrf", {
           method: "GET",
           credentials: "include",
         });
+      } else if (response.status === 429) {
+        // Rate limit exceeded
+        setSubmissionStatus("error");
+        console.log("Rate limit exceeded");
       } else {
         setSubmissionStatus("error");
       }
@@ -83,6 +130,24 @@ export default function ContactPage() {
 
   return (
     <div className="min-h-screen bg-white">
+      {/* Honeypot CSS */}
+      <style jsx>{`
+        .honeypot-field {
+          position: absolute !important;
+          left: -9999px !important;
+          top: -9999px !important;
+          opacity: 0 !important;
+          pointer-events: none !important;
+          tab-index: -1 !important;
+          width: 0 !important;
+          height: 0 !important;
+          border: none !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          font-size: 0 !important;
+          line-height: 0 !important;
+        }
+      `}</style>
       {/* Hero Section */}
       <section className="py-24" style={{ backgroundColor: "#FACCCF" }}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -151,6 +216,45 @@ export default function ContactPage() {
             </h2>
 
             <form onSubmit={handleSubmit} className="space-y-6">
+              {/* Honeypot Fields - Hidden from humans, visible to bots */}
+              <div className="honeypot-field">
+                <label htmlFor={HONEYPOT_FIELDS.website}>Website</label>
+                <input
+                  type="text"
+                  id={HONEYPOT_FIELDS.website}
+                  name={HONEYPOT_FIELDS.website}
+                  value={formData[HONEYPOT_FIELDS.website]}
+                  onChange={handleInputChange}
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
+              <div className="honeypot-field">
+                <label htmlFor={HONEYPOT_FIELDS.phone}>Phone</label>
+                <input
+                  type="tel"
+                  id={HONEYPOT_FIELDS.phone}
+                  name={HONEYPOT_FIELDS.phone}
+                  value={formData[HONEYPOT_FIELDS.phone]}
+                  onChange={handleInputChange}
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
+              <div className="honeypot-field">
+                <label htmlFor={HONEYPOT_FIELDS.company}>Company</label>
+                <input
+                  type="text"
+                  id={HONEYPOT_FIELDS.company}
+                  name={HONEYPOT_FIELDS.company}
+                  value={formData[HONEYPOT_FIELDS.company]}
+                  onChange={handleInputChange}
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
+
+              {/* Real form fields */}
               <div>
                 <Label htmlFor="name">Name *</Label>
                 <Input

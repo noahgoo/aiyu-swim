@@ -45,6 +45,19 @@ export default function ContactPage() {
         if (RECAPTCHA_SITE_KEY) {
           await loadRecaptchaScript(RECAPTCHA_SITE_KEY);
           setRecaptchaLoaded(true);
+
+          // Hide reCAPTCHA badge after it loads
+          setTimeout(() => {
+            const badge = document.querySelector('.grecaptcha-badge');
+            if (badge) {
+              (badge as HTMLElement).style.display = 'none';
+            }
+            // Also try other possible selectors
+            const badges = document.querySelectorAll('[style*="position: fixed"][style*="z-index: 1000000"]');
+            badges.forEach(badge => {
+              (badge as HTMLElement).style.display = 'none';
+            });
+          }, 1000);
         } else {
           console.warn("reCAPTCHA site key not found. Please set NEXT_PUBLIC_RECAPTCHA_SITE_KEY");
         }
@@ -146,6 +159,24 @@ export default function ContactPage() {
           padding: 0 !important;
           font-size: 0 !important;
           line-height: 0 !important;
+        }
+
+        /* Hide reCAPTCHA badge - Multiple selectors for reliability */
+        .grecaptcha-badge {
+          visibility: hidden !important;
+          opacity: 0 !important;
+          display: none !important;
+        }
+
+        /* Additional selectors in case the class name changes */
+        div[style*="position: fixed"][style*="z-index: 1000000"] {
+          display: none !important;
+        }
+
+        /* Target any reCAPTCHA related badges */
+        [data-sitekey] + div,
+        .g-recaptcha-badge {
+          display: none !important;
         }
       `}</style>
       {/* Hero Section */}
@@ -312,6 +343,29 @@ export default function ContactPage() {
               >
                 {isSending ? "Sending..." : "Send Message"}
               </Button>
+
+              {/* reCAPTCHA Privacy Notice - Required when badge is hidden */}
+              <p className="text-xs text-gray-500 mt-2">
+                This site is protected by reCAPTCHA and the Google{" "}
+                <a
+                  href="https://policies.google.com/privacy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-red-600 hover:underline"
+                >
+                  Privacy Policy
+                </a>{" "}
+                and{" "}
+                <a
+                  href="https://policies.google.com/terms"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-red-600 hover:underline"
+                >
+                  Terms of Service
+                </a>{" "}
+                apply.
+              </p>
             </form>
 
             {submissionStatus === "success" && (

@@ -23,6 +23,7 @@ export async function POST(request: Request) {
     const requestData = await request.json();
     const { name, email, subject, message, recaptchaToken } = requestData;
 
+
     // 1. Rate limiting check
     const clientIP = getClientIP(request);
     const rateLimitResult = checkRateLimit(clientIP, RATE_LIMITS.CONTACT_FORM);

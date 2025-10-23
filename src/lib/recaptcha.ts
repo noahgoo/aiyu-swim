@@ -53,9 +53,13 @@ export async function verifyRecaptcha(token: string): Promise<{
 
     // For reCAPTCHA v3, check the score (0.0 = bot, 1.0 = human)
     // Recommended threshold is 0.5, but you can adjust based on your needs
-    const minScore = 0.5;
+    // Set to 0.9 for testing (will block most submissions), or 0.5 for production
+    const minScore = process.env.NODE_ENV === 'development' && process.env.RECAPTCHA_TEST_MODE === 'true' ? 0.9 : 0.5;
+    // Log the score for debugging (you can see your actual scores)
+    console.log(`reCAPTCHA score: ${data.score} (minimum required: ${minScore})`);
+
     if (data.score !== undefined && data.score < minScore) {
-      console.log(`reCAPTCHA score too low: ${data.score} (minimum: ${minScore})`);
+      console.log(`❌ reCAPTCHA BLOCKED: Score ${data.score} < ${minScore}`);
       return {
         success: false,
         score: data.score,
@@ -63,6 +67,7 @@ export async function verifyRecaptcha(token: string): Promise<{
       };
     }
 
+    console.log(`✅ reCAPTCHA PASSED: Score ${data.score} >= ${minScore}`);
     return {
       success: true,
       score: data.score

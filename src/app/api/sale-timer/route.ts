@@ -3,10 +3,10 @@ import { NextResponse } from "next/server";
 export async function GET() {
   try {
     // Check if sale is active via environment variable
-    const IS_SALE_ACTIVE = process.env.LABOR_DAY_SALE === 'true';
-    
+    const IS_SALE_ACTIVE = process.env.SALE_ACTIVE === 'true';
+
     // Default sale end time (you can customize this)
-    const SALE_END_TIME = process.env.SALE_END_TIME || "2025-09-03T05:59:59Z";
+    const SALE_END_TIME = process.env.SALE_END_TIME || "2025-12-01T05:59:59Z";
     const saleEndTime = new Date(SALE_END_TIME);
 
     const now = new Date();
@@ -18,10 +18,10 @@ export async function GET() {
     return NextResponse.json({
       endTime: saleEndTime.toISOString(),
       isActive,
-      message: isActive 
-        ? "Labor Day Flash Sale Active" 
-        : IS_SALE_ACTIVE 
-          ? "Sale has ended" 
+      message: isActive
+        ? "Black Friday Sale Active"
+        : IS_SALE_ACTIVE
+          ? "Sale has ended"
           : "Sale is not currently active",
     });
   } catch (error) {

@@ -10,7 +10,7 @@ import InstagramFeed from "@/components/instagram-feed";
 
 export default function HomePage() {
   const [showBanner, setShowBanner] = useState(true);
-  const [timeLeft, setTimeLeft] = useState({ hours: 0, minutes: 0, seconds: 0 });
+  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0 });
   const [saleEndTime, setSaleEndTime] = useState<Date | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -45,43 +45,66 @@ export default function HomePage() {
   useEffect(() => {
     if (!saleEndTime) return;
 
-    const timer = setInterval(() => {
+    const updateTimer = () => {
       const now = new Date().getTime();
       const distance = saleEndTime.getTime() - now;
 
       if (distance > 0) {
-        const hours = Math.floor(distance / (1000 * 60 * 60));
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
         const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-        setTimeLeft({ hours, minutes, seconds });
+        setTimeLeft({ days, hours, minutes });
       } else {
-        setTimeLeft({ hours: 0, minutes: 0, seconds: 0 });
+        setTimeLeft({ days: 0, hours: 0, minutes: 0 });
         setShowBanner(false);
       }
-    }, 1000);
+    };
+
+    // Run immediately on mount
+    updateTimer();
+
+    // Then update every minute
+    const timer = setInterval(updateTimer, 60000);
 
     return () => clearInterval(timer);
   }, [saleEndTime]);
   return (
     <div className="min-h-screen">
-      {/* Labor Day Flash Sale Banner */}
+      {/* Black Friday Sale Banner */}
       {showBanner && !loading && (
         <div className="bg-[#CA2128] text-white py-3 px-4 relative">
           <div className="max-w-7xl mx-auto flex items-center justify-between">
             <div className="flex-1 text-center">
               <div className="flex flex-col md:flex-row items-center justify-center gap-2 md:gap-6">
                 <div className="font-bold text-lg">
-                  🎉 LABOR DAY FLASH SALE - 25% OFF! 🎉
+                  🎉 BLACK FRIDAY SALE - 40% OFF! 🎉
                 </div>
                 {saleEndTime ? (
-                  <div className="text-sm md:text-base">
-                    Sale ends in: 
-                    <span className="font-mono font-bold ml-2 bg-white/20 px-2 py-1 rounded">
-                      {String(timeLeft.hours).padStart(2, '0')}:
-                      {String(timeLeft.minutes).padStart(2, '0')}:
-                      {String(timeLeft.seconds).padStart(2, '0')}
-                    </span>
+                  <div className="flex flex-col md:flex-row items-center gap-2 md:gap-3">
+                    <span className="text-sm md:text-base font-medium">Sale ends in:</span>
+                    <div className="flex items-center gap-1.5">
+                      <div className="flex flex-col items-center">
+                        <div className="bg-white/20 backdrop-blur-sm px-2 py-1 rounded-lg min-w-[2.25rem] text-center">
+                          <span className="font-mono font-bold text-base">{timeLeft.days}</span>
+                        </div>
+                        <span className="text-[9px] mt-0.5 uppercase tracking-wider opacity-90">days</span>
+                      </div>
+                      <span className="text-base font-bold opacity-75 mb-3.5">:</span>
+                      <div className="flex flex-col items-center">
+                        <div className="bg-white/20 backdrop-blur-sm px-2 py-1 rounded-lg min-w-[2.25rem] text-center">
+                          <span className="font-mono font-bold text-base">{String(timeLeft.hours).padStart(2, '0')}</span>
+                        </div>
+                        <span className="text-[9px] mt-0.5 uppercase tracking-wider opacity-90">hours</span>
+                      </div>
+                      <span className="text-base font-bold opacity-75 mb-3.5">:</span>
+                      <div className="flex flex-col items-center">
+                        <div className="bg-white/20 backdrop-blur-sm px-2 py-1 rounded-lg min-w-[2.25rem] text-center">
+                          <span className="font-mono font-bold text-base">{String(timeLeft.minutes).padStart(2, '0')}</span>
+                        </div>
+                        <span className="text-[9px] mt-0.5 uppercase tracking-wider opacity-90">mins</span>
+                      </div>
+                    </div>
                   </div>
                 ) : (
                   <div className="text-sm md:text-base">

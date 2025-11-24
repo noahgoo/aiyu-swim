@@ -3,9 +3,9 @@ import { NextResponse } from 'next/server';
 export async function GET() {
   try {
     const REGULAR_PRICE = 125.00;
-    const SALE_PRICE = 93.75;
+    const SALE_PRICE = 75.00;
     const END_OF_SEASON_PRICE = 100.00;
-    const IS_SALE_ACTIVE = process.env.LABOR_DAY_SALE === 'true';
+    const IS_SALE_ACTIVE = process.env.SALE_ACTIVE === 'true';
     const IS_END_OF_SEASON_SALE = false; // Set to true to activate end of season sale
 
     return NextResponse.json({

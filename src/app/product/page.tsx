@@ -419,7 +419,7 @@ export default function ProductPage() {
                       ${pricing.regularPrice.toFixed(2)}
                     </span>
                     <span className="bg-[#CA2128] text-white px-2 py-1 text-xs rounded font-medium">
-                      LABOR DAY SALE
+                      BLACK FRIDAY SALE
                     </span>
                   </div>
                   <p

@@ -24,9 +24,29 @@ export interface OrderData {
  * Server-side product pricing - THIS IS THE SOURCE OF TRUTH
  */
 const REGULAR_PRICE = 125.0;
+const SALE_PRICE = 75.0;
+const END_OF_SEASON_PRICE = 100.0;
+
+/**
+ * Get the current price based on active sales
+ */
+function getCurrentPrice(): number {
+  const IS_SALE_ACTIVE = process.env.SALE_ACTIVE === 'true';
+  const IS_END_OF_SEASON_SALE = false; // Set to true to activate end of season sale
+
+  if (IS_END_OF_SEASON_SALE) {
+    return END_OF_SEASON_PRICE;
+  }
+
+  if (IS_SALE_ACTIVE) {
+    return SALE_PRICE;
+  }
+
+  return REGULAR_PRICE;
+}
 
 const SERVER_PRODUCT_PRICES = {
-  "THE AIYU TANKINI": REGULAR_PRICE,
+  "THE AIYU TANKINI": getCurrentPrice(),
   // Add more products here as needed
 };
 

@@ -6,7 +6,7 @@ export async function GET() {
     const SALE_PRICE = 93.75;
     const END_OF_SEASON_PRICE = 100.00;
     const IS_SALE_ACTIVE = process.env.LABOR_DAY_SALE === 'true';
-    const IS_END_OF_SEASON_SALE = true; // Set to true to activate end of season sale
+    const IS_END_OF_SEASON_SALE = false; // Set to true to activate end of season sale
 
     return NextResponse.json({
       regularPrice: REGULAR_PRICE,

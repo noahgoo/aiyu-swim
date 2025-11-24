@@ -23,11 +23,9 @@ export interface OrderData {
 /**
  * Server-side product pricing - THIS IS THE SOURCE OF TRUTH
  */
-const END_OF_SUMMER_PRICE = 100.0;
 const REGULAR_PRICE = 125.0;
 
 const SERVER_PRODUCT_PRICES = {
-  // "THE AIYU TANKINI": IS_SALE_ACTIVE ? SALE_PRICE : REGULAR_PRICE,
   "THE AIYU TANKINI": REGULAR_PRICE,
   // Add more products here as needed
 };

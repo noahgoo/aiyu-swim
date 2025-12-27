@@ -1,16 +1,42 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { loadRecaptchaScript, executeRecaptcha } from "@/lib/recaptcha";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [message, setMessage] = useState("");
   const [isError, setIsError] = useState(false);
+  const [recaptchaLoaded, setRecaptchaLoaded] = useState(false);
+  const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+
+  useEffect(() => {
+    const initRecaptcha = async () => {
+      if (RECAPTCHA_SITE_KEY) {
+        try {
+          await loadRecaptchaScript(RECAPTCHA_SITE_KEY);
+          setRecaptchaLoaded(true);
+
+          // Hide reCAPTCHA badge
+          setTimeout(() => {
+            const badge = document.querySelector(".grecaptcha-badge");
+            if (badge) {
+              (badge as HTMLElement).style.display = "none";
+            }
+          }, 1000);
+        } catch (error) {
+          console.error("Failed to load reCAPTCHA:", error);
+        }
+      }
+    };
+
+    initRecaptcha();
+  }, [RECAPTCHA_SITE_KEY]);
 
   const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -26,12 +52,30 @@ export default function Footer() {
     setIsError(false);
 
     try {
+      let recaptchaToken = null;
+
+      // Get reCAPTCHA token if available
+      if (RECAPTCHA_SITE_KEY && recaptchaLoaded) {
+        try {
+          recaptchaToken = await executeRecaptcha(
+            RECAPTCHA_SITE_KEY,
+            "subscribe_form"
+          );
+        } catch (error) {
+          console.error("reCAPTCHA execution failed:", error);
+          setMessage("Security verification failed. Please try again.");
+          setIsError(true);
+          setIsSubmitting(false);
+          return;
+        }
+      }
+
       const response = await fetch("/api/subscribe", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, recaptchaToken }),
       });
 
       const data = await response.json();
@@ -130,6 +174,29 @@ export default function Footer() {
                   {message}
                 </p>
               )}
+
+              {/* reCAPTCHA Privacy Notice */}
+              <p className="text-xs text-white/80 text-center lg:text-left mt-2">
+                This site is protected by reCAPTCHA and the Google{" "}
+                <a
+                  href="https://policies.google.com/privacy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline hover:text-white"
+                >
+                  Privacy Policy
+                </a>{" "}
+                and{" "}
+                <a
+                  href="https://policies.google.com/terms"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline hover:text-white"
+                >
+                  Terms of Service
+                </a>{" "}
+                apply.
+              </p>
             </form>
           </div>
 
@@ -217,6 +284,15 @@ export default function Footer() {
           </div>
         </div>
       </div>
+
+      {/* Hide reCAPTCHA badge */}
+      <style jsx>{`
+        .grecaptcha-badge {
+          visibility: hidden !important;
+          opacity: 0 !important;
+          display: none !important;
+        }
+      `}</style>
     </footer>
   );
 }

@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
+import { verifyRecaptcha } from "@/lib/recaptcha";
 
 export async function POST(request: NextRequest) {
   try {
-    const { email } = await request.json();
+    const { email, recaptchaToken } = await request.json();
 
     if (!email) {
       return NextResponse.json({ error: "Email is required" }, { status: 400 });
@@ -16,6 +17,26 @@ export async function POST(request: NextRequest) {
         { status: 400 }
       );
     }
+
+    // Verify reCAPTCHA token
+    if (!recaptchaToken) {
+      console.log("No reCAPTCHA token provided");
+      return NextResponse.json(
+        { error: "Security verification required. Please refresh and try again." },
+        { status: 403 }
+      );
+    }
+
+    const recaptchaResult = await verifyRecaptcha(recaptchaToken);
+    if (!recaptchaResult.success) {
+      console.log(`reCAPTCHA verification failed: ${recaptchaResult.error}`);
+      return NextResponse.json(
+        { error: "Security verification failed. Please try again." },
+        { status: 403 }
+      );
+    }
+
+    console.log(`reCAPTCHA passed with score: ${recaptchaResult.score}`);
 
     // Flodesk API configuration
     const FLODESK_API_KEY = process.env.FLODESK_API_KEY;
